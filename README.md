@@ -115,9 +115,11 @@ trains that ran, like the official SNCF figure; cancellations are counted
 separately and, for the passenger view, valued at the wait until the next
 train in the same direction.
 
-`events.json` lists known events (weather, strikes, works) and **series
-breaks** (API change, yearly timetable change): add an entry there and it
-shows up in reports and on the dashboard.
+**Abnormal days are detected automatically** (`data/anomalies.json`): share
+of disrupted trains ≥ 2× the median of the previous 28 complete days and
+≥ +10 points, described with the causes collected for those trains.
+`events.json` only holds context the data cannot provide (weather, announced
+strikes, works) and **series breaks** (API change, yearly timetable change).
 
 Ad-hoc queries with DuckDB:
 

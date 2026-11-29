@@ -25,7 +25,7 @@ import csv
 import gzip
 import json
 import pathlib
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, timedelta
 from statistics import median
 
@@ -36,6 +36,15 @@ TRAINS_FILE = DATA_DIR / "trains.csv.gz"
 DAYS_FILE = DATA_DIR / "days.csv"
 SEGMENTS_FILE = DATA_DIR / "segments.csv"
 EVENTS_FILE = pathlib.Path("events.json")
+ANOMALIES_FILE = DATA_DIR / "anomalies.json"
+
+# Automatic anomaly detection: a day is abnormal when its share of disrupted
+# trains is ≥ FACTOR × the median of the previous BASELINE_DAYS complete days
+# AND at least MIN_POINTS above it (avoids flagging 2 % → 5 % on quiet days).
+ANOMALY_BASELINE_DAYS = 28
+ANOMALY_FACTOR = 2.0
+ANOMALY_MIN_POINTS = 10.0
+ANOMALY_MIN_TRAINS = 20
 
 # A day is "complete" with at least this many collection runs (12 expected,
 # every 2 h) and at least this share of the trains seen on similar days.
@@ -58,10 +67,75 @@ DAY_FIELDS = [
 SEGMENT_FIELDS = ["month", "from_stop", "to_stop", "n", "mean_gain_min", "share_gain5"]
 
 
-def load_events() -> list[dict]:
-    if not EVENTS_FILE.exists():
-        return []
-    return json.loads(EVENTS_FILE.read_text(encoding="utf-8")).get("events", [])
+def load_events(include_auto: bool = True) -> list[dict]:
+    """Hand-written events (events.json) + anomalies detected from the data
+    (data/anomalies.json, rebuilt by this script)."""
+    events = []
+    if EVENTS_FILE.exists():
+        events += json.loads(EVENTS_FILE.read_text(encoding="utf-8")).get("events", [])
+    if include_auto and ANOMALIES_FILE.exists():
+        events += json.loads(ANOMALIES_FILE.read_text(encoding="utf-8"))
+    return sorted(events, key=lambda e: e["date"])
+
+
+def detect_anomalies(trains: list[dict], days: list[dict]) -> list[dict]:
+    """Flag complete days whose share of disrupted trains (late ≥ 5 min or
+    cancelled) is far above the usual level, and describe them with the
+    causes collected for those trains. No hand-written input needed."""
+    by_day: dict[str, list[dict]] = defaultdict(list)
+    for t in trains:
+        by_day[t["date"]].append(t)
+
+    def rate(rs: list[dict]) -> float:
+        bad = sum(1 for t in rs if t["cancelled"] or (t["delay_term_min"] != "" and t["delay_term_min"] >= 5))
+        return bad / len(rs) * 100 if rs else 0.0
+
+    complete = [d["date"] for d in days if d["complete"]]
+    out: list[dict] = []
+    for i, day in enumerate(complete):
+        rs = by_day[day]
+        if len(rs) < ANOMALY_MIN_TRAINS:
+            continue
+        history = [rate(by_day[x]) for x in complete[max(0, i - ANOMALY_BASELINE_DAYS):i]]
+        if len(history) < 7:
+            continue
+        base = median(history)
+        r = rate(rs)
+        if r < max(ANOMALY_FACTOR * base, base + ANOMALY_MIN_POINTS):
+            continue
+        cancelled = [t for t in rs if t["cancelled"]]
+        late = [t for t in rs if not t["cancelled"] and t["delay_term_min"] != "" and t["delay_term_min"] >= 5]
+        disrupted = cancelled + late
+        causes = Counter(t["reason"] for t in disrupted if t["reason"])
+        lines = Counter(t["line"] for t in disrupted)
+        unexplained = sum(1 for t in disrupted if not t["reason"])
+        plural = lambda n: f"{n} train{'s' if n > 1 else ''}"  # noqa: E731
+        if causes and causes.most_common(1)[0][1] >= unexplained:
+            top, n_top = causes.most_common(1)[0]
+            cause_txt = f"motif principal : « {top} » ({plural(n_top)})"
+            short = top[:40]
+        elif causes:
+            top, n_top = causes.most_common(1)[0]
+            cause_txt = (f"motif non communiqué pour la plupart des trains ; motif le plus cité : "
+                         f"« {top} » ({plural(n_top)})")
+            short = "motif non communiqué"
+            unexplained = 0  # already said
+        else:
+            cause_txt = "aucun motif communiqué par la SNCF"
+            short = "motif non communiqué"
+        out.append({
+            "date": day,
+            "kind": "anomalie",
+            "short": f"⚠ {short}",
+            "long": (
+                f"Journée anormale détectée automatiquement : {len(cancelled)} trains supprimés et "
+                f"{len(late)} en retard ≥ 5 min sur {len(rs)} ({r:.0f} % perturbés, habituel ≈ {base:.0f} %). "
+                f"{cause_txt[0].upper() + cause_txt[1:]}"
+                + (f", {plural(unexplained)} sans motif" if causes and unexplained else "")
+                + f". Lignes touchées : {', '.join(f'{k} ({v})' for k, v in lines.most_common())}."
+            ),
+        })
+    return out
 
 
 def events_on(day: str, events: list[dict]) -> list[dict]:
@@ -199,7 +273,7 @@ def flag_completeness(days: list[dict]) -> None:
 
 
 def build() -> tuple[list[dict], list[dict], list[dict]]:
-    events = load_events()
+    events = load_events(include_auto=False)
     all_trains: list[dict] = []
     days: list[dict] = []
     seg_acc: dict[tuple, list[int]] = defaultdict(list)
@@ -216,6 +290,12 @@ def build() -> tuple[list[dict], list[dict], list[dict]]:
         for month, a, b, gain in segments:
             seg_acc[(month, a, b)].append(gain)
     flag_completeness(days)
+    anomalies = detect_anomalies(all_trains, days)
+    by_date = {d["date"]: d for d in days}
+    for a in anomalies:
+        d = by_date[a["date"]]
+        d["events"] = "; ".join(x for x in (d["events"], a["short"]) if x)
+    ANOMALIES_FILE.write_text(json.dumps(anomalies, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # Segments: only keep complete days would need per-day keys; segments are
     # robust to partial days (they compare two stops of the same train).
@@ -256,6 +336,7 @@ def main() -> None:
     write_csv(DAYS_FILE, DAY_FIELDS, days)
     write_csv(SEGMENTS_FILE, SEGMENT_FIELDS, segments)
     n_complete = sum(d["complete"] for d in days)
+    print(f"{len(json.loads(ANOMALIES_FILE.read_text(encoding='utf-8')))} abnormal days detected → {ANOMALIES_FILE}")
     print(
         f"Wrote {TRAINS_FILE} ({len(trains)} trains), {DAYS_FILE} "
         f"({len(days)} days, {n_complete} complete), {SEGMENTS_FILE} ({len(segments)} rows)"

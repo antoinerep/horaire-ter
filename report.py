@@ -441,7 +441,7 @@ def build_dashboard(trains, days, segments, official, events) -> str:
         "summary": metrics(rows),
         "weekly": wk, "calendar": cal, "hours": hours, "official": off,
         "chronic": chronic_trains(rows, min_runs=15, top=15),
-        "events": [e for e in events if e["kind"] in ("rupture", "collecte", "meteo", "greve")],
+        "events": [e for e in events if e["kind"] in ("rupture", "collecte", "meteo", "greve", "anomalie", "travaux", "incident")],
         "late": LATE, "late_big": LATE_BIG,
     }
     tpl = (pathlib.Path(__file__).parent / "dashboard_template.html").read_text(encoding="utf-8")

@@ -1,5 +1,5 @@
 {
-  "_doc": "Événements qui expliquent ou biaisent les chiffres. kind = rupture (changement de mesure, à afficher sur les courbes), meteo, greve, travaux, incident, collecte (panne de notre collecte). 'end' est optionnel (inclus). Ajouter une entrée ici suffit : analyze.py et report.py la reprennent.",
+  "_doc": "Contexte saisi à la main, uniquement ce que les données ne disent pas (grève annoncée, météo, travaux, ruptures de mesure). Les journées anormales et leur motif sont détectées automatiquement par trains.py (data/anomalies.json) : inutile de les ajouter ici. kind = rupture, meteo, greve, travaux, incident, collecte. 'end' optionnel (inclus).",
   "events": [
     {
       "date": "2026-07-08",
