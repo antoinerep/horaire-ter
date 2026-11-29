@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retards TER Lyon–Le Puy</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f5f2; --surface-1: #fcfcfb; --border: #e4e2dc;
+    --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #7a7873;
+    --grid: #ebe9e4;
+    --series-1: #2a78d6; --series-2: #eb6834;
+    --seq-0: #ecebe7; --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #5598e7; --seq-4: #256abf; --seq-5: #104281;
+    --rupture: #7a7873;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #121211; --surface-1: #1a1a19; --border: #2e2d2a;
+      --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8d86;
+      --grid: #2a2927;
+      --series-1: #3987e5; --series-2: #d95926;
+      --seq-0: #262523; --seq-1: #104281; --seq-2: #1c5cab; --seq-3: #2a78d6; --seq-4: #5598e7; --seq-5: #9ec5f4;
+      --rupture: #8f8d86;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121211; --surface-1: #1a1a19; --border: #2e2d2a;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8d86;
+    --grid: #2a2927;
+    --series-1: #3987e5; --series-2: #d95926;
+    --seq-0: #262523; --seq-1: #104281; --seq-2: #1c5cab; --seq-3: #2a78d6; --seq-4: #5598e7; --seq-5: #9ec5f4;
+    --rupture: #8f8d86;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text-primary);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  .sub { color: var(--text-secondary); margin: 0 0 20px; font-size: .9rem; }
+  .note { color: var(--text-muted); font-size: .82rem; margin: 0 0 12px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .tile .v { font-size: 1.7rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tile .l { color: var(--text-secondary); font-size: .82rem; }
+  .card { margin-bottom: 16px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .chart { position: relative; height: 280px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .82rem; color: var(--text-secondary); margin: 4px 0 8px; }
+  .sw { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .sw.dash { background: repeating-linear-gradient(90deg, var(--series-2) 0 4px, transparent 4px 7px) !important; }
+  .cal { display: grid; grid-template-rows: repeat(7, 14px); grid-auto-flow: column; grid-auto-columns: 14px; gap: 3px; overflow-x: auto; padding-bottom: 6px; }
+  .cal div { border-radius: 3px; background: var(--seq-0); }
+  .cal div.inc { background: repeating-linear-gradient(45deg, var(--seq-0) 0 2px, var(--text-muted) 2px 3px); }
+  .cal div.ev { outline: 2px solid var(--text-secondary); outline-offset: -2px; }
+  .scale { display: flex; gap: 3px; align-items: center; font-size: .78rem; color: var(--text-muted); margin-top: 6px; }
+  .scale span.b { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; }
+  details summary { cursor: pointer; color: var(--text-secondary); font-size: .85rem; margin-top: 8px; }
+  ul.ev { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: .85rem; }
+  a { color: var(--series-1); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Retards TER Lyon ↔ Saint-Étienne ↔ Le Puy</h1>
+  <p class="sub" id="sub"></p>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="card">
+    <h2>Régularité par semaine</h2>
+    <p class="note">Part des trains ayant circulé arrivés avec moins de <span class="late"></span> min de retard (dernière gare observée). La référence SNCF couvre tout le TER Auvergne-Rhône-Alpes, par mois. Traits verticaux : ruptures de série.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--series-1)"></i>Axe Lyon–Le Puy (semaine)</span><span><i class="sw dash"></i>Officiel TER AURA (mois)</span></div>
+    <div class="chart"><canvas id="weekly" aria-label="Régularité hebdomadaire"></canvas></div>
+    <details><summary>Voir les données</summary><div class="scroll"><table id="weeklyTable"></table></div></details>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Trains supprimés par semaine</h2>
+      <p class="note">Part des trains programmés sur l'axe.</p>
+      <div class="chart"><canvas id="cancel" aria-label="Suppressions hebdomadaires"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Trains en retard par tranche horaire</h2>
+      <p class="note">Part des trains ayant circulé arrivés avec ≥ <span class="late"></span> min de retard, selon l'heure de départ prévue.</p>
+      <div class="chart"><canvas id="hours" aria-label="Régularité par tranche horaire"></canvas></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Calendrier des perturbations</h2>
+    <p class="note">Une case par jour (lignes : lundi → dimanche) : part des trains en retard ≥ <span class="late"></span> min ou supprimés. Hachuré : collecte incomplète, exclu des moyennes. Cerclé : événement connu.</p>
+    <div class="cal" id="cal" role="img" aria-label="Calendrier des perturbations"></div>
+    <div class="scale" id="scale"></div>
+  </section>
+
+  <section class="card">
+    <h2>Trains les plus souvent perturbés</h2>
+    <p class="note">Au moins 15 circulations, classés par part de circulations en retard ≥ <span class="late"></span> min ou supprimées.</p>
+    <div class="scroll"><table id="chronic"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Événements et ruptures</h2>
+    <ul class="ev" id="events"></ul>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const DATA = /*__DATA__*/null;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const pct = (v, d = 1) => v == null ? "—" : v.toFixed(d).replace(".", ",") + " %";
+document.querySelectorAll(".late").forEach(e => e.textContent = DATA.late);
+document.getElementById("sub").textContent =
+  `Mis à jour le ${DATA.generated} · ${DATA.summary.n} trains sur les jours exploitables · retards SNCF arrondis à 5 min`;
+
+const s = DATA.summary;
+const tiles = [
+  [pct(s.regularity), "Régularité (moins de " + DATA.late + " min)"],
+  [pct(s.big_pct), "Retards ≥ " + DATA.late_big + " min"],
+  [pct(s.cancel_pct), "Trains supprimés"],
+  [Math.round(s.lost_min / 60).toLocaleString("fr-FR") + " h", "Temps perdu cumulé"],
+  [DATA.calendar.filter(d => d.complete).length + " j", "Jours exploitables"],
+];
+document.getElementById("tiles").innerHTML = tiles.map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
+// ISO week of a date string, to place monthly and event marks on the weekly axis.
+function isoWeek(ds) {
+  const d = new Date(ds + "T12:00:00Z"); const day = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - day + 3);
+  const y = d.getUTCFullYear(); const jan4 = new Date(Date.UTC(y, 0, 4));
+  const w = 1 + Math.round(((d - jan4) / 864e5 - 3 + ((jan4.getUTCDay() + 6) % 7)) / 7);
+  return `${y}-W${String(w).padStart(2, "0")}`;
+}
+const weeks = DATA.weekly.map(w => w.week);
+const offByMonth = Object.fromEntries(DATA.official.map(o => [o.month, o.regularity]));
+const weekMonth = w => { const [y, n] = w.split("-W"); const d = new Date(Date.UTC(+y, 0, 4 + (n - 1) * 7)); return d.toISOString().slice(0, 7); };
+const ruptureWeeks = DATA.events.filter(e => e.kind === "rupture").map(e => ({ week: isoWeek(e.date), label: e.short }));
+
+const rupturePlugin = {
+  id: "ruptures",
+  afterDatasetsDraw(chart) {
+    const { ctx, chartArea: a, scales: { x } } = chart;
+    ctx.save(); ctx.strokeStyle = css("--rupture"); ctx.fillStyle = css("--text-muted");
+    ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.font = "11px system-ui";
+    for (const r of ruptureWeeks) {
+      const i = weeks.indexOf(r.week); if (i < 0) continue;
+      const px = x.getPixelForValue(i);
+      ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
+      const right = px + 4 + ctx.measureText(r.label).width > a.right;
+      ctx.textAlign = right ? "right" : "left";
+      ctx.fillText(r.label, right ? px - 4 : px + 4, a.top + 10);
+    }
+    ctx.restore();
+  },
+};
+
+function baseOpts(yTitle, yMin, yMax) {
+  return {
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: { mode: "index", intersect: false },
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => `${c.dataset.label} : ${pct(c.parsed.y ?? c.parsed.x)}` } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: css("--text-muted"), maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+      y: { min: yMin, max: yMax, grid: { color: css("--grid") }, border: { display: false },
+           ticks: { color: css("--text-muted"), callback: v => v + " %" }, title: { display: false, text: yTitle } },
+    },
+  };
+}
+
+let charts = [];
+function draw() {
+  charts.forEach(c => c.destroy()); charts = [];
+  const reg = DATA.weekly.map(w => w.regularity);
+  const lo = Math.max(0, Math.floor(Math.min(...reg.filter(v => v != null), ...DATA.official.map(o => o.regularity)) / 5) * 5 - 5);
+  charts.push(new Chart(document.getElementById("weekly"), {
+    type: "line",
+    data: { labels: weeks.map(w => w.replace("-W", " S")), datasets: [
+      { label: "Axe Lyon–Le Puy", data: reg, borderColor: css("--series-1"), backgroundColor: css("--series-1"),
+        borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.25, spanGaps: false },
+      { label: "Officiel TER AURA", data: weeks.map(w => offByMonth[weekMonth(w)] ?? null), borderColor: css("--series-2"),
+        backgroundColor: css("--series-2"), borderWidth: 2, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 4, stepped: true },
+    ] },
+    options: baseOpts("Régularité", lo, 100), plugins: [rupturePlugin],
+  }));
+  charts.push(new Chart(document.getElementById("cancel"), {
+    type: "bar",
+    data: { labels: weeks.map(w => w.replace("-W", " S")), datasets: [
+      { label: "Supprimés", data: DATA.weekly.map(w => w.cancel_pct), backgroundColor: css("--series-1"),
+        borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: "bottom", barPercentage: 0.8, categoryPercentage: 0.9 } ] },
+    options: baseOpts("Supprimés", 0, undefined),
+  }));
+  const hOpts = baseOpts("En retard", 0, undefined);
+  hOpts.indexAxis = "y";
+  hOpts.scales = { x: { min: 0, grid: { color: css("--grid") }, border: { display: false }, ticks: { color: css("--text-muted"), callback: v => v + " %" } },
+                   y: { grid: { display: false }, ticks: { color: css("--text-secondary") } } };
+  hOpts.interaction = { mode: "nearest", axis: "y", intersect: false };
+  charts.push(new Chart(document.getElementById("hours"), {
+    type: "bar",
+    data: { labels: DATA.hours.map(h => h.band), datasets: [
+      { label: "En retard ≥ " + DATA.late + " min", data: DATA.hours.map(h => h.late_pct), backgroundColor: css("--series-1"),
+        borderRadius: { topRight: 4, bottomRight: 4 }, borderSkipped: "left", barPercentage: 0.7 } ] },
+    options: hOpts,
+  }));
+}
+draw();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+
+// Weekly data table (accessible view of the line chart).
+document.getElementById("weeklyTable").innerHTML =
+  "<tr><th>Semaine</th><th class=num>Trains</th><th class=num>Régularité</th><th class=num>≥ " + DATA.late_big + " min</th><th class=num>Supprimés</th><th class=num>Officiel (mois)</th></tr>" +
+  DATA.weekly.map(w => `<tr><td>${w.week}</td><td class=num>${w.n}</td><td class=num>${pct(w.regularity)}</td><td class=num>${pct(w.big_pct)}</td><td class=num>${pct(w.cancel_pct)}</td><td class=num>${pct(offByMonth[weekMonth(w.week)])}</td></tr>`).join("");
+
+// Calendar heatmap: columns = ISO weeks, rows = weekday.
+const STEPS = [5, 10, 15, 25];
+const step = v => v == null ? 0 : 1 + STEPS.filter(t => v >= t).length;
+const cal = document.getElementById("cal");
+if (DATA.calendar.length) {
+  const first = new Date(DATA.calendar[0].date + "T12:00:00Z");
+  const pad = (first.getUTCDay() + 6) % 7;
+  let html = "<div style='visibility:hidden'></div>".repeat(pad);
+  const byDate = Object.fromEntries(DATA.calendar.map(d => [d.date, d]));
+  const last = new Date(DATA.calendar[DATA.calendar.length - 1].date + "T12:00:00Z");
+  for (let d = new Date(first); d <= last; d.setUTCDate(d.getUTCDate() + 1)) {
+    const ds = d.toISOString().slice(0, 10); const x = byDate[ds];
+    if (!x) { html += `<div class="inc" title="${ds} — pas de données"></div>`; continue; }
+    const cls = [x.complete ? "" : "inc", x.events ? "ev" : ""].join(" ");
+    const bg = x.complete ? `background:var(--seq-${step(x.disrupted)})` : "";
+    html += `<div class="${cls}" style="${bg}" title="${ds} — ${x.n} trains, ${pct(x.disrupted)} perturbés${x.complete ? "" : " (incomplet)"}${x.events ? " · " + x.events : ""}"></div>`;
+  }
+  cal.innerHTML = html;
+}
+document.getElementById("scale").innerHTML = "moins perturbé " +
+  [1, 2, 3, 4, 5].map(i => `<span class="b" style="background:var(--seq-${i})"></span>`).join("") +
+  " plus perturbé (&lt; 5 %, 5-10, 10-15, 15-25, ≥ 25 %)";
+
+document.getElementById("chronic").innerHTML =
+  "<tr><th>Train</th><th>Départ / sens</th><th class=num>Circulations</th><th class=num>Perturbés</th><th class=num>≥ " + DATA.late_big + " min</th><th class=num>Supprimés</th><th>Retard médian</th><th>Motif le plus fréquent</th></tr>" +
+  DATA.chronic.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class=num>${esc(r[2])}</td><td class=num>${esc(r[3])}</td><td class=num>${esc(r[4])}</td><td class=num>${esc(r[5])}</td><td>${esc(r[6])}</td><td>${esc(r[7])}</td></tr>`).join("");
+
+document.getElementById("events").innerHTML = DATA.events.map(e =>
+  `<li><b>${esc(e.date)}${e.end ? " → " + esc(e.end) : ""}</b> (${esc(e.kind)}) — ${esc(e.long)}</li>`).join("");
+</script>
+</body>
+</html>

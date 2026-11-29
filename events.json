@@ -1,0 +1,37 @@
+{
+  "_doc": "Événements qui expliquent ou biaisent les chiffres. kind = rupture (changement de mesure, à afficher sur les courbes), meteo, greve, travaux, incident, collecte (panne de notre collecte). 'end' est optionnel (inclus). Ajouter une entrée ici suffit : analyze.py et report.py la reprennent.",
+  "events": [
+    {
+      "date": "2026-07-08",
+      "end": "2026-07-09",
+      "kind": "meteo",
+      "short": "canicule",
+      "long": "Vague de chaleur, 40 °C vallée du Rhône. SNCF a réduit son plan de transport aux heures chaudes (14 h-19 h). Alerte orange sur 67 départements le 9/07, plusieurs départements du Sud-Est en alerte rouge."
+    },
+    {
+      "date": "2026-07-17",
+      "kind": "meteo",
+      "short": "orages",
+      "long": "Orages violents en AURA : interruptions Lyon-Bourg-en-Bresse (Villars-les-Dombes), Lyon-Roanne (Régny), Lyon-Annecy."
+    },
+    {
+      "date": "2026-11-24",
+      "kind": "rupture",
+      "short": "API NeTEx/SIRI",
+      "long": "L'API SNCF passe aux sources NeTEx (théorique) et SIRI (temps réel) : nouveaux identifiants, part d'observations temps réel ~12 % → ~3 %, motifs de retard désormais pris dans le flux SIRI SX. Les séries avant/après ne sont pas strictement comparables."
+    },
+    {
+      "date": "2026-11-24",
+      "end": "2026-11-29",
+      "kind": "collecte",
+      "short": "collecte KO",
+      "long": "Collecte interrompue (identifiants SNCF obsolètes après la bascule NeTEx) puis 24 h sans temps réel annoncées par la SNCF. Données manquantes ou partielles."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "rupture",
+      "short": "SA 2027",
+      "long": "Changement de service annuel SNCF (grilles horaires et numéros de trains 2027). Comparer les trains par numéro de part et d'autre avec prudence."
+    }
+  ]
+}

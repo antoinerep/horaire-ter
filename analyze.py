@@ -1,9 +1,11 @@
 """Compute a daily summary of Lyon ↔ Le Puy delays and write STATS.md.
 
 Reads gzipped JSONL files in data/, filters to the last 24h, restricted to
-REGIONAURA TER trains (excludes TGV INOUI and Intercités passing through).
+TER Auvergne-Rhône-Alpes trains (excludes TGV INOUI and Intercités).
 
-Output: STATS.md (overwritten on each run).
+Output: STATS.md + DETAIL.md (overwritten on each run). Long-term history
+lives in reports/ and docs/ (see report.py). Exits non-zero when collection
+has stalled so the workflow fails and GitHub notifies.
 """
 
 from __future__ import annotations
@@ -11,6 +13,7 @@ from __future__ import annotations
 import gzip
 import json
 import pathlib
+import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from statistics import median
@@ -46,28 +49,6 @@ def day_type(date_iso: str) -> str:
     weekday = datetime.fromisoformat(date_iso).weekday()
     return "weekend" if weekday >= 5 else "semaine"
 
-
-# External events that skewed the daily numbers, added by hand as the incident
-# is identified from press / weather bulletins. Keeps the day-by-day table
-# honest — otherwise a canicule day looks like a systemic problem on the axis.
-DAY_NOTES: dict[str, tuple[str, str]] = {
-    "2026-07-08": (
-        "canicule",
-        "Vague de chaleur, 40 °C vallée du Rhône. SNCF a réduit son plan "
-        "de transport aux heures chaudes (14 h-19 h). Alerte orange sur "
-        "67 départements le 9/07.",
-    ),
-    "2026-07-09": (
-        "canicule",
-        "Suite de la canicule, alerte orange nationale, plusieurs "
-        "départements du Sud-Est en alerte rouge.",
-    ),
-    "2026-07-17": (
-        "orages",
-        "Orages violents en AURA : interruptions Lyon-Bourg-en-Bresse "
-        "(Villars-les-Dombes), Lyon-Roanne (Régny), Lyon-Annecy.",
-    ),
-}
 
 # Old (pre-2026-11-24) stop_area ids → NeTEx ids, so history and new data
 # share one referential. Matched by stop name on 2026-11-29.
@@ -179,6 +160,7 @@ def train_line(stops: list[dict]) -> str:
     return "?"
 
 WINDOW_HOURS = 24
+STALE_HOURS = 6  # alert when no collection run for this long
 DELAY_THRESHOLD_SEC = 300  # 5 min = SNCF "en retard" threshold
 MIN_CONNECTION_GAP_MIN = 5  # Less than 5 min real gap = missed
 # Sampling /journeys (transfer + waiting summed) on Saint-Étienne axis pairs:
@@ -591,44 +573,6 @@ def arrival_at(stops: list[dict], stop_id: str) -> tuple[datetime, datetime] | N
     return None
 
 
-def daily_lyon_lepuy_summary() -> list[dict]:
-    """One row per data day. Reads every data/<date>.jsonl.gz, builds
-    journeys for that day, and computes Lyon ↔ Le Puy aggregates (both
-    directions merged)."""
-    summaries: list[dict] = []
-    for f in sorted(DATA_DIR.glob("*.jsonl.gz")):
-        # Filename is YYYY-MM-DD.jsonl.gz; .stem strips the .gz, so .stem.replace strips .jsonl too.
-        date_str = f.stem.replace(".jsonl", "")
-        rows: list[dict] = []
-        with gzip.open(f, "rt", encoding="utf-8") as fh:
-            for line in fh:
-                row = json.loads(line)
-                if row.get("line_name") not in RELEVANT_LINES:
-                    continue
-                normalize_row(row)
-                rows.append(row)
-        if not rows:
-            continue
-        journeys = build_journeys(rows)
-        journeys = {v: s for v, s in journeys.items() if is_on_axis(s)}
-        all_conn = find_all_connections_at_ste(journeys)
-        ll = lyon_lepuy_journeys(all_conn)
-        if not ll:
-            continue
-        delays_sec = sorted(j["total_delay_sec"] for j in ll)
-        summaries.append({
-            "date": date_str,
-            "n": len(ll),
-            "missed": sum(1 for j in ll if j["missed"]),
-            "p50_min": percentile(delays_sec, 50) / 60,
-            "p80_min": percentile(delays_sec, 80) / 60,
-            "p90_min": percentile(delays_sec, 90) / 60,
-            "p95_min": percentile(delays_sec, 95) / 60,
-            "p99_min": percentile(delays_sec, 99) / 60,
-        })
-    return summaries
-
-
 def lyon_lepuy_journeys(
     connections: list[dict],
 ) -> list[dict]:
@@ -674,73 +618,6 @@ def lyon_lepuy_journeys(
     return out
 
 
-def mermaid_line_chart(title: str, x_labels: list[str], values: list[float]) -> list[str]:
-    """Render a Mermaid xychart-beta line chart. GitHub renders this natively."""
-    y_max = max(10, max(values) * 1.2) if values else 10
-    x_axis = "[" + ", ".join(f'"{d}"' for d in x_labels) + "]"
-    return [
-        "```mermaid",
-        "xychart-beta",
-        f'    title "{title}"',
-        f"    x-axis {x_axis}",
-        f'    y-axis "Retard (min)" 0 --> {y_max:.0f}',
-        "    line [" + ", ".join(f"{v:.1f}" for v in values) + "]",
-        "```",
-    ]
-
-
-def daily_general_summary() -> list[dict]:
-    """One row per data day. All REGIONAURA TER axis trains' arrival delay
-    distribution (includes substitute delay for cancellations)."""
-    summaries: list[dict] = []
-    for f in sorted(DATA_DIR.glob("*.jsonl.gz")):
-        date_str = f.stem.replace(".jsonl", "")
-        rows: list[dict] = []
-        with gzip.open(f, "rt", encoding="utf-8") as fh:
-            for line in fh:
-                row = json.loads(line)
-                if row.get("line_name") not in RELEVANT_LINES:
-                    continue
-                normalize_row(row)
-                rows.append(row)
-        if not rows:
-            continue
-        journeys = build_journeys(rows)
-        journeys = {v: s for v, s in journeys.items() if is_on_axis(s)}
-        cancelled_local: dict[str, int | None] = {}
-        for vj, stops in journeys.items():
-            if is_origin_cancelled(stops):
-                cancelled_local[vj] = substitute_delay_sec(stops, journeys)
-        delays: list[int] = []
-        for vj, stops in journeys.items():
-            if vj in cancelled_local:
-                continue
-            d = max_arrival_delay(stops)
-            if d is not None:
-                delays.append(d)
-        for d in cancelled_local.values():
-            if d is not None:
-                delays.append(d)
-        if not delays:
-            continue
-        delays_sec = sorted(delays)
-        n_over_5 = sum(1 for d in delays_sec if d > 300)
-        summaries.append({
-            "date": date_str,
-            "type": day_type(date_str),
-            "n": len(delays_sec),
-            "cancelled": len(cancelled_local),
-            "pct_over_5": n_over_5 / len(delays_sec) * 100,
-            "p50_min": percentile(delays_sec, 50) / 60,
-            "p80_min": percentile(delays_sec, 80) / 60,
-            "p90_min": percentile(delays_sec, 90) / 60,
-            "p95_min": percentile(delays_sec, 95) / 60,
-            "p99_min": percentile(delays_sec, 99) / 60,
-            "delays_sec": delays_sec,  # kept for by-day-type aggregation
-        })
-    return summaries
-
-
 def percentile(values: list[float], p: float) -> float:
     """Linear-interpolation percentile (matches numpy default)."""
     if not values:
@@ -777,22 +654,92 @@ def format_dest(s: str) -> str:
     return s
 
 
+def last_collection_ts() -> datetime | None:
+    """Most recent run_ts across the latest data file (UTC)."""
+    files = sorted(DATA_DIR.glob("????-??-??.jsonl.gz"))
+    if not files:
+        return None
+    latest = ""
+    with gzip.open(files[-1], "rt", encoding="utf-8") as fh:
+        for line in fh:
+            latest = max(latest, json.loads(line).get("run_ts", ""))
+    return datetime.fromisoformat(latest) if latest else None
+
+
+def stale_banner() -> tuple[bool, list[str]]:
+    """Collection runs every 2 h; no new observation for STALE_HOURS means the
+    collector is broken (API change, quota, expired token...)."""
+    last = last_collection_ts()
+    now = datetime.now(timezone.utc)
+    if last is not None and now - last <= timedelta(hours=STALE_HOURS):
+        return False, []
+    since = f"depuis le {last.astimezone(PARIS_TZ):%d/%m/%Y %H:%M}" if last else "(aucune donnée)"
+    return True, [
+        f"> ⚠️ **Collecte interrompue {since}.** Les chiffres ci-dessous ne sont plus à jour. "
+        "Vérifier le workflow `collect` (identifiants SNCF, clé API, quota).",
+        "",
+    ]
+
+
+def recent_section() -> list[str]:
+    """7-day and month-to-date summary from the consolidated table built by
+    trains.py, plus links to the monthly reports and the dashboard."""
+    import report as R  # local import: report → trains → analyze
+    import trains as T
+
+    trains = T.read_csv(T.TRAINS_FILE)
+    days = T.read_csv(T.DAYS_FILE)
+    if not trains or not days:
+        return []
+    complete = {d["date"] for d in days if d["complete"] == "1"}
+    last_day = max(d["date"] for d in days)
+    week_start = (datetime.fromisoformat(last_day) - timedelta(days=6)).date().isoformat()
+    month = last_day[:7]
+    periods = [
+        ("7 derniers jours", [t for t in trains if week_start <= t["date"] <= last_day and t["date"] in complete]),
+        (f"Mois en cours ({R.month_label(month)})", [t for t in trains if t["month"] == month and t["date"] in complete]),
+    ]
+    rows = []
+    for label, rs in periods:
+        m = R.metrics(rs)
+        rows.append([label, len({t["date"] for t in rs}), m["n"], R.fp(m["regularity"]), R.fp(m["big_pct"]), R.fp(m["cancel_pct"]), f"{m['lost_min']:.0f}"])
+    known = {d["date"]: d for d in days}
+    incomplete = []
+    for k in range(7):
+        day = (datetime.fromisoformat(week_start) + timedelta(days=k)).date().isoformat()
+        if day not in known:
+            incomplete.append(f"{day} (aucune donnée)")
+        elif known[day]["complete"] != "1":
+            incomplete.append(day)
+    out = ["## 7 derniers jours et mois en cours", "",
+           "_Jours à collecte complète uniquement. Régularité = trains arrivés avec moins de 5 min de retard / trains ayant circulé._", "",
+           fmt_table(["Période", "Jours", "Trains", "Régularité", "≥ 15 min", "Supprimés", "Minutes perdues"], rows), ""]
+    if incomplete:
+        out += [f"_Jours exclus (collecte incomplète) : {', '.join(incomplete)}._", ""]
+    out += ["📅 **Historique** : [rapports mensuels et bilan annuel](reports/) · "
+            "[tableau de bord](docs/index.html).", ""]
+    return out
+
+
 def write_no_data() -> None:
     now = datetime.now(timezone.utc)
+    _, banner = stale_banner()
     OUT_FILE.write_text(
         f"# Statistiques TER Lyon ↔ Le Puy\n\n"
         f"_Mis à jour le {now:%Y-%m-%d %H:%M UTC} — pas de donnée disponible sur "
-        f"la fenêtre des dernières {WINDOW_HOURS} heures._\n"
+        f"la fenêtre des dernières {WINDOW_HOURS} heures._\n\n"
+        + "\n".join(banner + recent_section())
     )
 
 
 def main() -> None:
     DATA_DIR.mkdir(exist_ok=True)
+    stale, banner = stale_banner()
     rows = load_rows(WINDOW_HOURS)
     if not rows:
         write_no_data()
         print(f"Wrote {OUT_FILE} (no data)")
-        return
+        sys.exit("FAIL: no data in the last 24 h — collection is broken.")
 
     journeys = build_journeys(rows)
     # Restrict to trains that actually run on the Lyon ↔ Le Puy axis.
@@ -840,9 +787,10 @@ def main() -> None:
     lines.append("")
     lines.append(
         f"_Mis à jour le {now:%Y-%m-%d %H:%M UTC} — fenêtre des dernières "
-        f"{WINDOW_HOURS} heures. Trains REGIONAURA uniquement._"
+        f"{WINDOW_HOURS} heures. TER Auvergne-Rhône-Alpes uniquement._"
     )
     lines.append("")
+    lines.extend(banner)
     lines.append("## Vue d'ensemble")
     lines.append("")
     lines.append(f"- **Trains observés** : {total_observed}")
@@ -864,7 +812,7 @@ def main() -> None:
         lines.append("## Distribution des retards à l'arrivée")
         lines.append("")
         lines.append(
-            "**Périmètre :** TER REGIONAURA (Auvergne-Rhône-Alpes) sur l'axe "
+            "**Périmètre :** TER Auvergne-Rhône-Alpes sur l'axe "
             "Lyon ↔ Saint-Étienne ↔ Le Puy-en-Velay — trains qui passent par "
             "au moins 2 des 3 hubs (Lyon Part-Dieu/Perrache, Saint-Étienne "
             "Châteaucreux, Le Puy-en-Velay). Lignes C18 et P28 essentiellement. "
@@ -874,10 +822,10 @@ def main() -> None:
         )
         lines.append("")
         n = len(all_delay_values)
-        n_over_5 = sum(1 for d in all_delay_values if d > 300)
+        n_over_5 = sum(1 for d in all_delay_values if d >= DELAY_THRESHOLD_SEC)
         pct_5 = n_over_5 / n * 100
         lines.append(
-            f"**{pct_5:.1f} % des trains arrivent avec un retard supérieur à 5 min** "
+            f"**{pct_5:.1f} % des trains arrivent avec au moins 5 min de retard** "
             f"(fenêtre {WINDOW_HOURS} h glissante)."
         )
         lines.append("")
@@ -912,7 +860,7 @@ def main() -> None:
                 if not ds:
                     continue
                 n = len(ds)
-                n_over_5 = sum(1 for d in ds if d > 300)
+                n_over_5 = sum(1 for d in ds if d >= DELAY_THRESHOLD_SEC)
                 p90 = percentile(ds, 90) / 60
                 p99 = percentile(ds, 99) / 60
                 label_line = {
@@ -930,102 +878,10 @@ def main() -> None:
                     "à l'heure" if p99 < 0.5 else f"{p99:.0f} min",
                 ])
             lines.append(fmt_table(
-                ["Ligne", "Trains", "Annulés", "% > 5 min", "P90", "P99"],
+                ["Ligne", "Trains", "Annulés", "% ≥ 5 min", "P90", "P99"],
                 line_rows,
             ))
             lines.append("")
-
-        daily_gen = daily_general_summary()
-        if daily_gen:
-            # Aggregate by day type across the full history.
-            by_type: dict[str, list[int]] = defaultdict(list)
-            by_type_n_days: Counter[str] = Counter()
-            by_type_cancelled: Counter[str] = Counter()
-            for d in daily_gen:
-                t = d["type"]
-                by_type[t].extend(d["delays_sec"])
-                by_type_n_days[t] += 1
-                by_type_cancelled[t] += d["cancelled"]
-            if by_type:
-                lines.append("### Par type de jour (tout l'historique)")
-                lines.append("")
-                type_rows = []
-                for t in ("semaine", "weekend", "férié"):
-                    ds = by_type.get(t, [])
-                    if not ds:
-                        continue
-                    n = len(ds)
-                    n_over_5 = sum(1 for d in ds if d > 300)
-                    p90 = percentile(ds, 90) / 60
-                    p99 = percentile(ds, 99) / 60
-                    type_rows.append([
-                        t.capitalize(),
-                        str(by_type_n_days[t]),
-                        str(n),
-                        str(by_type_cancelled[t]),
-                        f"{n_over_5 / n * 100:.1f} %",
-                        "à l'heure" if p90 < 0.5 else f"{p90:.0f} min",
-                        "à l'heure" if p99 < 0.5 else f"{p99:.0f} min",
-                    ])
-                lines.append(fmt_table(
-                    ["Type", "Jours", "Trains", "Annulés", "% > 5 min", "P90", "P99"],
-                    type_rows,
-                ))
-                lines.append("")
-
-            dates_short = [d["date"][-5:] for d in daily_gen]
-            lines.append("### P90 par jour _(le 10 % le plus en retard reste sous cette barre)_")
-            lines.append("")
-            lines.extend(mermaid_line_chart(
-                "P90 retard à l'arrivée (min)",
-                dates_short,
-                [d["p90_min"] for d in daily_gen],
-            ))
-            lines.append("")
-            lines.append("### P99 par jour _(le pire 1 %, dominé par les retards lourds et annulations)_")
-            lines.append("")
-            lines.extend(mermaid_line_chart(
-                "P99 retard à l'arrivée (min)",
-                dates_short,
-                [d["p99_min"] for d in daily_gen],
-            ))
-            lines.append("")
-            lines.append("### Percentiles par jour")
-            lines.append("")
-
-            def fmt_gen(v: float) -> str:
-                return "à l'heure" if v < 0.5 else f"{v:.0f} min"
-
-            gen_rows = []
-            seen_notes: list[tuple[str, str, str]] = []  # (date, short, long)
-            for d in daily_gen:
-                note = DAY_NOTES.get(d["date"])
-                short_note = note[0] if note else ""
-                if note:
-                    seen_notes.append((d["date"], note[0], note[1]))
-                gen_rows.append([
-                    d["date"],
-                    d["type"],
-                    str(d["n"]),
-                    str(d["cancelled"]),
-                    f"{d['pct_over_5']:.1f} %",
-                    fmt_gen(d["p50_min"]),
-                    fmt_gen(d["p80_min"]),
-                    fmt_gen(d["p90_min"]),
-                    fmt_gen(d["p95_min"]),
-                    fmt_gen(d["p99_min"]),
-                    short_note,
-                ])
-            lines.append(fmt_table(
-                ["Jour", "Type", "Trains", "Annulés", "% > 5 min", "P50", "P80", "P90", "P95", "P99", "Note"],
-                gen_rows,
-            ))
-            lines.append("")
-            if seen_notes:
-                lines.append("**Contexte des jours annotés :**")
-                for date_iso, _short, long_txt in seen_notes:
-                    lines.append(f"- **{date_iso}** — {long_txt}")
-                lines.append("")
 
     # Motifs de retard: aggregate reasons across disrupted trains
     # (delayed ≥ 5 min or cancelled). One reason per train.
@@ -1038,7 +894,7 @@ def main() -> None:
         lines.append("## Motifs de retard (fenêtre 24 h)")
         lines.append("")
         lines.append(
-            "_Motifs remontés par l'API SNCF `/disruptions` pour les trains en retard "
+            "_Motifs remontés par l'API SNCF (`/disruptions`, puis flux SIRI SX depuis le 24/11/2026) pour les trains en retard "
             "≥ 5 min ou annulés sur la fenêtre. Un motif = un train._"
         )
         lines.append("")
@@ -1063,7 +919,7 @@ def main() -> None:
         n_ll = len(ll_journeys)
         n_ll_missed = sum(1 for j in ll_journeys if j["missed"])
         delays_sec = sorted(j["total_delay_sec"] for j in ll_journeys)
-        n_over_5 = sum(1 for d in delays_sec if d > 300)
+        n_over_5 = sum(1 for d in delays_sec if d >= DELAY_THRESHOLD_SEC)
         pct_over_5 = n_over_5 / n_ll * 100
         lines.append(
             f"{n_ll} trajets analysés (les deux sens fusionnés), dont "
@@ -1073,7 +929,7 @@ def main() -> None:
         )
         lines.append("")
         lines.append(
-            f"**{pct_over_5:.1f} %** des trajets avec un retard d'arrivée > 5 min."
+            f"**{pct_over_5:.1f} %** des trajets avec au moins 5 min de retard à l'arrivée."
         )
         lines.append("")
         pct_rows = []
@@ -1084,53 +940,7 @@ def main() -> None:
         lines.append(fmt_table(["Percentile", "Retard arrivée"], pct_rows))
         lines.append("")
 
-    # Daily evolution: merge Lyon → Le Puy and Le Puy → Lyon directions.
-    daily = daily_lyon_lepuy_summary()
-    if daily:
-        lines.append("## Évolution quotidienne Lyon ↔ Le Puy")
-        lines.append("")
-        lines.append(
-            "Retard à l'arrivée par jour, les deux sens fusionnés. Le retard "
-            "intègre l'effet d'une correspondance loupée à Saint-Étienne "
-            "(= attente du prochain train pris)."
-        )
-        lines.append("")
-        dates = [d["date"][-5:] for d in daily]
-        lines.append("### P90 par jour _(le 10 % le plus en retard reste sous cette barre)_")
-        lines.append("")
-        lines.extend(mermaid_line_chart(
-            "P90 retard Lyon ↔ Le Puy (min)", dates, [d["p90_min"] for d in daily]
-        ))
-        lines.append("")
-        lines.append("### P99 par jour _(le pire 1 %, dominé par les correspondances loupées)_")
-        lines.append("")
-        lines.extend(mermaid_line_chart(
-            "P99 retard Lyon ↔ Le Puy (min)", dates, [d["p99_min"] for d in daily]
-        ))
-        lines.append("")
-
-        # Daily percentile table — full breakdown 50/80/90/95/99 per day.
-        lines.append("### Percentiles par jour")
-        lines.append("")
-        def fmt(v: float) -> str:
-            return "à l'heure" if v < 0.5 else f"{v:.0f} min"
-        daily_rows = []
-        for d in daily:
-            daily_rows.append([
-                d["date"],
-                str(d["n"]),
-                str(d["missed"]),
-                fmt(d["p50_min"]),
-                fmt(d["p80_min"]),
-                fmt(d["p90_min"]),
-                fmt(d["p95_min"]),
-                fmt(d["p99_min"]),
-            ])
-        lines.append(fmt_table(
-            ["Jour", "Trajets", "Loupées", "P50", "P80", "P90", "P95", "P99"],
-            daily_rows,
-        ))
-        lines.append("")
+    lines.extend(recent_section())
 
     # Stats file gets a pointer to the detail file.
     lines.append(
@@ -1147,7 +957,7 @@ def main() -> None:
     detail.append("")
     detail.append(
         f"_Mis à jour le {now:%Y-%m-%d %H:%M UTC} — fenêtre des dernières "
-        f"{WINDOW_HOURS} heures. Trains REGIONAURA uniquement. "
+        f"{WINDOW_HOURS} heures. TER Auvergne-Rhône-Alpes uniquement. "
         f"Vue d'ensemble : [STATS.md]({OUT_FILE.name})._"
     )
     detail.append("")
@@ -1272,6 +1082,8 @@ def main() -> None:
         f"{len(delayed)} delayed, {len(cancelled)} cancelled, "
         f"{len(missed)} missed connections)."
     )
+    if stale:
+        sys.exit(f"FAIL: no collection run for more than {STALE_HOURS} h.")
 
 
 if __name__ == "__main__":

@@ -28,6 +28,7 @@ import pathlib
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Iterator
 
@@ -191,16 +192,20 @@ def fetch_disruption_reasons(from_dt: datetime) -> dict[str, dict[str, str]]:
                 (m.get("text", "") for m in d.get("messages", []) if m.get("text")),
                 "",
             )
-            if not msg:
-                continue
+            # Since the NeTEx/SIRI switch (2026-11-24) messages are always
+            # empty here; keep the effect anyway (analyze.py relies on
+            # ADDITIONAL_SERVICE) and take the text from the SIRI SX feed.
             reason = msg[:250]
             for io in d.get("impacted_objects", []):
                 pt = io.get("pt_object") or {}
                 if pt.get("embedded_type") != "trip":
                     continue
                 tid = pt.get("id", "")
-                # Keep the first (most detailed) reason seen per trip.
-                reasons.setdefault(tid, {"effect": effect, "reason": reason})
+                prev = reasons.get(tid)
+                # Keep the first reason seen per trip, but let a later entry
+                # with text replace an earlier text-less one.
+                if prev is None or (not prev["reason"] and reason):
+                    reasons[tid] = {"effect": effect, "reason": reason}
         next_link = next(
             (l["href"] for l in data.get("links", []) if l.get("type") == "next"),
             None,
@@ -209,6 +214,75 @@ def fetch_disruption_reasons(from_dt: datetime) -> dict[str, dict[str, str]]:
         params = None
         pages += 1
     return reasons
+
+
+# Passenger-information feed (SIRI Lite Situation Exchange) republished by
+# transport.data.gouv.fr. Since 2026-11-24 it is the only place where SNCF
+# still exposes the human-readable cause of a delay ("Cause : ...").
+SX_FEED_URL = "https://proxy.transport.data.gouv.fr/resource/sncf-siri-lite-situation-exchange"
+SIRI_NS = "{http://www.siri.org.uk/siri}"
+XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
+SX_RELEVANT = re.compile(r"retard|supprim|dessert pas|modifi|terminus|origine|cause", re.I)
+
+
+def _sx_effect(text: str) -> str:
+    t = text.lower()
+    if "supprim" in t:
+        return "NO_SERVICE"
+    if "dessert pas" in t or "terminus" in t or "origine" in t:
+        return "REDUCED_SERVICE"
+    if "retard" in t:
+        return "SIGNIFICANT_DELAYS"
+    return "OTHER_EFFECT"
+
+
+def fetch_sx_reasons(dates: set[str]) -> dict[tuple[str, str], dict[str, str]]:
+    """Return ``{(train_number, YYYY-MM-DD) → {'effect', 'reason'}}`` from the
+    SIRI SX feed, for situations that target specific trains and talk about
+    a delay, a cancellation or a modified service. When several situations
+    hit the same train/day, prefer one stating an explicit cause, then the
+    one with the shortest validity (most specific)."""
+    resp = requests.get(SX_FEED_URL, timeout=60)
+    resp.raise_for_status()
+    root = ET.fromstring(resp.content)
+    best: dict[tuple[str, str], tuple[tuple, dict[str, str]]] = {}
+    for sit in root.iter(f"{SIRI_NS}PtSituationElement"):
+        trains = {(e.text or "").strip() for e in sit.iter(f"{SIRI_NS}TrainNumberRef")} - {""}
+        if not trains:
+            continue
+
+        def fr(tag: str) -> str:
+            return next(
+                ((e.text or "").strip() for e in sit.findall(f"{SIRI_NS}{tag}") if e.get(XML_LANG) == "FR"),
+                "",
+            )
+
+        summary, desc = fr("Summary"), fr("Description")
+        text = f"{summary}\n{desc}"
+        if not SX_RELEVANT.search(text):
+            continue
+        cause = re.search(r"(?:Cause|motif suivant)\s*:\s*(.+)", desc)
+        if cause:
+            reason = cause.group(1).strip()
+        else:
+            reason = next((p.strip() for p in desc.split("\n") if p.strip()), summary)
+        if not reason:
+            continue
+        start = sit.findtext(f"{SIRI_NS}ValidityPeriod/{SIRI_NS}StartTime") or ""
+        end = sit.findtext(f"{SIRI_NS}ValidityPeriod/{SIRI_NS}EndTime") or ""
+        start_d, end_d = start[:10] or "0000-00-00", end[:10] or "9999-99-99"
+        days = [d for d in dates if start_d <= d <= end_d]
+        if not days:
+            continue
+        span = (datetime.fromisoformat(end).timestamp() - datetime.fromisoformat(start).timestamp()) if start and end else float("inf")
+        rank = (0 if cause else 1, span)
+        info = {"effect": _sx_effect(text), "reason": reason[:250]}
+        for train in trains:
+            for d in days:
+                k = (train, d)
+                if k not in best or rank < best[k][0]:
+                    best[k] = (rank, info)
+    return {k: v for k, (_, v) in best.items()}
 
 
 def delay_seconds(scheduled: datetime | None, realtime: datetime | None) -> int | None:
@@ -404,12 +478,21 @@ def collect_window(from_dt: datetime, target_date: date) -> pathlib.Path:
     except Exception as e:
         print(f"  Warn: disruption fetch failed ({e}); skipping reason enrichment", file=sys.stderr)
         disruption_reasons = {}
+    try:
+        sx_reasons = fetch_sx_reasons({r["base_dt"][:10] for r in existing.values() if r.get("base_dt")})
+    except Exception as e:
+        print(f"  Warn: SIRI SX fetch failed ({e}); skipping SX reasons", file=sys.stderr)
+        sx_reasons = {}
     enriched = 0
     for row in existing.values():
-        tk = trip_key(row["vj_id"])
-        info = disruption_reasons.get(tk)
-        if not info:
+        nav = disruption_reasons.get(trip_key(row["vj_id"])) or {}
+        sx = sx_reasons.get((row.get("train_name", ""), (row.get("base_dt") or "")[:10])) or {}
+        if not nav and not sx:
             continue
+        info = {
+            "effect": nav.get("effect") or sx.get("effect", ""),
+            "reason": nav.get("reason") or sx.get("reason", "") or row.get("disruption_reason", ""),
+        }
         if row.get("disruption_reason") != info["reason"] or row.get("disruption_effect") != info["effect"]:
             row["disruption_effect"] = info["effect"]
             row["disruption_reason"] = info["reason"]

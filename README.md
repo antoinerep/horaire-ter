@@ -41,6 +41,10 @@ Three layers, all optional and independent:
    on success and `/fail` on error. Healthchecks notifies you (email /
    Slack / Discord / SMS) if no ping arrives in time — catches GitHub
    Actions itself being unavailable.
+4. **Stalled-collection alert** (built into `analyze.py`, daily). If no
+   collection run landed for more than 6 h, `STATS.md` gets a warning banner
+   and the `analyze` workflow ends red → layer 1 fires. Catches a collector
+   that fails without anyone noticing (e.g. the 2026-11-24 SNCF id change).
 
 ## Output
 
@@ -49,11 +53,12 @@ Three layers, all optional and independent:
 ```json
 {
   "run_ts": "2026-06-24T10:00:00+00:00",
-  "vj_id": "vehicle_journey:SNCF:2026-06-24:890300:1187:Train",
+  "vj_id": "vehicle_journey:SNC:FR:ServiceJourney::SN890300FERRE_13529703@2026-06-24",
   "train_name": "890300",
-  "line_name": "REGIONAURA",
+  "line_name": "TER",
+  "line_code": "C18",
   "direction": "Saint-Étienne Châteaucreux",
-  "stop_id": "stop_area:SNCF:87723197",
+  "stop_id": "stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
   "stop_name": "Lyon Part Dieu",
   "kind": "dep",
   "base_dt": "2026-06-24T07:12:00",
@@ -62,6 +67,12 @@ Three layers, all optional and independent:
   "freshness": "realtime"
 }
 ```
+
+Since 2026-11-24 the SNCF API is fed by NeTEx/SIRI: ids changed (see
+`LEGACY_STOP_IDS` in `analyze.py` for the old → new stop mapping, applied
+when reading history). NeTEx vj ids carry no date, so `collect.py` appends
+`@YYYY-MM-DD`. Delay causes now come from the SIRI SX passenger-information
+feed (transport.data.gouv.fr), matched by train number and date.
 
 Re-runs append new observations and refresh existing rows when a `base_schedule`
 entry is later upgraded to `realtime`.
@@ -78,25 +89,43 @@ the two extra Le Puy stops on lines P37 (toward Clermont-Ferrand) and P85
 35 stops × 2 endpoints (departures + arrivals) × 12 runs/day ≈ 840 calls/day.
 Quota is 5 000/day → comfortable margin.
 
-## Analysis (after a few weeks of data)
+## Analysis & reporting
 
-```python
-import gzip, json, pathlib, statistics
+The daily `analyze` workflow runs, in order:
 
-delays = []
-for f in sorted(pathlib.Path("data").glob("*.jsonl.gz")):
-    with gzip.open(f, "rt") as fh:
-        for line in fh:
-            row = json.loads(line)
-            if row["kind"] == "arr" and row["delay_sec"] is not None:
-                delays.append(row["delay_sec"])
+1. **`trains.py`** — consolidates raw observations into
+   `data/trains.csv.gz` (one row per axis train per day: line, direction,
+   departure time, delay at the last observed stop, max delay, cancellation,
+   substitute wait, cause), `data/days.csv` (collection quality per day,
+   connections) and `data/segments.csv` (delay gained between consecutive
+   stops, per month). A day is **complete** with ≥ 8 collection runs and
+   ≥ 70 % of the trains seen on similar days; incomplete days are excluded
+   from every aggregate and flagged in reports.
+2. **`report.py`** — `reports/AAAA-MM.md` (one per month),
+   `reports/bilan-AAAA.md` (yearly review) and `docs/index.html` (dashboard,
+   GitHub Pages ready: Settings → Pages → `main` / `docs`). Fetches daily
+   weather at Saint-Étienne (Open-Meteo) and the official monthly TER AURA
+   regularity (SNCF open data) as a benchmark; both cached in `data/`.
+3. **`analyze.py`** — short `STATS.md` (last 24 h, last 7 days, month to
+   date) and `DETAIL.md`.
 
-late = [d for d in delays if d >= 300]  # SNCF's "5 min" threshold
-print(f"% late: {len(late) / len(delays):.1%}")
-print(f"avg delay (late only): {statistics.mean(late) / 60:.1f} min")
+Definitions: a train is **late** when it arrives with **≥ 5 min** delay
+(SNCF announces delays rounded to 5 min); **regularity** = on-time trains /
+trains that ran, like the official SNCF figure; cancellations are counted
+separately and, for the passenger view, valued at the wait until the next
+train in the same direction.
+
+`events.json` lists known events (weather, strikes, works) and **series
+breaks** (API change, yearly timetable change): add an entry there and it
+shows up in reports and on the dashboard.
+
+Ad-hoc queries with DuckDB:
+
+```sql
+-- regularity per month and line
+SELECT month, line,
+       round(100 * avg(CASE WHEN delay_term_min < 5 THEN 1 ELSE 0 END), 1) AS regularity
+FROM 'data/trains.csv.gz' t JOIN 'data/days.csv' d USING (date)
+WHERE d.complete = 1 AND t.cancelled = 0
+GROUP BY ALL ORDER BY ALL;
 ```
-
-For missed connections at Saint-Étienne Châteaucreux: filter rows with
-`stop_id == "stop_area:SNCF:87726000"`, pair arriving trains from Lyon with
-departing trains toward Le Puy, flag pairs where `realtime_dt` of arrival is
-within 3 min of `base_dt` of departure.
