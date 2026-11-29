@@ -1,6 +1,6 @@
 # Détails Lyon ↔ Le Puy
 
-_Mis à jour le 2026-11-29 20:32 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement. Vue d'ensemble : [STATS.md](STATS.md)._
+_Mis à jour le 2026-11-29 20:39 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement. Vue d'ensemble : [STATS.md](STATS.md)._
 
 ## Correspondances à St-Étienne Châteaucreux
 

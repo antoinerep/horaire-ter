@@ -1,0 +1,74 @@
+[
+ {
+  "date": "2026-07-08",
+  "kind": "anomalie",
+  "short": "⚠ motif non communiqué",
+  "long": "Journée anormale détectée automatiquement : 14 trains supprimés et 32 en retard ≥ 5 min sur 128 (36 % perturbés, habituel ≈ 9 %). Aucun motif communiqué par la SNCF. Lignes touchées : C18 (33), C18+P28 (12), P28 (1)."
+ },
+ {
+  "date": "2026-08-25",
+  "kind": "anomalie",
+  "short": "⚠ Accident de personne",
+  "long": "Journée anormale détectée automatiquement : 10 trains supprimés et 16 en retard ≥ 5 min sur 126 (21 % perturbés, habituel ≈ 9 %). Motif principal : « Accident de personne » (12 trains). Lignes touchées : C18 (20), C18+P28 (4), P28 (2)."
+ },
+ {
+  "date": "2026-08-28",
+  "kind": "anomalie",
+  "short": "⚠ Réutilisation d'un train",
+  "long": "Journée anormale détectée automatiquement : 14 trains supprimés et 22 en retard ≥ 5 min sur 126 (29 % perturbés, habituel ≈ 9 %). Motif principal : « Réutilisation d'un train » (12 trains), 2 trains sans motif. Lignes touchées : C18 (25), C18+P28 (6), P28 (5)."
+ },
+ {
+  "date": "2026-09-01",
+  "kind": "anomalie",
+  "short": "⚠ Panne d'un train",
+  "long": "Journée anormale détectée automatiquement : 37 trains supprimés et 20 en retard ≥ 5 min sur 126 (45 % perturbés, habituel ≈ 10 %). Motif principal : « Panne d'un train » (36 trains). Lignes touchées : C18 (33), C18+P28 (21), P28 (3)."
+ },
+ {
+  "date": "2026-09-15",
+  "kind": "anomalie",
+  "short": "⚠ Obstacle sur la voie",
+  "long": "Journée anormale détectée automatiquement : 8 trains supprimés et 21 en retard ≥ 5 min sur 126 (23 % perturbés, habituel ≈ 10 %). Motif principal : « Obstacle sur la voie » (19 trains). Lignes touchées : C18 (25), C18+P28 (4)."
+ },
+ {
+  "date": "2026-09-27",
+  "kind": "anomalie",
+  "short": "⚠ Réutilisation d'un train",
+  "long": "Journée anormale détectée automatiquement : 2 trains supprimés et 12 en retard ≥ 5 min sur 61 (23 % perturbés, habituel ≈ 9 %). Motif principal : « Réutilisation d'un train » (4 trains). Lignes touchées : C18 (12), P28 (2)."
+ },
+ {
+  "date": "2026-10-01",
+  "kind": "anomalie",
+  "short": "⚠ Panne d'une installation du réseau ferré",
+  "long": "Journée anormale détectée automatiquement : 15 trains supprimés et 20 en retard ≥ 5 min sur 121 (29 % perturbés, habituel ≈ 10 %). Motif principal : « Panne d'une installation du réseau ferré » (26 trains), 1 train sans motif. Lignes touchées : C18 (21), C18+P28 (10), P28 (4)."
+ },
+ {
+  "date": "2026-10-09",
+  "kind": "anomalie",
+  "short": "⚠ Acte de vandalisme",
+  "long": "Journée anormale détectée automatiquement : 10 trains supprimés et 21 en retard ≥ 5 min sur 122 (25 % perturbés, habituel ≈ 12 %). Motif principal : « Acte de vandalisme » (6 trains), 2 trains sans motif. Lignes touchées : C18 (26), P28 (4), C18+P28 (1)."
+ },
+ {
+  "date": "2026-10-21",
+  "kind": "anomalie",
+  "short": "⚠ Réutilisation d'un train",
+  "long": "Journée anormale détectée automatiquement : 6 trains supprimés et 19 en retard ≥ 5 min sur 106 (24 % perturbés, habituel ≈ 12 %). Motif principal : « Réutilisation d'un train » (8 trains), 5 trains sans motif. Lignes touchées : C18 (14), P28 (6), C18+P28 (5)."
+ },
+ {
+  "date": "2026-11-04",
+  "kind": "anomalie",
+  "short": "⚠ Obstacle sur la voie",
+  "long": "Journée anormale détectée automatiquement : 28 trains supprimés et 10 en retard ≥ 5 min sur 126 (30 % perturbés, habituel ≈ 11 %). Motif principal : « Obstacle sur la voie » (23 trains), 1 train sans motif. Lignes touchées : C18 (26), C18+P28 (10), P28 (2)."
+ },
+ {
+  "date": "2026-11-05",
+  "kind": "anomalie",
+  "short": "⚠ motif non communiqué",
+  "long": "Journée anormale détectée automatiquement : 72 trains supprimés et 7 en retard ≥ 5 min sur 126 (63 % perturbés, habituel ≈ 11 %). Motif non communiqué pour la plupart des trains ; motif le plus cité : « Difficulté de gestion du trafic sur le réseau ferré » (4 trains). Lignes touchées : C18 (43), C18+P28 (22), P28 (14)."
+ },
+ {
+  "date": "2026-11-19",
+  "kind": "anomalie",
+  "short": "⚠ Réutilisation d'un train",
+  "long": "Journée anormale détectée automatiquement : 8 trains supprimés et 27 en retard ≥ 5 min sur 126 (28 % perturbés, habituel ≈ 9 %). Motif principal : « Réutilisation d'un train » (9 trains), 5 trains sans motif. Lignes touchées : C18 (24), P28 (7), C18+P28 (4)."
+ }
+]

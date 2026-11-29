@@ -1,6 +1,6 @@
 # Statistiques TER Lyon ↔ Le Puy
 
-_Mis à jour le 2026-11-29 20:32 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement._
+_Mis à jour le 2026-11-29 20:39 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement._
 
 ## Vue d'ensemble
 
