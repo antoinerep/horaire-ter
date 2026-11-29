@@ -1,6 +1,6 @@
 # Statistiques TER Lyon ↔ Le Puy
 
-_Mis à jour le 2026-11-29 20:30 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement._
+_Mis à jour le 2026-11-29 20:32 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement._
 
 ## Vue d'ensemble
 
@@ -57,6 +57,6 @@ _Jours à collecte complète uniquement. Régularité = trains arrivés avec moi
 
 _Jours exclus (collecte incomplète) : 2026-11-24, 2026-11-25 (aucune donnée), 2026-11-26 (aucune donnée), 2026-11-27 (aucune donnée), 2026-11-28 (aucune donnée), 2026-11-29._
 
-📅 **Historique** : [rapports mensuels et bilan annuel](reports/) · [tableau de bord](docs/index.html).
+📅 **Historique** : [rapports mensuels et bilan annuel](reports/) · [tableau de bord](https://antoinerep.github.io/horaire-ter/).
 
 📄 **Listes détaillées** (trains en retard + correspondances) : voir [DETAIL.md](DETAIL.md).
