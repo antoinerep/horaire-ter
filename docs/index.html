@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retards TER Lyon–Le Puy</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f5f2; --surface-1: #fcfcfb; --border: #e4e2dc;
+    --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #7a7873;
+    --grid: #ebe9e4;
+    --series-1: #2a78d6; --series-2: #eb6834;
+    --seq-0: #ecebe7; --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #5598e7; --seq-4: #256abf; --seq-5: #104281;
+    --rupture: #7a7873;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #121211; --surface-1: #1a1a19; --border: #2e2d2a;
+      --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8d86;
+      --grid: #2a2927;
+      --series-1: #3987e5; --series-2: #d95926;
+      --seq-0: #262523; --seq-1: #104281; --seq-2: #1c5cab; --seq-3: #2a78d6; --seq-4: #5598e7; --seq-5: #9ec5f4;
+      --rupture: #8f8d86;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121211; --surface-1: #1a1a19; --border: #2e2d2a;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8d86;
+    --grid: #2a2927;
+    --series-1: #3987e5; --series-2: #d95926;
+    --seq-0: #262523; --seq-1: #104281; --seq-2: #1c5cab; --seq-3: #2a78d6; --seq-4: #5598e7; --seq-5: #9ec5f4;
+    --rupture: #8f8d86;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text-primary);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  .sub { color: var(--text-secondary); margin: 0 0 20px; font-size: .9rem; }
+  .note { color: var(--text-muted); font-size: .82rem; margin: 0 0 12px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .tile .v { font-size: 1.7rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tile .l { color: var(--text-secondary); font-size: .82rem; }
+  .card { margin-bottom: 16px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .chart { position: relative; height: 280px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .82rem; color: var(--text-secondary); margin: 4px 0 8px; }
+  .sw { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .sw.dash { background: repeating-linear-gradient(90deg, var(--series-2) 0 4px, transparent 4px 7px) !important; }
+  .cal { display: grid; grid-template-rows: repeat(7, 14px); grid-auto-flow: column; grid-auto-columns: 14px; gap: 3px; overflow-x: auto; padding-bottom: 6px; }
+  .cal div { border-radius: 3px; background: var(--seq-0); }
+  .cal div.inc { background: repeating-linear-gradient(45deg, var(--seq-0) 0 2px, var(--text-muted) 2px 3px); }
+  .cal div.ev { outline: 2px solid var(--text-secondary); outline-offset: -2px; }
+  .scale { display: flex; gap: 3px; align-items: center; font-size: .78rem; color: var(--text-muted); margin-top: 6px; }
+  .scale span.b { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; }
+  details summary { cursor: pointer; color: var(--text-secondary); font-size: .85rem; margin-top: 8px; }
+  ul.ev { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: .85rem; }
+  a { color: var(--series-1); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Retards TER Lyon ↔ Saint-Étienne ↔ Le Puy</h1>
+  <p class="sub" id="sub"></p>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="card">
+    <h2>Régularité par semaine</h2>
+    <p class="note">Part des trains ayant circulé arrivés avec moins de <span class="late"></span> min de retard (dernière gare observée). La référence SNCF couvre tout le TER Auvergne-Rhône-Alpes, par mois. Traits verticaux : ruptures de série.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--series-1)"></i>Axe Lyon–Le Puy (semaine)</span><span><i class="sw dash"></i>Officiel TER AURA (mois)</span></div>
+    <div class="chart"><canvas id="weekly" aria-label="Régularité hebdomadaire"></canvas></div>
+    <details><summary>Voir les données</summary><div class="scroll"><table id="weeklyTable"></table></div></details>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Trains supprimés par semaine</h2>
+      <p class="note">Part des trains programmés sur l'axe.</p>
+      <div class="chart"><canvas id="cancel" aria-label="Suppressions hebdomadaires"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Trains en retard par tranche horaire</h2>
+      <p class="note">Part des trains ayant circulé arrivés avec ≥ <span class="late"></span> min de retard, selon l'heure de départ prévue.</p>
+      <div class="chart"><canvas id="hours" aria-label="Régularité par tranche horaire"></canvas></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Calendrier des perturbations</h2>
+    <p class="note">Une case par jour (lignes : lundi → dimanche) : part des trains en retard ≥ <span class="late"></span> min ou supprimés. Hachuré : collecte incomplète, exclu des moyennes. Cerclé : événement connu.</p>
+    <div class="cal" id="cal" role="img" aria-label="Calendrier des perturbations"></div>
+    <div class="scale" id="scale"></div>
+  </section>
+
+  <section class="card">
+    <h2>Trains les plus souvent perturbés</h2>
+    <p class="note">Au moins 15 circulations, classés par part de circulations en retard ≥ <span class="late"></span> min ou supprimées.</p>
+    <div class="scroll"><table id="chronic"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Événements et ruptures</h2>
+    <ul class="ev" id="events"></ul>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const DATA = {"generated": "2026-11-29 20:30 UTC", "summary": {"n": 16011, "ran": 15486, "cancelled": 410, "late": 1502, "big": 318, "regularity": 90.30091695725172, "late_pct": 9.699083042748288, "big_pct": 2.0534676481983727, "cancel_pct": 2.5607394915995254, "disrupted_pct": 11.94179001936169, "lost_min": 44290.0, "p90": 0.0, "realtime_pct": 10.83005433764287}, "weekly": [{"week": "2026-W26", "regularity": 85.34704370179949, "cancel_pct": 1.2658227848101267, "big_pct": 2.570694087403599, "n": 395}, {"week": "2026-W27", "regularity": 90.09009009009009, "cancel_pct": 0.12836970474967907, "big_pct": 0.9009009009009009, "n": 779}, {"week": "2026-W28", "regularity": 87.16577540106951, "cancel_pct": 2.5673940949935816, "big_pct": 3.2085561497326207, "n": 779}, {"week": "2026-W29", "regularity": 90.35460992907801, "cancel_pct": 1.394700139470014, "big_pct": 2.127659574468085, "n": 717}, {"week": "2026-W30", "regularity": 90.88507265521797, "cancel_pct": 1.1612903225806452, "big_pct": 1.7173051519154559, "n": 775}, {"week": "2026-W31", "regularity": 93.42105263157895, "cancel_pct": 1.1612903225806452, "big_pct": 1.4473684210526316, "n": 775}, {"week": "2026-W32", "regularity": 92.3076923076923, "cancel_pct": 1.6774193548387095, "big_pct": 1.8567639257294428, "n": 775}, {"week": "2026-W33", "regularity": 90.70680628272252, "cancel_pct": 0.903225806451613, "big_pct": 1.7015706806282722, "n": 775}, {"week": "2026-W34", "regularity": 92.06762028608583, "cancel_pct": 0.6451612903225806, "big_pct": 1.0403120936280885, "n": 775}, {"week": "2026-W35", "regularity": 88.53591160220995, "cancel_pct": 4.031209362808843, "big_pct": 2.4861878453038675, "n": 769}, {"week": "2026-W36", "regularity": 90.19337016574586, "cancel_pct": 5.591677503250976, "big_pct": 1.5193370165745856, "n": 769}, {"week": "2026-W37", "regularity": 89.93377483443709, "cancel_pct": 1.6905071521456438, "big_pct": 1.7218543046357615, "n": 769}, {"week": "2026-W38", "regularity": 89.98664886515354, "cancel_pct": 1.948051948051948, "big_pct": 2.53671562082777, "n": 770}, {"week": "2026-W39", "regularity": 91.99346405228759, "cancel_pct": 1.6025641025641024, "big_pct": 1.1437908496732025, "n": 624}, {"week": "2026-W40", "regularity": 88.06818181818181, "cancel_pct": 4.679144385026738, "big_pct": 3.5511363636363638, "n": 748}, {"week": "2026-W41", "regularity": 90.45643153526972, "cancel_pct": 2.9372496662216285, "big_pct": 2.627939142461964, "n": 749}, {"week": "2026-W42", "regularity": 89.42731277533039, "cancel_pct": 0.8683068017366137, "big_pct": 2.2026431718061676, "n": 691}, {"week": "2026-W43", "regularity": 87.97564687975648, "cancel_pct": 1.345291479820628, "big_pct": 2.5875190258751903, "n": 669}, {"week": "2026-W44", "regularity": 93.05135951661632, "cancel_pct": 0.7473841554559043, "big_pct": 0.7552870090634441, "n": 669}, {"week": "2026-W45", "regularity": 88.68217054263566, "cancel_pct": 14.471968709256844, "big_pct": 3.10077519379845, "n": 767}, {"week": "2026-W46", "regularity": 93.47826086956522, "cancel_pct": 1.1396011396011396, "big_pct": 2.0289855072463765, "n": 702}, {"week": "2026-W47", "regularity": 90.49180327868852, "cancel_pct": 3.576982892690513, "big_pct": 2.459016393442623, "n": 643}, {"week": "2026-W48", "regularity": 88.18897637795276, "cancel_pct": 0.0, "big_pct": 3.937007874015748, "n": 127}], "calendar": [{"date": "2026-06-24", "complete": false, "events": "", "disrupted": 17.96875, "n": 128}, {"date": "2026-06-25", "complete": true, "events": "", "disrupted": 22.65625, "n": 128}, {"date": "2026-06-26", "complete": true, "events": "", "disrupted": 13.28125, "n": 128}, {"date": "2026-06-27", "complete": true, "events": "", "disrupted": 8.974358974358974, "n": 78}, {"date": "2026-06-28", "complete": true, "events": "", "disrupted": 14.754098360655737, "n": 61}, {"date": "2026-06-29", "complete": true, "events": "", "disrupted": 15.625, "n": 128}, {"date": "2026-06-30", "complete": true, "events": "", "disrupted": 12.5, "n": 128}, {"date": "2026-07-01", "complete": true, "events": "", "disrupted": 8.59375, "n": 128}, {"date": "2026-07-02", "complete": true, "events": "", "disrupted": 10.9375, "n": 128}, {"date": "2026-07-03", "complete": true, "events": "", "disrupted": 6.25, "n": 128}, {"date": "2026-07-04", "complete": true, "events": "", "disrupted": 5.128205128205128, "n": 78}, {"date": "2026-07-05", "complete": true, "events": "", "disrupted": 8.19672131147541, "n": 61}, {"date": "2026-07-06", "complete": true, "events": "", "disrupted": 9.375, "n": 128}, {"date": "2026-07-07", "complete": true, "events": "", "disrupted": 9.375, "n": 128}, {"date": "2026-07-08", "complete": true, "events": "canicule", "disrupted": 35.9375, "n": 128}, {"date": "2026-07-09", "complete": true, "events": "canicule", "disrupted": 14.84375, "n": 128}, {"date": "2026-07-10", "complete": true, "events": "", "disrupted": 14.0625, "n": 128}, {"date": "2026-07-11", "complete": true, "events": "", "disrupted": 8.974358974358974, "n": 78}, {"date": "2026-07-12", "complete": true, "events": "", "disrupted": 3.278688524590164, "n": 61}, {"date": "2026-07-13", "complete": true, "events": "", "disrupted": 11.627906976744185, "n": 129}, {"date": "2026-07-14", "complete": true, "events": "", "disrupted": 8.19672131147541, "n": 61}, {"date": "2026-07-15", "complete": true, "events": "", "disrupted": 13.953488372093023, "n": 129}, {"date": "2026-07-16", "complete": true, "events": "", "disrupted": 13.953488372093023, "n": 129}, {"date": "2026-07-17", "complete": true, "events": "orages", "disrupted": 12.4031007751938, "n": 129}, {"date": "2026-07-18", "complete": true, "events": "", "disrupted": 5.063291139240507, "n": 79}, {"date": "2026-07-19", "complete": true, "events": "", "disrupted": 3.278688524590164, "n": 61}, {"date": "2026-07-20", "complete": true, "events": "", "disrupted": 7.874015748031496, "n": 127}, {"date": "2026-07-21", "complete": true, "events": "", "disrupted": 13.385826771653544, "n": 127}, {"date": "2026-07-22", "complete": true, "events": "", "disrupted": 11.023622047244094, "n": 127}, {"date": "2026-07-23", "complete": true, "events": "", "disrupted": 11.811023622047244, "n": 127}, {"date": "2026-07-24", "complete": true, "events": "", "disrupted": 9.448818897637794, "n": 127}, {"date": "2026-07-25", "complete": true, "events": "", "disrupted": 3.79746835443038, "n": 79}, {"date": "2026-07-26", "complete": true, "events": "", "disrupted": 11.475409836065573, "n": 61}, {"date": "2026-07-27", "complete": true, "events": "", "disrupted": 7.086614173228346, "n": 127}, {"date": "2026-07-28", "complete": true, "events": "", "disrupted": 4.724409448818897, "n": 127}, {"date": "2026-07-29", "complete": true, "events": "", "disrupted": 3.149606299212598, "n": 127}, {"date": "2026-07-30", "complete": true, "events": "", "disrupted": 11.811023622047244, "n": 127}, {"date": "2026-07-31", "complete": true, "events": "", "disrupted": 14.173228346456693, "n": 127}, {"date": "2026-08-01", "complete": true, "events": "", "disrupted": 3.79746835443038, "n": 79}, {"date": "2026-08-02", "complete": true, "events": "", "disrupted": 6.557377049180328, "n": 61}, {"date": "2026-08-03", "complete": true, "events": "", "disrupted": 7.086614173228346, "n": 127}, {"date": "2026-08-04", "complete": true, "events": "", "disrupted": 9.448818897637794, "n": 127}, {"date": "2026-08-05", "complete": true, "events": "", "disrupted": 15.748031496062993, "n": 127}, {"date": "2026-08-06", "complete": true, "events": "", "disrupted": 7.086614173228346, "n": 127}, {"date": "2026-08-07", "complete": true, "events": "", "disrupted": 9.448818897637794, "n": 127}, {"date": "2026-08-08", "complete": true, "events": "", "disrupted": 3.79746835443038, "n": 79}, {"date": "2026-08-09", "complete": true, "events": "", "disrupted": 9.836065573770492, "n": 61}, {"date": "2026-08-10", "complete": true, "events": "", "disrupted": 8.661417322834646, "n": 127}, {"date": "2026-08-11", "complete": true, "events": "", "disrupted": 9.448818897637794, "n": 127}, {"date": "2026-08-12", "complete": true, "events": "", "disrupted": 11.023622047244094, "n": 127}, {"date": "2026-08-13", "complete": true, "events": "", "disrupted": 7.086614173228346, "n": 127}, {"date": "2026-08-14", "complete": true, "events": "", "disrupted": 11.023622047244094, "n": 127}, {"date": "2026-08-15", "complete": true, "events": "", "disrupted": 11.39240506329114, "n": 79}, {"date": "2026-08-16", "complete": true, "events": "", "disrupted": 14.754098360655737, "n": 61}, {"date": "2026-08-17", "complete": true, "events": "", "disrupted": 7.086614173228346, "n": 127}, {"date": "2026-08-18", "complete": true, "events": "", "disrupted": 7.086614173228346, "n": 127}, {"date": "2026-08-19", "complete": true, "events": "", "disrupted": 12.598425196850393, "n": 127}, {"date": "2026-08-20", "complete": true, "events": "", "disrupted": 8.661417322834646, "n": 127}, {"date": "2026-08-21", "complete": true, "events": "", "disrupted": 11.023622047244094, "n": 127}, {"date": "2026-08-22", "complete": true, "events": "", "disrupted": 5.063291139240507, "n": 79}, {"date": "2026-08-23", "complete": true, "events": "", "disrupted": 4.918032786885246, "n": 61}, {"date": "2026-08-24", "complete": true, "events": "", "disrupted": 10.317460317460316, "n": 126}, {"date": "2026-08-25", "complete": true, "events": "", "disrupted": 20.634920634920633, "n": 126}, {"date": "2026-08-26", "complete": true, "events": "", "disrupted": 11.904761904761903, "n": 126}, {"date": "2026-08-27", "complete": true, "events": "", "disrupted": 9.523809523809524, "n": 126}, {"date": "2026-08-28", "complete": true, "events": "", "disrupted": 28.57142857142857, "n": 126}, {"date": "2026-08-29", "complete": true, "events": "", "disrupted": 10.256410256410255, "n": 78}, {"date": "2026-08-30", "complete": true, "events": "", "disrupted": 6.557377049180328, "n": 61}, {"date": "2026-08-31", "complete": true, "events": "", "disrupted": 9.523809523809524, "n": 126}, {"date": "2026-09-01", "complete": true, "events": "", "disrupted": 45.23809523809524, "n": 126}, {"date": "2026-09-02", "complete": true, "events": "", "disrupted": 10.317460317460316, "n": 126}, {"date": "2026-09-03", "complete": true, "events": "", "disrupted": 7.936507936507936, "n": 126}, {"date": "2026-09-04", "complete": true, "events": "", "disrupted": 11.11111111111111, "n": 126}, {"date": "2026-09-05", "complete": true, "events": "", "disrupted": 3.8461538461538463, "n": 78}, {"date": "2026-09-06", "complete": true, "events": "", "disrupted": 8.19672131147541, "n": 61}, {"date": "2026-09-07", "complete": true, "events": "", "disrupted": 10.317460317460316, "n": 126}, {"date": "2026-09-08", "complete": true, "events": "", "disrupted": 5.555555555555555, "n": 126}, {"date": "2026-09-09", "complete": true, "events": "", "disrupted": 12.698412698412698, "n": 126}, {"date": "2026-09-10", "complete": true, "events": "", "disrupted": 11.904761904761903, "n": 126}, {"date": "2026-09-11", "complete": true, "events": "", "disrupted": 19.841269841269842, "n": 126}, {"date": "2026-09-12", "complete": true, "events": "", "disrupted": 11.538461538461538, "n": 78}, {"date": "2026-09-13", "complete": true, "events": "", "disrupted": 6.557377049180328, "n": 61}, {"date": "2026-09-14", "complete": true, "events": "", "disrupted": 4.761904761904762, "n": 126}, {"date": "2026-09-15", "complete": true, "events": "", "disrupted": 23.015873015873016, "n": 126}, {"date": "2026-09-16", "complete": true, "events": "", "disrupted": 13.492063492063492, "n": 126}, {"date": "2026-09-17", "complete": true, "events": "", "disrupted": 16.666666666666664, "n": 126}, {"date": "2026-09-18", "complete": true, "events": "", "disrupted": 7.936507936507936, "n": 126}, {"date": "2026-09-19", "complete": true, "events": "", "disrupted": 6.329113924050633, "n": 79}, {"date": "2026-09-20", "complete": true, "events": "", "disrupted": 3.278688524590164, "n": 61}, {"date": "2026-09-21", "complete": false, "events": "", "disrupted": 34.11764705882353, "n": 85}, {"date": "2026-09-22", "complete": true, "events": "", "disrupted": 18.487394957983195, "n": 119}, {"date": "2026-09-23", "complete": true, "events": "", "disrupted": 5.737704918032787, "n": 122}, {"date": "2026-09-24", "complete": true, "events": "", "disrupted": 4.098360655737705, "n": 122}, {"date": "2026-09-25", "complete": true, "events": "", "disrupted": 7.377049180327869, "n": 122}, {"date": "2026-09-26", "complete": true, "events": "", "disrupted": 2.564102564102564, "n": 78}, {"date": "2026-09-27", "complete": true, "events": "", "disrupted": 22.950819672131146, "n": 61}, {"date": "2026-09-28", "complete": true, "events": "", "disrupted": 9.836065573770492, "n": 122}, {"date": "2026-09-29", "complete": true, "events": "", "disrupted": 16.39344262295082, "n": 122}, {"date": "2026-09-30", "complete": true, "events": "", "disrupted": 14.754098360655737, "n": 122}, {"date": "2026-10-01", "complete": true, "events": "", "disrupted": 28.92561983471074, "n": 121}, {"date": "2026-10-02", "complete": true, "events": "", "disrupted": 15.573770491803279, "n": 122}, {"date": "2026-10-03", "complete": true, "events": "", "disrupted": 5.128205128205128, "n": 78}, {"date": "2026-10-04", "complete": true, "events": "", "disrupted": 18.0327868852459, "n": 61}, {"date": "2026-10-05", "complete": true, "events": "", "disrupted": 9.01639344262295, "n": 122}, {"date": "2026-10-06", "complete": true, "events": "", "disrupted": 12.295081967213115, "n": 122}, {"date": "2026-10-07", "complete": true, "events": "", "disrupted": 15.573770491803279, "n": 122}, {"date": "2026-10-08", "complete": true, "events": "", "disrupted": 4.098360655737705, "n": 122}, {"date": "2026-10-09", "complete": true, "events": "", "disrupted": 25.40983606557377, "n": 122}, {"date": "2026-10-10", "complete": true, "events": "", "disrupted": 5.128205128205128, "n": 78}, {"date": "2026-10-11", "complete": true, "events": "", "disrupted": 9.836065573770492, "n": 61}, {"date": "2026-10-12", "complete": true, "events": "", "disrupted": 11.904761904761903, "n": 126}, {"date": "2026-10-13", "complete": true, "events": "", "disrupted": 13.492063492063492, "n": 126}, {"date": "2026-10-14", "complete": true, "events": "", "disrupted": 5.555555555555555, "n": 126}, {"date": "2026-10-15", "complete": true, "events": "", "disrupted": 10.317460317460316, "n": 126}, {"date": "2026-10-16", "complete": true, "events": "", "disrupted": 14.285714285714285, "n": 126}, {"date": "2026-10-17", "complete": false, "events": "", "disrupted": null, "n": 0}, {"date": "2026-10-18", "complete": true, "events": "", "disrupted": 13.114754098360656, "n": 61}, {"date": "2026-10-19", "complete": true, "events": "", "disrupted": 11.320754716981133, "n": 106}, {"date": "2026-10-20", "complete": true, "events": "", "disrupted": 11.320754716981133, "n": 106}, {"date": "2026-10-21", "complete": true, "events": "", "disrupted": 23.58490566037736, "n": 106}, {"date": "2026-10-22", "complete": true, "events": "", "disrupted": 9.433962264150944, "n": 106}, {"date": "2026-10-23", "complete": true, "events": "", "disrupted": 16.037735849056602, "n": 106}, {"date": "2026-10-24", "complete": true, "events": "", "disrupted": 5.128205128205128, "n": 78}, {"date": "2026-10-25", "complete": true, "events": "", "disrupted": 13.114754098360656, "n": 61}, {"date": "2026-10-26", "complete": true, "events": "", "disrupted": 7.547169811320755, "n": 106}, {"date": "2026-10-27", "complete": true, "events": "", "disrupted": 11.320754716981133, "n": 106}, {"date": "2026-10-28", "complete": true, "events": "", "disrupted": 5.660377358490567, "n": 106}, {"date": "2026-10-29", "complete": true, "events": "", "disrupted": 4.716981132075472, "n": 106}, {"date": "2026-10-30", "complete": true, "events": "", "disrupted": 6.60377358490566, "n": 106}, {"date": "2026-10-31", "complete": true, "events": "", "disrupted": 7.6923076923076925, "n": 78}, {"date": "2026-11-01", "complete": true, "events": "", "disrupted": 11.475409836065573, "n": 61}, {"date": "2026-11-02", "complete": true, "events": "", "disrupted": 11.904761904761903, "n": 126}, {"date": "2026-11-03", "complete": true, "events": "", "disrupted": 11.11111111111111, "n": 126}, {"date": "2026-11-04", "complete": true, "events": "", "disrupted": 30.158730158730158, "n": 126}, {"date": "2026-11-05", "complete": true, "events": "", "disrupted": 62.698412698412696, "n": 126}, {"date": "2026-11-06", "complete": true, "events": "", "disrupted": 22.58064516129032, "n": 124}, {"date": "2026-11-07", "complete": true, "events": "", "disrupted": 5.128205128205128, "n": 78}, {"date": "2026-11-08", "complete": true, "events": "", "disrupted": 9.836065573770492, "n": 61}, {"date": "2026-11-09", "complete": true, "events": "", "disrupted": 7.936507936507936, "n": 126}, {"date": "2026-11-10", "complete": true, "events": "", "disrupted": 6.349206349206349, "n": 126}, {"date": "2026-11-11", "complete": true, "events": "", "disrupted": 3.389830508474576, "n": 59}, {"date": "2026-11-12", "complete": true, "events": "", "disrupted": 7.142857142857142, "n": 126}, {"date": "2026-11-13", "complete": true, "events": "", "disrupted": 4.761904761904762, "n": 126}, {"date": "2026-11-14", "complete": true, "events": "", "disrupted": 17.94871794871795, "n": 78}, {"date": "2026-11-15", "complete": true, "events": "", "disrupted": 6.557377049180328, "n": 61}, {"date": "2026-11-16", "complete": true, "events": "", "disrupted": 9.523809523809524, "n": 126}, {"date": "2026-11-17", "complete": false, "events": "", "disrupted": 14.457831325301203, "n": 83}, {"date": "2026-11-18", "complete": true, "events": "", "disrupted": 12.698412698412698, "n": 126}, {"date": "2026-11-19", "complete": true, "events": "", "disrupted": 27.77777777777778, "n": 126}, {"date": "2026-11-20", "complete": true, "events": "", "disrupted": 12.698412698412698, "n": 126}, {"date": "2026-11-21", "complete": true, "events": "", "disrupted": 1.282051282051282, "n": 78}, {"date": "2026-11-22", "complete": true, "events": "", "disrupted": 1.639344262295082, "n": 61}, {"date": "2026-11-23", "complete": true, "events": "", "disrupted": 11.811023622047244, "n": 127}, {"date": "2026-11-24", "complete": false, "events": "API NeTEx/SIRI; collecte KO", "disrupted": 11.811023622047244, "n": 127}, {"date": "2026-11-29", "complete": false, "events": "collecte KO", "disrupted": 0.0, "n": 24}], "hours": [{"band": "avant 7 h", "late_pct": 8.264033264033264, "cancel_pct": 3.1730292513634106}, {"band": "7-9 h (pointe)", "late_pct": 10.379858657243817, "cancel_pct": 3.9983164983164983}, {"band": "9-16 h", "late_pct": 11.143543956043956, "cancel_pct": 1.9266208745183446}, {"band": "16-19 h (pointe)", "late_pct": 7.321274763135229, "cancel_pct": 2.9013539651837523}, {"band": "après 19 h", "late_pct": 10.246107483676544, "cancel_pct": 1.5270935960591134}], "official": [{"month": "2026-06", "regularity": 87.07000000000001}, {"month": "2026-07", "regularity": 88.13}, {"month": "2026-08", "regularity": 89.67}, {"month": "2026-09", "regularity": 90.56}, {"month": "2026-10", "regularity": 89.13}], "chronic": [["886760", "11:07 Lyon → St-Étienne", 94, "44 %", "2 %", 3, "5 min", "Difficulté de gestion du trafic sur le réseau ferré"], ["886730", "15:24 Lyon → St-Étienne", 104, "38 %", "2 %", 5, "5 min", "Difficulté de gestion du trafic sur le réseau ferré"], ["886720", "12:24 Lyon → St-Étienne", 104, "33 %", "4 %", 3, "5 min", "Incident lors de la préparation du train"], ["886809", "07:20 St-Étienne → Lyon", 149, "32 %", "3 %", 5, "5 min", "Réutilisation d'un train"], ["886714", "09:07 Lyon → St-Étienne", 149, "30 %", "4 %", 3, "5 min", "Difficulté de gestion du trafic sur le réseau ferré"], ["886736", "17:24 Lyon → St-Étienne", 104, "30 %", "5 %", 2, "5 min", "Difficulté de gestion du trafic sur le réseau ferré"], ["886760", "11:54 Lyon → St-Étienne", 45, "29 %", "11 %", 0, "5 min", "Difficulté de gestion du trafic sur le réseau ferré"], ["886708", "07:37 Lyon → St-Étienne", 104, "29 %", "2 %", 15, "5 min", "Difficulté de gestion du trafic sur le réseau ferré"], ["886732", "16:24 Lyon → St-Étienne", 104, "29 %", "2 %", 4, "5 min", "Incident lors de la préparation du train"], ["886746", "19:07 Lyon → St-Étienne", 128, "27 %", "4 %", 8, "5 min", "Difficulté de gestion du trafic sur le réseau ferré"], ["886825", "12:50 St-Étienne → Lyon", 94, "27 %", "4 %", 4, "5 min", "Réutilisation d'un train"], ["886762", "14:24 Lyon → St-Étienne", 104, "26 %", "6 %", 1, "5 min", "Incident lors de la préparation du train"], ["886716", "10:54 Lyon → St-Étienne", 139, "26 %", "4 %", 3, "5 min", "Incident lors de la préparation du train"], ["886738", "17:07 Lyon → St-Étienne", 125, "26 %", "2 %", 7, "5 min", "Difficulté de gestion du trafic sur le réseau ferré"], ["886821", "11:50 St-Étienne → Lyon", 94, "26 %", "3 %", 2, "5 min", "Incident lors de la préparation du train"]], "events": [{"date": "2026-07-08", "end": "2026-07-09", "kind": "meteo", "short": "canicule", "long": "Vague de chaleur, 40 °C vallée du Rhône. SNCF a réduit son plan de transport aux heures chaudes (14 h-19 h). Alerte orange sur 67 départements le 9/07, plusieurs départements du Sud-Est en alerte rouge."}, {"date": "2026-07-17", "kind": "meteo", "short": "orages", "long": "Orages violents en AURA : interruptions Lyon-Bourg-en-Bresse (Villars-les-Dombes), Lyon-Roanne (Régny), Lyon-Annecy."}, {"date": "2026-11-24", "kind": "rupture", "short": "API NeTEx/SIRI", "long": "L'API SNCF passe aux sources NeTEx (théorique) et SIRI (temps réel) : nouveaux identifiants, part d'observations temps réel ~12 % → ~3 %, motifs de retard désormais pris dans le flux SIRI SX. Les séries avant/après ne sont pas strictement comparables."}, {"date": "2026-11-24", "end": "2026-11-29", "kind": "collecte", "short": "collecte KO", "long": "Collecte interrompue (identifiants SNCF obsolètes après la bascule NeTEx) puis 24 h sans temps réel annoncées par la SNCF. Données manquantes ou partielles."}, {"date": "2026-12-13", "kind": "rupture", "short": "SA 2027", "long": "Changement de service annuel SNCF (grilles horaires et numéros de trains 2027). Comparer les trains par numéro de part et d'autre avec prudence."}], "late": 5, "late_big": 15};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const pct = (v, d = 1) => v == null ? "—" : v.toFixed(d).replace(".", ",") + " %";
+document.querySelectorAll(".late").forEach(e => e.textContent = DATA.late);
+document.getElementById("sub").textContent =
+  `Mis à jour le ${DATA.generated} · ${DATA.summary.n} trains sur les jours exploitables · retards SNCF arrondis à 5 min`;
+
+const s = DATA.summary;
+const tiles = [
+  [pct(s.regularity), "Régularité (moins de " + DATA.late + " min)"],
+  [pct(s.big_pct), "Retards ≥ " + DATA.late_big + " min"],
+  [pct(s.cancel_pct), "Trains supprimés"],
+  [Math.round(s.lost_min / 60).toLocaleString("fr-FR") + " h", "Temps perdu cumulé"],
+  [DATA.calendar.filter(d => d.complete).length + " j", "Jours exploitables"],
+];
+document.getElementById("tiles").innerHTML = tiles.map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
+// ISO week of a date string, to place monthly and event marks on the weekly axis.
+function isoWeek(ds) {
+  const d = new Date(ds + "T12:00:00Z"); const day = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - day + 3);
+  const y = d.getUTCFullYear(); const jan4 = new Date(Date.UTC(y, 0, 4));
+  const w = 1 + Math.round(((d - jan4) / 864e5 - 3 + ((jan4.getUTCDay() + 6) % 7)) / 7);
+  return `${y}-W${String(w).padStart(2, "0")}`;
+}
+const weeks = DATA.weekly.map(w => w.week);
+const offByMonth = Object.fromEntries(DATA.official.map(o => [o.month, o.regularity]));
+const weekMonth = w => { const [y, n] = w.split("-W"); const d = new Date(Date.UTC(+y, 0, 4 + (n - 1) * 7)); return d.toISOString().slice(0, 7); };
+const ruptureWeeks = DATA.events.filter(e => e.kind === "rupture").map(e => ({ week: isoWeek(e.date), label: e.short }));
+
+const rupturePlugin = {
+  id: "ruptures",
+  afterDatasetsDraw(chart) {
+    const { ctx, chartArea: a, scales: { x } } = chart;
+    ctx.save(); ctx.strokeStyle = css("--rupture"); ctx.fillStyle = css("--text-muted");
+    ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.font = "11px system-ui";
+    for (const r of ruptureWeeks) {
+      const i = weeks.indexOf(r.week); if (i < 0) continue;
+      const px = x.getPixelForValue(i);
+      ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
+      const right = px + 4 + ctx.measureText(r.label).width > a.right;
+      ctx.textAlign = right ? "right" : "left";
+      ctx.fillText(r.label, right ? px - 4 : px + 4, a.top + 10);
+    }
+    ctx.restore();
+  },
+};
+
+function baseOpts(yTitle, yMin, yMax) {
+  return {
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: { mode: "index", intersect: false },
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => `${c.dataset.label} : ${pct(c.parsed.y ?? c.parsed.x)}` } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: css("--text-muted"), maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+      y: { min: yMin, max: yMax, grid: { color: css("--grid") }, border: { display: false },
+           ticks: { color: css("--text-muted"), callback: v => v + " %" }, title: { display: false, text: yTitle } },
+    },
+  };
+}
+
+let charts = [];
+function draw() {
+  charts.forEach(c => c.destroy()); charts = [];
+  const reg = DATA.weekly.map(w => w.regularity);
+  const lo = Math.max(0, Math.floor(Math.min(...reg.filter(v => v != null), ...DATA.official.map(o => o.regularity)) / 5) * 5 - 5);
+  charts.push(new Chart(document.getElementById("weekly"), {
+    type: "line",
+    data: { labels: weeks.map(w => w.replace("-W", " S")), datasets: [
+      { label: "Axe Lyon–Le Puy", data: reg, borderColor: css("--series-1"), backgroundColor: css("--series-1"),
+        borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.25, spanGaps: false },
+      { label: "Officiel TER AURA", data: weeks.map(w => offByMonth[weekMonth(w)] ?? null), borderColor: css("--series-2"),
+        backgroundColor: css("--series-2"), borderWidth: 2, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 4, stepped: true },
+    ] },
+    options: baseOpts("Régularité", lo, 100), plugins: [rupturePlugin],
+  }));
+  charts.push(new Chart(document.getElementById("cancel"), {
+    type: "bar",
+    data: { labels: weeks.map(w => w.replace("-W", " S")), datasets: [
+      { label: "Supprimés", data: DATA.weekly.map(w => w.cancel_pct), backgroundColor: css("--series-1"),
+        borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: "bottom", barPercentage: 0.8, categoryPercentage: 0.9 } ] },
+    options: baseOpts("Supprimés", 0, undefined),
+  }));
+  const hOpts = baseOpts("En retard", 0, undefined);
+  hOpts.indexAxis = "y";
+  hOpts.scales = { x: { min: 0, grid: { color: css("--grid") }, border: { display: false }, ticks: { color: css("--text-muted"), callback: v => v + " %" } },
+                   y: { grid: { display: false }, ticks: { color: css("--text-secondary") } } };
+  hOpts.interaction = { mode: "nearest", axis: "y", intersect: false };
+  charts.push(new Chart(document.getElementById("hours"), {
+    type: "bar",
+    data: { labels: DATA.hours.map(h => h.band), datasets: [
+      { label: "En retard ≥ " + DATA.late + " min", data: DATA.hours.map(h => h.late_pct), backgroundColor: css("--series-1"),
+        borderRadius: { topRight: 4, bottomRight: 4 }, borderSkipped: "left", barPercentage: 0.7 } ] },
+    options: hOpts,
+  }));
+}
+draw();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+
+// Weekly data table (accessible view of the line chart).
+document.getElementById("weeklyTable").innerHTML =
+  "<tr><th>Semaine</th><th class=num>Trains</th><th class=num>Régularité</th><th class=num>≥ " + DATA.late_big + " min</th><th class=num>Supprimés</th><th class=num>Officiel (mois)</th></tr>" +
+  DATA.weekly.map(w => `<tr><td>${w.week}</td><td class=num>${w.n}</td><td class=num>${pct(w.regularity)}</td><td class=num>${pct(w.big_pct)}</td><td class=num>${pct(w.cancel_pct)}</td><td class=num>${pct(offByMonth[weekMonth(w.week)])}</td></tr>`).join("");
+
+// Calendar heatmap: columns = ISO weeks, rows = weekday.
+const STEPS = [5, 10, 15, 25];
+const step = v => v == null ? 0 : 1 + STEPS.filter(t => v >= t).length;
+const cal = document.getElementById("cal");
+if (DATA.calendar.length) {
+  const first = new Date(DATA.calendar[0].date + "T12:00:00Z");
+  const pad = (first.getUTCDay() + 6) % 7;
+  let html = "<div style='visibility:hidden'></div>".repeat(pad);
+  const byDate = Object.fromEntries(DATA.calendar.map(d => [d.date, d]));
+  const last = new Date(DATA.calendar[DATA.calendar.length - 1].date + "T12:00:00Z");
+  for (let d = new Date(first); d <= last; d.setUTCDate(d.getUTCDate() + 1)) {
+    const ds = d.toISOString().slice(0, 10); const x = byDate[ds];
+    if (!x) { html += `<div class="inc" title="${ds} — pas de données"></div>`; continue; }
+    const cls = [x.complete ? "" : "inc", x.events ? "ev" : ""].join(" ");
+    const bg = x.complete ? `background:var(--seq-${step(x.disrupted)})` : "";
+    html += `<div class="${cls}" style="${bg}" title="${ds} — ${x.n} trains, ${pct(x.disrupted)} perturbés${x.complete ? "" : " (incomplet)"}${x.events ? " · " + x.events : ""}"></div>`;
+  }
+  cal.innerHTML = html;
+}
+document.getElementById("scale").innerHTML = "moins perturbé " +
+  [1, 2, 3, 4, 5].map(i => `<span class="b" style="background:var(--seq-${i})"></span>`).join("") +
+  " plus perturbé (&lt; 5 %, 5-10, 10-15, 15-25, ≥ 25 %)";
+
+document.getElementById("chronic").innerHTML =
+  "<tr><th>Train</th><th>Départ / sens</th><th class=num>Circulations</th><th class=num>Perturbés</th><th class=num>≥ " + DATA.late_big + " min</th><th class=num>Supprimés</th><th>Retard médian</th><th>Motif le plus fréquent</th></tr>" +
+  DATA.chronic.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class=num>${esc(r[2])}</td><td class=num>${esc(r[3])}</td><td class=num>${esc(r[4])}</td><td class=num>${esc(r[5])}</td><td>${esc(r[6])}</td><td>${esc(r[7])}</td></tr>`).join("");
+
+document.getElementById("events").innerHTML = DATA.events.map(e =>
+  `<li><b>${esc(e.date)}${e.end ? " → " + esc(e.end) : ""}</b> (${esc(e.kind)}) — ${esc(e.long)}</li>`).join("");
+</script>
+</body>
+</html>
