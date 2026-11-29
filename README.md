@@ -102,7 +102,7 @@ The daily `analyze` workflow runs, in order:
    ≥ 70 % of the trains seen on similar days; incomplete days are excluded
    from every aggregate and flagged in reports.
 2. **`report.py`** — `reports/AAAA-MM.md` (one per month),
-   `reports/bilan-AAAA.md` (yearly review) and `docs/index.html` (dashboard,
+   `reports/bilan-AAAA.md` (yearly review) and `docs/index.html` (dashboard published at https://antoinerep.github.io/horaire-ter/,
    GitHub Pages ready: Settings → Pages → `main` / `docs`). Fetches daily
    weather at Saint-Étienne (Open-Meteo) and the official monthly TER AURA
    regularity (SNCF open data) as a benchmark; both cached in `data/`.

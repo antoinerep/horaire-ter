@@ -717,7 +717,7 @@ def recent_section() -> list[str]:
     if incomplete:
         out += [f"_Jours exclus (collecte incomplète) : {', '.join(incomplete)}._", ""]
     out += ["📅 **Historique** : [rapports mensuels et bilan annuel](reports/) · "
-            "[tableau de bord](docs/index.html).", ""]
+            "[tableau de bord](https://antoinerep.github.io/horaire-ter/).", ""]
     return out
 
 

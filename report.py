@@ -362,7 +362,7 @@ def build_month(month, trains, days, segments, official, weather, events, prev_m
             rows_by_day[t["date"]].append(t)
     lines = [f"# TER Lyon ↔ Saint-Étienne ↔ Le Puy — {month_label(month)}", "",
              f"_Généré le {datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC}. Retard mesuré à la dernière gare observée sur l'axe. "
-             f"[Tableau de bord](../docs/index.html) · [Bilan annuel](bilan-{month[:4]}.md)_", ""]
+             f"[Tableau de bord](https://antoinerep.github.io/horaire-ter/) · [Bilan annuel](bilan-{month[:4]}.md)_", ""]
     lines += section_overview(rows, prev_rows, official, month, days_m)
     lines += section_by_line(rows)
     lines += section_hours_weekdays(rows)
@@ -398,7 +398,7 @@ def build_year(year, trains, days, segments, official, weather, events) -> str:
     m = metrics(rows)
     lines = [f"# Bilan {year} — TER Lyon ↔ Saint-Étienne ↔ Le Puy", "",
              f"_Généré le {datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC}. Période couverte : {min(complete, default='—')} → {max(complete, default='—')} "
-             f"({len(complete)} jours exploitables). [Tableau de bord](../docs/index.html)_", "",
+             f"({len(complete)} jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_", "",
              "## Synthèse", "",
              f"- **Trains suivis** : {m['n']} — régularité **{fp(m['regularity'])}**, retards ≥ {LATE_BIG} min {fp(m['big_pct'])}, supprimés {fp(m['cancel_pct'])}",
              f"- **Minutes perdues cumulées** : {m['lost_min']:.0f} min (≈ {m['lost_min'] / 60:.0f} h)", "",
