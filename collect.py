@@ -25,6 +25,7 @@ import gzip
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -39,49 +40,51 @@ API_BASE = "https://api.sncf.com/v1/coverage/sncf"
 # Bus stops, gares routières and TCL stops are excluded.
 # Regenerate with `python collect.py --refresh-stops`.
 STOPS: dict[str, str] = {
-    "stop_area:SNCF:87723197": "Lyon Part Dieu",
-    "stop_area:SNCF:87722025": "Lyon Perrache",
-    "stop_area:SNCF:87722207": "Oullins",
-    "stop_area:SNCF:87723502": "Crépieux la Pape",
-    "stop_area:SNCF:87723528": "Miribel",
-    "stop_area:SNCF:87723536": "Saint-Maurice-de-Beynost",
-    "stop_area:SNCF:87723544": "Beynost",
-    "stop_area:SNCF:87723569": "Montluel",
-    "stop_area:SNCF:87723577": "La Valbonne",
-    "stop_area:SNCF:87723585": "Meximieux - Pérouges",
-    "stop_area:SNCF:87743716": "Ambérieu-en-Bugey",
-    "stop_area:SNCF:87722405": "Givors Ville",
-    "stop_area:SNCF:87726331": "Rive-de-Gier",
-    "stop_area:SNCF:87726307": "Saint-Chamond",
-    "stop_area:SNCF:87726000": "Saint-Étienne Châteaucreux",
-    "stop_area:SNCF:87698662": "Saint-Étienne Châteaucreux Gare Routière",
-    "stop_area:SNCF:87726190": "Saint-Étienne Bellevue",
-    "stop_area:SNCF:87726174": "Saint-Étienne Le Clapier",
-    "stop_area:SNCF:87726901": "Saint-Étienne Carnot",
-    "stop_area:SNCF:87726703": "La Ricamarie",
-    "stop_area:SNCF:87726711": "Le Chambon-Feugerolles",
-    "stop_area:SNCF:87726729": "Firminy",
-    "stop_area:SNCF:87726737": "Fraisses - Unieux",
-    "stop_area:SNCF:87726760": "Aurec",
-    "stop_area:SNCF:87726778": "Bas - Monistrol",
-    "stop_area:SNCF:87726794": "Beauzac",
-    "stop_area:SNCF:87726786": "Pont de Lignon",
-    "stop_area:SNCF:87734723": "Vorey",
-    "stop_area:SNCF:87734731": "Chamalières-sur-Loire",
-    "stop_area:SNCF:87734707": "Lavoûte-sur-Loire",
-    "stop_area:SNCF:87734749": "Retournac",
-    "stop_area:SNCF:87734715": "Saint-Vincent le Château",
-    "stop_area:SNCF:87734699": "Le Puy-en-Velay",
+    "stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:": "Lyon Part Dieu",
+    "stop_area:SNC:FR::LMU:8d3fa4b0-cb0a-11e8-8bfa-f784c1c7c611:": "Lyon Perrache",
+    "stop_area:SNC:FR::LMO:6ac7a360-cb0a-11e8-8bfa-f784c1c7c611:": "Oullins",
+    "stop_area:SNC:FR::LMO:8d76e150-cb0a-11e8-8bfa-f784c1c7c611:": "Crépieux la Pape",
+    "stop_area:SNC:FR::LMO:8d7337d0-cb0a-11e8-8bfa-f784c1c7c611:": "Miribel",
+    "stop_area:SNC:FR::LMU:6dd02870-cb0a-11e8-8bfa-f784c1c7c611:": "Saint-Maurice-de-Beynost",
+    "stop_area:SNC:FR::LMO:6dc9e6e0-cb0a-11e8-8bfa-f784c1c7c611:": "Beynost",
+    "stop_area:SNC:FR::LMU:6ab8af40-cb0a-11e8-8bfa-f784c1c7c611:": "Montluel",
+    "stop_area:SNC:FR::LMU:6d9baaf0-cb0a-11e8-8bfa-f784c1c7c611:": "La Valbonne",
+    "stop_area:SNC:FR::LMU:6d9876a0-cb0a-11e8-8bfa-f784c1c7c611:": "Meximieux - Pérouges",
+    "stop_area:SNC:FR::LMU:6890ed40-cb0a-11e8-8bfa-f784c1c7c611:": "Ambérieu-en-Bugey",
+    "stop_area:SNC:FR::LMU:8d325e40-cb0a-11e8-8bfa-f784c1c7c611:": "Givors Ville",
+    "stop_area:SNC:FR::LMU:6909edd0-cb0a-11e8-8bfa-f784c1c7c611:": "Rive-de-Gier",
+    "stop_area:SNC:FR::LMU:87ac5610-cb0a-11e8-8bfa-f784c1c7c611:": "Saint-Chamond",
+    "stop_area:SNC:FR::LMU:87ba38c0-cb0a-11e8-8bfa-f784c1c7c611:": "Saint-Étienne Châteaucreux",
+    "stop_area:SNC:FR::LMO:bfaabf70-cb0a-11e8-8bfa-f784c1c7c611:": "Saint-Étienne Châteaucreux Gare Routière",
+    "stop_area:SNC:FR::LMO:6b3d2180-cb0a-11e8-8bfa-f784c1c7c611:": "Saint-Étienne Bellevue",
+    "stop_area:SNC:FR::LMO:87b49370-cb0a-11e8-8bfa-f784c1c7c611:": "Saint-Étienne Le Clapier",
+    "stop_area:SNC:FR::LMO:878ac450-cb0a-11e8-8bfa-f784c1c7c611:": "Saint-Étienne Carnot",
+    "stop_area:SNC:FR::LMO:69016250-cb0a-11e8-8bfa-f784c1c7c611:": "La Ricamarie",
+    "stop_area:SNC:FR::LMO:6b28fd40-cb0a-11e8-8bfa-f784c1c7c611:": "Le Chambon-Feugerolles",
+    "stop_area:SNC:FR::LMU:87a35560-cb0a-11e8-8bfa-f784c1c7c611:": "Firminy",
+    "stop_area:SNC:FR::LMO:87a63b90-cb0a-11e8-8bfa-f784c1c7c611:": "Fraisses - Unieux",
+    "stop_area:SNC:FR::LMU:6b261710-cb0a-11e8-8bfa-f784c1c7c611:": "Aurec",
+    "stop_area:SNC:FR::LMU:87a04820-cb0a-11e8-8bfa-f784c1c7c611:": "Bas - Monistrol",
+    "stop_area:SNC:FR::LMO:87972060-cb0a-11e8-8bfa-f784c1c7c611:": "Beauzac",
+    "stop_area:SNC:FR::LMO:879d8900-cb0a-11e8-8bfa-f784c1c7c611:": "Pont de Lignon",
+    "stop_area:SNC:FR::LMU:6a49c0d0-cb0a-11e8-8bfa-f784c1c7c611:": "Vorey",
+    "stop_area:SNC:FR::LMO:67d146c0-cb0a-11e8-8bfa-f784c1c7c611:": "Chamalières-sur-Loire",
+    "stop_area:SNC:FR::LMU:85cb6110-cb0a-11e8-8bfa-f784c1c7c611:": "Lavoûte-sur-Loire",
+    "stop_area:SNC:FR::LMU:85c51f80-cb0a-11e8-8bfa-f784c1c7c611:": "Retournac",
+    "stop_area:SNC:FR::LMU:85c82cc0-cb0a-11e8-8bfa-f784c1c7c611:": "Saint-Vincent le Château",
+    "stop_area:SNC:FR::LMU:85d217d0-cb0a-11e8-8bfa-f784c1c7c611:": "Le Puy-en-Velay",
     # Le Puy connecting bus stops (P37 to Clermont-Ferrand, P85 to Brioude)
-    "stop_area:SNCF:87024380": "Le Puy-en-Velay Lafayette",
-    "stop_area:SNCF:87589598": "Le Puy En Velay - Hôpital E.Roux",
+    "stop_area:SNC:FR::LMO:a3312aa0-cb0a-11e8-8bfa-f784c1c7c611:": "Le Puy-en-Velay Lafayette",
+    "stop_area:SNC:FR::LMO:8e9c4e80-cb0a-11e8-8bfa-f784c1c7c611:": "Le Puy En Velay - Hôpital E.Roux",
 }
 
 # Lines whose stops we re-discover with `--refresh-stops`.
 # C18 = Lyon ↔ Saint-Étienne, P28 = Saint-Étienne ↔ Le Puy,
 # P37 / P85 = Le Puy ↔ Clermont-Ferrand / Brioude (connection buses).
 REFRESH_LINE_CODES = ("C18", "P28", "P37", "P85")
-AURA_NETWORK_ID = "network:SNCF:FR:Branding::f4fa116c-2d6a-4696-b6c9-47195206d6f4:"
+# Since 2026-11-24 the SNCF API is fed by NeTEx/SIRI: every referential id
+# changed (prefix "SNCF:" → "SNC:", UUID-based stop_areas, no date in vj ids).
+AURA_NETWORK_ID = "network:SNC:FR:Network::68C98CEB-E665-4AEE-B3BC-075984C5278E:"
 
 # How far back each run looks. 4h covers the 2h cron interval with overlap.
 LOOKBACK_HOURS = 4
@@ -135,20 +138,33 @@ def parse_dt(s: str | None) -> datetime | None:
 
 def normalize_vj_id(vj_id: str) -> str:
     """Strip the ":RealTime:UUID" suffix that Navitia appends to a train each
-    time its realtime state changes. The canonical form is the first six
-    colon-separated parts (vehicle_journey:SNCF:DATE:NUMBER:OP:MODE) — any
-    longer suffix represents a modification annotation, not a different train."""
-    parts = vj_id.split(":")
-    return ":".join(parts[:6]) if len(parts) > 6 else vj_id
+    time its realtime state changes. That suffix is a modification annotation,
+    not a different train. Works for both the legacy format
+    (vehicle_journey:SNCF:DATE:NUMBER:OP:MODE) and the NeTEx one
+    (vehicle_journey:SNC:FR:ServiceJourney::SN<number>FERRE_<id>)."""
+    return vj_id.split(":RealTime:")[0]
+
+
+def dated_vj_id(vj_id: str, service_date: str) -> str:
+    """NeTEx vj ids carry no date and are reused across days, so suffix the
+    service date to keep one id per circulation (the legacy ids embedded it)."""
+    if not vj_id or vj_id.startswith("vehicle_journey:SNCF:"):
+        return vj_id
+    return f"{vj_id}@{service_date}"
 
 
 def trip_key(vj_id: str) -> str:
-    """Extract the SNCF:DATE:NUMBER:OP:MODE portion, dropping the leading
-    ``vehicle_journey:`` prefix so it matches the trip ids used in the
-    /disruptions endpoint (which omits that prefix)."""
+    """Drop the leading ``vehicle_journey:`` prefix and our ``@date`` suffix so
+    the id matches the trip ids used by the /disruptions endpoint."""
+    vj_id = vj_id.split("@")[0]
     if vj_id.startswith("vehicle_journey:"):
         return vj_id[len("vehicle_journey:") :]
     return vj_id
+
+
+def strip_city(direction: str) -> str:
+    """NeTEx directions read 'Firminy (Firminy)': drop the trailing city."""
+    return re.sub(r"\s*\([^()]*\)$", "", direction or "")
 
 
 def fetch_disruption_reasons(from_dt: datetime) -> dict[str, dict[str, str]]:
@@ -232,14 +248,20 @@ def fetch_stops(
             vj_id = normalize_vj_id(
                 next((l.get("id", "") for l in links if l.get("type") == "vehicle_journey"), "")
             )
+            service_dt = base_dep or base_arr
+            if service_dt:
+                vj_id = dated_vj_id(vj_id, service_dt.date().isoformat())
             # Yield one row for the arrival side and one for the departure side
             # when both are available (intermediate stops have both).
             common = {
                 "run_ts": run_ts,
                 "vj_id": vj_id,
-                "train_name": di.get("headsign") or di.get("name") or "",
+                # NeTEx: headsign is now the destination, the train number
+                # moved to trip_short_name.
+                "train_name": di.get("trip_short_name") or di.get("headsign") or di.get("name") or "",
                 "line_name": di.get("commercial_mode") or di.get("name") or "",
-                "direction": di.get("direction") or "",
+                "line_code": di.get("code") or "",
+                "direction": strip_city(di.get("direction") or ""),
                 "stop_id": stop_id,
                 "stop_name": stop_name,
                 "freshness": sdt.get("data_freshness"),

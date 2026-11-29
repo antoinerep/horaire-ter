@@ -69,11 +69,51 @@ DAY_NOTES: dict[str, tuple[str, str]] = {
     ),
 }
 
-STE_HUB = "stop_area:SNCF:87726000"  # Saint-Étienne Châteaucreux (trains)
-LE_PUY = "stop_area:SNCF:87734699"
+# Old (pre-2026-11-24) stop_area ids → NeTEx ids, so history and new data
+# share one referential. Matched by stop name on 2026-11-29.
+LEGACY_STOP_IDS: dict[str, str] = {
+    "stop_area:SNCF:87723197": "stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87722025": "stop_area:SNC:FR::LMU:8d3fa4b0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87722207": "stop_area:SNC:FR::LMO:6ac7a360-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87723502": "stop_area:SNC:FR::LMO:8d76e150-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87723528": "stop_area:SNC:FR::LMO:8d7337d0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87723536": "stop_area:SNC:FR::LMU:6dd02870-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87723544": "stop_area:SNC:FR::LMO:6dc9e6e0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87723569": "stop_area:SNC:FR::LMU:6ab8af40-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87723577": "stop_area:SNC:FR::LMU:6d9baaf0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87723585": "stop_area:SNC:FR::LMU:6d9876a0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87743716": "stop_area:SNC:FR::LMU:6890ed40-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87722405": "stop_area:SNC:FR::LMU:8d325e40-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726331": "stop_area:SNC:FR::LMU:6909edd0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726307": "stop_area:SNC:FR::LMU:87ac5610-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726000": "stop_area:SNC:FR::LMU:87ba38c0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87698662": "stop_area:SNC:FR::LMO:bfaabf70-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726190": "stop_area:SNC:FR::LMO:6b3d2180-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726174": "stop_area:SNC:FR::LMO:87b49370-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726901": "stop_area:SNC:FR::LMO:878ac450-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726703": "stop_area:SNC:FR::LMO:69016250-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726711": "stop_area:SNC:FR::LMO:6b28fd40-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726729": "stop_area:SNC:FR::LMU:87a35560-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726737": "stop_area:SNC:FR::LMO:87a63b90-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726760": "stop_area:SNC:FR::LMU:6b261710-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726778": "stop_area:SNC:FR::LMU:87a04820-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726794": "stop_area:SNC:FR::LMO:87972060-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87726786": "stop_area:SNC:FR::LMO:879d8900-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87734723": "stop_area:SNC:FR::LMU:6a49c0d0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87734731": "stop_area:SNC:FR::LMO:67d146c0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87734707": "stop_area:SNC:FR::LMU:85cb6110-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87734749": "stop_area:SNC:FR::LMU:85c51f80-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87734715": "stop_area:SNC:FR::LMU:85c82cc0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87734699": "stop_area:SNC:FR::LMU:85d217d0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87024380": "stop_area:SNC:FR::LMO:a3312aa0-cb0a-11e8-8bfa-f784c1c7c611:",
+    "stop_area:SNCF:87589598": "stop_area:SNC:FR::LMO:8e9c4e80-cb0a-11e8-8bfa-f784c1c7c611:",
+}
+
+STE_HUB = "stop_area:SNC:FR::LMU:87ba38c0-cb0a-11e8-8bfa-f784c1c7c611:"  # Saint-Étienne Châteaucreux (trains)
+LE_PUY = "stop_area:SNC:FR::LMU:85d217d0-cb0a-11e8-8bfa-f784c1c7c611:"
 LYON_STOPS = {
-    "stop_area:SNCF:87723197",  # Lyon Part-Dieu
-    "stop_area:SNCF:87722025",  # Lyon Perrache
+    "stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",  # Lyon Part-Dieu
+    "stop_area:SNC:FR::LMU:8d3fa4b0-cb0a-11e8-8bfa-f784c1c7c611:",  # Lyon Perrache
 }
 
 # Hub groups for axis filtering: a train is "on axis" if its journey covers
@@ -87,40 +127,40 @@ AXIS_HUBS = (
 # Stops exclusive to line C18 (Lyon ↔ Saint-Étienne). Trains touching any of
 # these are on the Lyon-side segment; some also run to/from Ambérieu via Lyon.
 C18_EXCLUSIVE_STOPS = frozenset({
-    "stop_area:SNCF:87743716",  # Ambérieu-en-Bugey
-    "stop_area:SNCF:87723544",  # Beynost
-    "stop_area:SNCF:87723502",  # Crépieux la Pape
-    "stop_area:SNCF:87723577",  # La Valbonne
-    "stop_area:SNCF:87723197",  # Lyon Part Dieu
-    "stop_area:SNCF:87722025",  # Lyon Perrache
-    "stop_area:SNCF:87723585",  # Meximieux - Pérouges
-    "stop_area:SNCF:87723528",  # Miribel
-    "stop_area:SNCF:87723569",  # Montluel
-    "stop_area:SNCF:87722207",  # Oullins
-    "stop_area:SNCF:87723536",  # Saint-Maurice-de-Beynost
+    "stop_area:SNC:FR::LMU:6890ed40-cb0a-11e8-8bfa-f784c1c7c611:",  # Ambérieu-en-Bugey
+    "stop_area:SNC:FR::LMO:6dc9e6e0-cb0a-11e8-8bfa-f784c1c7c611:",  # Beynost
+    "stop_area:SNC:FR::LMO:8d76e150-cb0a-11e8-8bfa-f784c1c7c611:",  # Crépieux la Pape
+    "stop_area:SNC:FR::LMU:6d9baaf0-cb0a-11e8-8bfa-f784c1c7c611:",  # La Valbonne
+    "stop_area:SNC:FR::LMU:6af3bc70-cb0a-11e8-8bfa-f784c1c7c611:",  # Lyon Part Dieu
+    "stop_area:SNC:FR::LMU:8d3fa4b0-cb0a-11e8-8bfa-f784c1c7c611:",  # Lyon Perrache
+    "stop_area:SNC:FR::LMU:6d9876a0-cb0a-11e8-8bfa-f784c1c7c611:",  # Meximieux - Pérouges
+    "stop_area:SNC:FR::LMO:8d7337d0-cb0a-11e8-8bfa-f784c1c7c611:",  # Miribel
+    "stop_area:SNC:FR::LMU:6ab8af40-cb0a-11e8-8bfa-f784c1c7c611:",  # Montluel
+    "stop_area:SNC:FR::LMO:6ac7a360-cb0a-11e8-8bfa-f784c1c7c611:",  # Oullins
+    "stop_area:SNC:FR::LMU:6dd02870-cb0a-11e8-8bfa-f784c1c7c611:",  # Saint-Maurice-de-Beynost
 })
 
 # Stops exclusive to line P28 (Saint-Étienne ↔ Le Puy).
 P28_EXCLUSIVE_STOPS = frozenset({
-    "stop_area:SNCF:87726760",  # Aurec
-    "stop_area:SNCF:87726778",  # Bas - Monistrol
-    "stop_area:SNCF:87726794",  # Beauzac
-    "stop_area:SNCF:87734731",  # Chamalières-sur-Loire
-    "stop_area:SNCF:87726729",  # Firminy
-    "stop_area:SNCF:87726737",  # Fraisses - Unieux
-    "stop_area:SNCF:87726703",  # La Ricamarie
-    "stop_area:SNCF:87734707",  # Lavoûte-sur-Loire
-    "stop_area:SNCF:87726711",  # Le Chambon-Feugerolles
-    "stop_area:SNCF:87734699",  # Le Puy-en-Velay
-    "stop_area:SNCF:87024380",  # Le Puy-en-Velay Lafayette
-    "stop_area:SNCF:87589598",  # Le Puy - Hôpital E.Roux
-    "stop_area:SNCF:87726786",  # Pont de Lignon
-    "stop_area:SNCF:87734749",  # Retournac
-    "stop_area:SNCF:87734715",  # Saint-Vincent le Château
-    "stop_area:SNCF:87734723",  # Vorey
-    "stop_area:SNCF:87726190",  # Saint-Étienne Bellevue (P28-side urban)
-    "stop_area:SNCF:87726174",  # Saint-Étienne Le Clapier (P28-side urban)
-    "stop_area:SNCF:87726901",  # Saint-Étienne Carnot (P28-side urban)
+    "stop_area:SNC:FR::LMU:6b261710-cb0a-11e8-8bfa-f784c1c7c611:",  # Aurec
+    "stop_area:SNC:FR::LMU:87a04820-cb0a-11e8-8bfa-f784c1c7c611:",  # Bas - Monistrol
+    "stop_area:SNC:FR::LMO:87972060-cb0a-11e8-8bfa-f784c1c7c611:",  # Beauzac
+    "stop_area:SNC:FR::LMO:67d146c0-cb0a-11e8-8bfa-f784c1c7c611:",  # Chamalières-sur-Loire
+    "stop_area:SNC:FR::LMU:87a35560-cb0a-11e8-8bfa-f784c1c7c611:",  # Firminy
+    "stop_area:SNC:FR::LMO:87a63b90-cb0a-11e8-8bfa-f784c1c7c611:",  # Fraisses - Unieux
+    "stop_area:SNC:FR::LMO:69016250-cb0a-11e8-8bfa-f784c1c7c611:",  # La Ricamarie
+    "stop_area:SNC:FR::LMU:85cb6110-cb0a-11e8-8bfa-f784c1c7c611:",  # Lavoûte-sur-Loire
+    "stop_area:SNC:FR::LMO:6b28fd40-cb0a-11e8-8bfa-f784c1c7c611:",  # Le Chambon-Feugerolles
+    "stop_area:SNC:FR::LMU:85d217d0-cb0a-11e8-8bfa-f784c1c7c611:",  # Le Puy-en-Velay
+    "stop_area:SNC:FR::LMO:a3312aa0-cb0a-11e8-8bfa-f784c1c7c611:",  # Le Puy-en-Velay Lafayette
+    "stop_area:SNC:FR::LMO:8e9c4e80-cb0a-11e8-8bfa-f784c1c7c611:",  # Le Puy - Hôpital E.Roux
+    "stop_area:SNC:FR::LMO:879d8900-cb0a-11e8-8bfa-f784c1c7c611:",  # Pont de Lignon
+    "stop_area:SNC:FR::LMU:85c51f80-cb0a-11e8-8bfa-f784c1c7c611:",  # Retournac
+    "stop_area:SNC:FR::LMU:85c82cc0-cb0a-11e8-8bfa-f784c1c7c611:",  # Saint-Vincent le Château
+    "stop_area:SNC:FR::LMU:6a49c0d0-cb0a-11e8-8bfa-f784c1c7c611:",  # Vorey
+    "stop_area:SNC:FR::LMO:6b3d2180-cb0a-11e8-8bfa-f784c1c7c611:",  # Saint-Étienne Bellevue (P28-side urban)
+    "stop_area:SNC:FR::LMO:87b49370-cb0a-11e8-8bfa-f784c1c7c611:",  # Saint-Étienne Le Clapier (P28-side urban)
+    "stop_area:SNC:FR::LMO:878ac450-cb0a-11e8-8bfa-f784c1c7c611:",  # Saint-Étienne Carnot (P28-side urban)
 })
 
 
@@ -147,7 +187,8 @@ MIN_CONNECTION_GAP_MIN = 5  # Less than 5 min real gap = missed
 # the long tail without dragging in the next-day "next train".
 CONNECTION_WINDOW_MIN = 75
 
-RELEVANT_LINES = {"REGIONAURA"}
+# "REGIONAURA" before the 2026-11-24 NeTEx switch, "TER" after.
+RELEVANT_LINES = {"REGIONAURA", "TER"}
 
 
 def parse_dt(s: str | None) -> datetime | None:
@@ -162,9 +203,17 @@ def parse_dt(s: str | None) -> datetime | None:
 def normalize_vj_id(vj_id: str) -> str:
     """Navitia re-issues a train under a ":RealTime:UUID"-suffixed vj_id each
     time its realtime state changes. Strip the suffix so every variant of the
-    same physical train shares one canonical id."""
-    parts = vj_id.split(":")
-    return ":".join(parts[:6]) if len(parts) > 6 else vj_id
+    same physical train shares one canonical id. Handles both legacy ids
+    and NeTEx ids (which collect.py suffixes with "@YYYY-MM-DD")."""
+    return vj_id.split(":RealTime:")[0]
+
+
+def normalize_row(row: dict) -> dict:
+    """Bring a row to the current referential: canonical vj_id and, for data
+    collected before 2026-11-24, the new NeTEx stop_area id."""
+    row["vj_id"] = normalize_vj_id(row["vj_id"])
+    row["stop_id"] = LEGACY_STOP_IDS.get(row["stop_id"], row["stop_id"])
+    return row
 
 
 def load_rows(window_hours: int) -> list[dict]:
@@ -176,7 +225,7 @@ def load_rows(window_hours: int) -> list[dict]:
                 row = json.loads(line)
                 dt = parse_dt(row.get("base_dt"))
                 if dt and dt >= cutoff and row.get("line_name") in RELEVANT_LINES:
-                    row["vj_id"] = normalize_vj_id(row["vj_id"])
+                    normalize_row(row)
                     rows.append(row)
     return rows
 
@@ -556,7 +605,7 @@ def daily_lyon_lepuy_summary() -> list[dict]:
                 row = json.loads(line)
                 if row.get("line_name") not in RELEVANT_LINES:
                     continue
-                row["vj_id"] = normalize_vj_id(row["vj_id"])
+                normalize_row(row)
                 rows.append(row)
         if not rows:
             continue
@@ -652,7 +701,7 @@ def daily_general_summary() -> list[dict]:
                 row = json.loads(line)
                 if row.get("line_name") not in RELEVANT_LINES:
                     continue
-                row["vj_id"] = normalize_vj_id(row["vj_id"])
+                normalize_row(row)
                 rows.append(row)
         if not rows:
             continue
