@@ -1,6 +1,6 @@
 # Bilan 2026 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2026-11-29 20:38 UTC. Période couverte : 2026-06-25 → 2026-11-23 (149 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2026-11-30 03:14 UTC. Période couverte : 2026-06-25 → 2026-11-23 (149 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
@@ -76,16 +76,16 @@ _Retard moyen gagné entre deux gares consécutives (retard à l'arrivée − re
 
 | Tronçon | Passages | Retard gagné moyen | Part ≥ +5 min |
 |---|---|---|---|
-| Lyon Part Dieu → Givors Ville | 3755 | +0.34 min | 5.2 % |
+| Lyon Part Dieu → Givors Ville | 3785 | +0.33 min | 5.2 % |
 | Miribel → Lyon Part Dieu | 379 | +0.24 min | 0.5 % |
-| Meximieux - Pérouges → La Valbonne | 2083 | +0.22 min | 0.8 % |
-| Ambérieu-en-Bugey → Meximieux - Pérouges | 2084 | +0.21 min | 3.5 % |
-| Givors Ville → Lyon Part Dieu | 3881 | +0.12 min | 1.0 % |
-| Saint-Étienne Châteaucreux → Saint-Chamond | 6567 | +0.08 min | 1.0 % |
-| Aurec → Firminy | 1240 | +0.07 min | 0.2 % |
-| Lyon Perrache → Oullins | 2726 | +0.07 min | 1.2 % |
-| Montluel → Beynost | 2084 | +0.06 min | 0.6 % |
-| Lyon Part Dieu → Crépieux la Pape | 1876 | +0.06 min | 1.0 % |
+| Meximieux - Pérouges → La Valbonne | 2100 | +0.22 min | 0.8 % |
+| Ambérieu-en-Bugey → Meximieux - Pérouges | 2101 | +0.21 min | 3.4 % |
+| Givors Ville → Lyon Part Dieu | 3913 | +0.12 min | 1.0 % |
+| Saint-Étienne Châteaucreux → Saint-Chamond | 6621 | +0.08 min | 1.0 % |
+| Aurec → Firminy | 1249 | +0.07 min | 0.2 % |
+| Lyon Perrache → Oullins | 2748 | +0.06 min | 1.2 % |
+| Montluel → Beynost | 2101 | +0.06 min | 0.6 % |
+| Lyon Part Dieu → Crépieux la Pape | 1894 | +0.06 min | 1.0 % |
 
 ## Météo et régularité
 

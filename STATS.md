@@ -1,14 +1,14 @@
 # Statistiques TER Lyon ↔ Le Puy
 
-_Mis à jour le 2026-11-29 20:39 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement._
+_Mis à jour le 2026-11-30 03:14 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement._
 
 ## Vue d'ensemble
 
-- **Trains observés** : 24
+- **Trains observés** : 151
 - **Trains annulés** : 0
 - **Trains en retard ≥ 5 min ou annulés** : 0 (0.0 %)
 
-- **Correspondances à St-Étienne Châteaucreux** : 22 analysées, **0 loupées** (0.0 %). Médiane retard ressenti à St-Étienne : 0.0 min.
+- **Correspondances à St-Étienne Châteaucreux** : 220 analysées, **2 loupées** (0.9 %). Médiane retard ressenti à St-Étienne : 0.0 min.
 
 ## Distribution des retards à l'arrivée
 
@@ -28,13 +28,13 @@ _Mis à jour le 2026-11-29 20:39 UTC — fenêtre des dernières 24 heures. TER 
 
 | Ligne | Trains | Annulés | % ≥ 5 min | P90 | P99 |
 |---|---|---|---|---|---|
-| C18 — Lyon ↔ St-Étienne | 13 | 0 | 0.0 % | à l'heure | à l'heure |
-| P28 — St-Étienne ↔ Le Puy | 7 | 0 | 0.0 % | à l'heure | à l'heure |
-| C18+P28 (through-service) | 4 | 0 | 0.0 % | à l'heure | à l'heure |
+| C18 — Lyon ↔ St-Étienne | 79 | 0 | 0.0 % | à l'heure | à l'heure |
+| P28 — St-Étienne ↔ Le Puy | 28 | 0 | 0.0 % | à l'heure | à l'heure |
+| C18+P28 (through-service) | 44 | 0 | 0.0 % | à l'heure | à l'heure |
 
 ## Focus Lyon ↔ Le Puy (correspondance Saint-Étienne incluse)
 
-4 trajets analysés (les deux sens fusionnés), dont 0 avec correspondance loupée. Le retard est mesuré à la gare d'arrivée finale, en prenant le train de substitution si la correspondance à Saint-Étienne a été ratée.
+44 trajets analysés (les deux sens fusionnés), dont 0 avec correspondance loupée. Le retard est mesuré à la gare d'arrivée finale, en prenant le train de substitution si la correspondance à Saint-Étienne a été ratée.
 
 **0.0 %** des trajets avec au moins 5 min de retard à l'arrivée.
 
@@ -52,10 +52,10 @@ _Jours à collecte complète uniquement. Régularité = trains arrivés avec moi
 
 | Période | Jours | Trains | Régularité | ≥ 15 min | Supprimés | Minutes perdues |
 |---|---|---|---|---|---|---|
-| 7 derniers jours | 1 | 127 | 88.2 % | 3.9 % | 0.0 % | 200 |
+| 7 derniers jours | 0 | 0 | — | — | — | 0 |
 | Mois en cours (novembre 2026) | 22 | 2300 | 90.8 % | 2.6 % | 6.2 % | 11896 |
 
-_Jours exclus (collecte incomplète) : 2026-11-24, 2026-11-25 (aucune donnée), 2026-11-26 (aucune donnée), 2026-11-27 (aucune donnée), 2026-11-28 (aucune donnée), 2026-11-29._
+_Jours exclus (collecte incomplète) : 2026-11-24, 2026-11-25 (aucune donnée), 2026-11-26 (aucune donnée), 2026-11-27 (aucune donnée), 2026-11-28 (aucune donnée), 2026-11-29, 2026-11-30._
 
 📅 **Historique** : [rapports mensuels et bilan annuel](reports/) · [tableau de bord](https://antoinerep.github.io/horaire-ter/).
 
