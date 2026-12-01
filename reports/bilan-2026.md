@@ -1,11 +1,11 @@
 # Bilan 2026 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2026-11-30 15:49 UTC. Période couverte : 2026-06-25 → 2026-11-30 (150 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2026-12-01 03:14 UTC. Période couverte : 2026-06-25 → 2026-11-30 (150 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
 - **Trains suivis** : 16210 — régularité **90.4 %**, retards ≥ 15 min 2.0 %, supprimés 2.5 %
-- **Minutes perdues cumulées** : 44320 min (≈ 739 h)
+- **Minutes perdues cumulées** : 44350 min (≈ 739 h)
 
 ## Mois par mois
 
@@ -16,7 +16,7 @@ _Généré le 2026-11-30 15:49 UTC. Période couverte : 2026-06-25 → 2026-11-3
 | [août 2026](2026-08.md) | 31 | 3360 | 91.1 % | 89.7 % | 1.6 % | 1.7 % | 7133 | 1.9 % |
 | [septembre 2026](2026-09.md) | 29 | 3172 | 90.3 % | 90.6 % | 1.8 % | 2.9 % | 9761 | 1.7 % |
 | [octobre 2026](2026-10.md) | 30 | 3099 | 89.8 % | 89.1 % | 2.5 % | 2.1 % | 7342 | 2.9 % |
-| [novembre 2026](2026-11.md) | 23 | 2499 | 91.5 % | — | 2.4 % | 5.8 % | 11926 | 2.3 % |
+| [novembre 2026](2026-11.md) | 23 | 2499 | 91.5 % | — | 2.4 % | 5.8 % | 11956 | 2.3 % |
 
 ## Par ligne et par sens
 
@@ -76,16 +76,16 @@ _Retard moyen gagné entre deux gares consécutives (retard à l'arrivée − re
 
 | Tronçon | Passages | Retard gagné moyen | Part ≥ +5 min |
 |---|---|---|---|
-| Lyon Part Dieu → Givors Ville | 3798 | +0.33 min | 5.1 % |
+| Lyon Part Dieu → Givors Ville | 3828 | +0.33 min | 5.1 % |
 | Miribel → Lyon Part Dieu | 379 | +0.24 min | 0.5 % |
-| Meximieux - Pérouges → La Valbonne | 2110 | +0.22 min | 0.8 % |
-| Ambérieu-en-Bugey → Meximieux - Pérouges | 2111 | +0.21 min | 3.4 % |
-| Givors Ville → Lyon Part Dieu | 3927 | +0.12 min | 1.0 % |
-| Saint-Étienne Châteaucreux → Saint-Chamond | 6654 | +0.08 min | 1.0 % |
-| Aurec → Firminy | 1250 | +0.07 min | 0.2 % |
-| Lyon Perrache → Oullins | 2768 | +0.06 min | 1.2 % |
-| Montluel → Beynost | 2111 | +0.06 min | 0.6 % |
-| Lyon Part Dieu → Crépieux la Pape | 1905 | +0.06 min | 0.9 % |
+| Meximieux - Pérouges → La Valbonne | 2127 | +0.21 min | 0.8 % |
+| Ambérieu-en-Bugey → Meximieux - Pérouges | 2128 | +0.21 min | 3.4 % |
+| Givors Ville → Lyon Part Dieu | 3959 | +0.12 min | 1.0 % |
+| Saint-Étienne Châteaucreux → Saint-Chamond | 6708 | +0.08 min | 1.0 % |
+| Aurec → Firminy | 1259 | +0.07 min | 0.2 % |
+| Lyon Perrache → Oullins | 2789 | +0.06 min | 1.2 % |
+| Montluel → Beynost | 2128 | +0.06 min | 0.6 % |
+| Lyon Part Dieu → Crépieux la Pape | 1923 | +0.06 min | 0.9 % |
 
 ## Météo et régularité
 
@@ -93,10 +93,9 @@ _Météo journalière à Saint-Étienne (Open-Meteo). Un jour est classé dans l
 
 | Météo du jour | Jours | Régularité | Supprimés |
 |---|---|---|---|
-| temps ordinaire | 107 | 90.5 % | 2.2 % |
+| temps ordinaire | 108 | 90.7 % | 2.2 % |
 | forte chaleur (≥ 32 °C) | 32 | 89.8 % | 1.9 % |
 | forte pluie (≥ 10 mm) | 10 | 89.4 % | 7.6 % |
-| inconnue | 1 | 100.0 % | 0.5 % |
 
 ## Motifs des perturbations
 
