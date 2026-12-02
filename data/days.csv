@@ -156,3 +156,4 @@ date,day_type,runs,trains,trains_realtime,cancelled,expected_trains,complete,con
 2026-11-29,weekend,3,24,0,0,61,0,22,0,4,0,0,0,collecte KO
 2026-11-30,semaine,13,199,0,2,126,1,308,3,58,0,0,0,
 2026-12-01,semaine,12,169,0,0,126,1,257,2,50,0,0,0,
+2026-12-02,semaine,2,127,0,0,126,0,198,2,40,0,0,0,
