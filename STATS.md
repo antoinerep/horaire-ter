@@ -1,14 +1,14 @@
 # Statistiques TER Lyon ↔ Le Puy
 
-_Mis à jour le 2026-12-03 03:14 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement._
+_Mis à jour le 2026-12-03 04:01 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement._
 
 ## Vue d'ensemble
 
-- **Trains observés** : 254
+- **Trains observés** : 253
 - **Trains annulés** : 0
 - **Trains en retard ≥ 5 min ou annulés** : 1 (0.4 %)
 
-- **Correspondances à St-Étienne Châteaucreux** : 396 analysées, **4 loupées** (1.0 %). Médiane retard ressenti à St-Étienne : 0.0 min.
+- **Correspondances à St-Étienne Châteaucreux** : 392 analysées, **4 loupées** (1.0 %). Médiane retard ressenti à St-Étienne : 0.0 min.
 
 ## Distribution des retards à l'arrivée
 
@@ -29,12 +29,12 @@ _Mis à jour le 2026-12-03 03:14 UTC — fenêtre des dernières 24 heures. TER 
 | Ligne | Trains | Annulés | % ≥ 5 min | P90 | P99 |
 |---|---|---|---|---|---|
 | C18 — Lyon ↔ St-Étienne | 132 | 0 | 0.8 % | à l'heure | à l'heure |
-| P28 — St-Étienne ↔ Le Puy | 42 | 0 | 0.0 % | à l'heure | à l'heure |
+| P28 — St-Étienne ↔ Le Puy | 41 | 0 | 0.0 % | à l'heure | à l'heure |
 | C18+P28 (through-service) | 80 | 0 | 0.0 % | à l'heure | à l'heure |
 
 ## Focus Lyon ↔ Le Puy (correspondance Saint-Étienne incluse)
 
-80 trajets analysés (les deux sens fusionnés), dont 0 avec correspondance loupée. Le retard est mesuré à la gare d'arrivée finale, en prenant le train de substitution si la correspondance à Saint-Étienne a été ratée.
+78 trajets analysés (les deux sens fusionnés), dont 0 avec correspondance loupée. Le retard est mesuré à la gare d'arrivée finale, en prenant le train de substitution si la correspondance à Saint-Étienne a été ratée.
 
 **0.0 %** des trajets avec au moins 5 min de retard à l'arrivée.
 

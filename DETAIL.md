@@ -1,6 +1,6 @@
 # Détails Lyon ↔ Le Puy
 
-_Mis à jour le 2026-12-03 03:14 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement. Vue d'ensemble : [STATS.md](STATS.md)._
+_Mis à jour le 2026-12-03 04:01 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement. Vue d'ensemble : [STATS.md](STATS.md)._
 
 ## Trains en retard ou annulés
 
@@ -10,7 +10,7 @@ _Mis à jour le 2026-12-03 03:14 UTC — fenêtre des dernières 24 heures. TER 
 
 ## Correspondances à St-Étienne Châteaucreux
 
-396 correspondances analysées (toute destination), dont **4 loupées** (gap réel < 5 min). Fenêtre de candidat : 75 min après l'arrivée prévue.
+392 correspondances analysées (toute destination), dont **4 loupées** (gap réel < 5 min). Fenêtre de candidat : 75 min après l'arrivée prévue.
 
 | Jour | Train arr. | Origine | Arr. St-Étienne | Train pris | Destination | Écart prévu | Statut | Retard ressenti |
 |---|---|---|---|---|---|---|---|---|
@@ -20,7 +20,6 @@ _Mis à jour le 2026-12-03 03:14 UTC — fenêtre des dernières 24 heures. TER 
 | 03/12 | 886251 | Firminy | 05:30 | 889952 06:48 | Le Puy-en-Velay | 1 min | LOUPÉE | +77 min |
 | 02/12 | 886285 | Firminy | 18:00 | 889982 18:05 | Le Puy-en-Velay | 5 min | à l'heure | +0 min |
 | 03/12 | 886285 | Firminy | 18:00 | 889982 18:05 | Le Puy-en-Velay | 5 min | à l'heure | +0 min |
-| 02/12 | 889951 | Le Puy-en-Velay | 05:58 | 886253 06:04 | Lyon Perrache | 6 min | à l'heure | +0 min |
 | 03/12 | 889951 | Le Puy-en-Velay | 05:58 | 886253 06:04 | Lyon Perrache | 6 min | à l'heure | +0 min |
 | 02/12 | 886732 | Lyon Part Dieu | 17:10 | 889962 17:17 | Le Puy-en-Velay | 7 min | à l'heure | +0 min |
 | 02/12 | 889963 | Le Puy-en-Velay | 17:43 | 886849 17:50 | Ambérieu-en-Bugey (via Lyon Part-Dieu) | 7 min | à l'heure | +0 min |
@@ -68,3 +67,4 @@ _Mis à jour le 2026-12-03 03:14 UTC — fenêtre des dernières 24 heures. TER 
 | 03/12 | 886726 | Ambérieu-en-Bugey (via Lyon Part-Dieu) | 14:40 | 886833 14:50 | Lyon Part Dieu | 10 min | à l'heure | +0 min |
 | 03/12 | 886762 | Lyon Part Dieu | 15:10 | 886837 15:20 | Ambérieu-en-Bugey (via Lyon Part-Dieu) | 10 min | à l'heure | +0 min |
 | 03/12 | 886730 | Lyon Part Dieu | 16:10 | 886843 16:20 | Ambérieu-en-Bugey (via Lyon Part-Dieu) | 10 min | à l'heure | +0 min |
+| 03/12 | 886764 | Lyon Part Dieu | 16:40 | 886845 16:50 | Ambérieu-en-Bugey (via Lyon Part-Dieu) | 10 min | à l'heure | +0 min |
