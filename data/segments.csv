@@ -471,7 +471,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Le Chambon-Feugerolles,La Ricamarie,110,0.0,0.0
 2026-12,Le Puy-en-Velay,Lavoûte-sur-Loire,33,0.0,0.0
 2026-12,Le Puy-en-Velay,Vorey,23,0.0,0.0
-2026-12,Lyon Part Dieu,Crépieux la Pape,98,0.15,0.0408
+2026-12,Lyon Part Dieu,Crépieux la Pape,98,0.1,0.0408
 2026-12,Lyon Part Dieu,Givors Ville,160,0.03,0.0375
 2026-12,Lyon Perrache,Oullins,116,0.0,0.0
 2026-12,Meximieux - Pérouges,Ambérieu-en-Bugey,98,-0.05,0.0
@@ -488,7 +488,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Retournac,Chamalières-sur-Loire,34,0.0,0.0
 2026-12,Retournac,Pont de Lignon,33,0.0,0.0
 2026-12,Retournac,Vorey,28,0.0,0.0
-2026-12,Rive-de-Gier,Givors Ville,283,0.02,0.0035
+2026-12,Rive-de-Gier,Givors Ville,283,0.04,0.0071
 2026-12,Rive-de-Gier,Saint-Chamond,277,0.02,0.0036
 2026-12,Saint-Chamond,Rive-de-Gier,283,0.0,0.0
 2026-12,Saint-Chamond,Saint-Étienne Châteaucreux,277,0.02,0.0108
