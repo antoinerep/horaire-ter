@@ -1,11 +1,11 @@
 # Bilan 2026 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2026-12-05 13:30 UTC. Période couverte : 2026-06-25 → 2026-12-05 (155 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2026-12-06 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-05 (155 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
 - **Trains suivis** : 16829 — régularité **90.6 %**, retards ≥ 15 min 2.0 %, supprimés 2.5 %
-- **Minutes perdues cumulées** : 44725 min (≈ 745 h)
+- **Minutes perdues cumulées** : 44745 min (≈ 746 h)
 
 ## Mois par mois
 
@@ -17,14 +17,14 @@ _Généré le 2026-12-05 13:30 UTC. Période couverte : 2026-06-25 → 2026-12-0
 | [septembre 2026](2026-09.md) | 29 | 3172 | 90.3 % | 90.6 % | 1.8 % | 2.9 % | 9761 | 1.7 % |
 | [octobre 2026](2026-10.md) | 30 | 3099 | 89.8 % | 89.1 % | 2.5 % | 2.1 % | 7342 | 2.9 % |
 | [novembre 2026](2026-11.md) | 23 | 2499 | 91.5 % | — | 2.4 % | 5.8 % | 11956 | 2.3 % |
-| [décembre 2026](2026-12.md) | 5 | 619 | 96.1 % | — | 0.3 % | 0.5 % | 375 | 1.3 % |
+| [décembre 2026](2026-12.md) | 5 | 619 | 95.8 % | — | 0.5 % | 0.5 % | 395 | 1.3 % |
 
 ## Par ligne et par sens
 
 | Ligne | Sens | Trains | Régularité | ≥ 15 min | Supprimés | P90 |
 |---|---|---|---|---|---|---|
 | C18 | Lyon → St-Étienne | 4212 | 83.2 % | 2.7 % | 3.0 % | 5 min |
-| C18 | St-Étienne → Lyon | 4329 | 89.2 % | 2.2 % | 2.9 % | 5 min |
+| C18 | St-Étienne → Lyon | 4329 | 89.1 % | 2.2 % | 2.9 % | 5 min |
 | C18+P28 | Lyon → St-Étienne | 2674 | 95.5 % | 1.5 % | 2.0 % | à l'heure |
 | C18+P28 | St-Étienne → Lyon | 2628 | 98.6 % | 0.7 % | 3.0 % | à l'heure |
 | P28 | Le Puy → St-Étienne | 1445 | 94.1 % | 1.7 % | 1.0 % | à l'heure |
@@ -40,7 +40,7 @@ _Généré le 2026-12-05 13:30 UTC. Période couverte : 2026-06-25 → 2026-12-0
 | 7-9 h (pointe) | 2495 | 90.0 % | 3.8 % |
 | 9-16 h | 6284 | 89.2 % | 1.9 % |
 | 16-19 h (pointe) | 3802 | 92.9 % | 2.8 % |
-| après 19 h | 2133 | 90.3 % | 1.5 % |
+| après 19 h | 2133 | 90.2 % | 1.5 % |
 
 ### Par jour de la semaine
 
@@ -51,7 +51,7 @@ _Généré le 2026-12-05 13:30 UTC. Période couverte : 2026-06-25 → 2026-12-0
 | mercredi | 2666 | 90.0 % | 3.3 % |
 | jeudi | 2860 | 89.4 % | 4.0 % |
 | vendredi | 2857 | 89.2 % | 2.7 % |
-| samedi | 1716 | 93.8 % | 0.6 % |
+| samedi | 1716 | 93.7 % | 0.6 % |
 | dimanche | 1342 | 91.2 % | 0.8 % |
 
 ## Trains les plus souvent perturbés
@@ -77,16 +77,16 @@ _Retard moyen gagné entre deux gares consécutives (retard à l'arrivée − re
 
 | Tronçon | Passages | Retard gagné moyen | Part ≥ +5 min |
 |---|---|---|---|
-| Lyon Part Dieu → Givors Ville | 3941 | +0.32 min | 5.1 % |
+| Lyon Part Dieu → Givors Ville | 3958 | +0.32 min | 5.1 % |
 | Miribel → Lyon Part Dieu | 379 | +0.24 min | 0.5 % |
-| Meximieux - Pérouges → La Valbonne | 2193 | +0.21 min | 0.9 % |
-| Ambérieu-en-Bugey → Meximieux - Pérouges | 2194 | +0.21 min | 3.4 % |
-| Givors Ville → Lyon Part Dieu | 4080 | +0.13 min | 1.1 % |
-| Saint-Étienne Châteaucreux → Saint-Chamond | 6914 | +0.08 min | 1.0 % |
-| Aurec → Firminy | 1293 | +0.07 min | 0.2 % |
-| Lyon Perrache → Oullins | 2876 | +0.06 min | 1.1 % |
-| Lyon Part Dieu → Crépieux la Pape | 1994 | +0.06 min | 1.1 % |
-| Montluel → Beynost | 2194 | +0.06 min | 0.6 % |
+| Meximieux - Pérouges → La Valbonne | 2200 | +0.21 min | 0.9 % |
+| Ambérieu-en-Bugey → Meximieux - Pérouges | 2201 | +0.21 min | 3.4 % |
+| Givors Ville → Lyon Part Dieu | 4096 | +0.13 min | 1.0 % |
+| Saint-Étienne Châteaucreux → Saint-Chamond | 6937 | +0.08 min | 1.0 % |
+| Aurec → Firminy | 1301 | +0.07 min | 0.2 % |
+| Lyon Part Dieu → Crépieux la Pape | 2003 | +0.06 min | 1.1 % |
+| Lyon Perrache → Oullins | 2883 | +0.06 min | 1.1 % |
+| Montluel → Beynost | 2201 | +0.06 min | 0.6 % |
 
 ## Météo et régularité
 
@@ -94,10 +94,9 @@ _Météo journalière à Saint-Étienne (Open-Meteo). Un jour est classé dans l
 
 | Météo du jour | Jours | Régularité | Supprimés |
 |---|---|---|---|
-| temps ordinaire | 112 | 91.0 % | 2.1 % |
+| temps ordinaire | 113 | 91.0 % | 2.1 % |
 | forte chaleur (≥ 32 °C) | 32 | 89.8 % | 1.9 % |
 | forte pluie (≥ 10 mm) | 10 | 89.4 % | 7.6 % |
-| inconnue | 1 | 91.2 % | 4.2 % |
 
 ## Motifs des perturbations
 
