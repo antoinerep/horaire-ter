@@ -441,73 +441,75 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-11,Vorey,Le Puy-en-Velay,110,0.0,0.0
 2026-11,Vorey,Retournac,91,0.0,0.0
 2026-11,Vorey,Saint-Vincent le Château,134,-0.04,0.0
-2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,90,0.17,0.0333
-2026-12,Aurec,Bas - Monistrol,62,0.0,0.0
-2026-12,Aurec,Firminy,51,0.0,0.0
-2026-12,Aurec,Fraisses - Unieux,5,0.0,0.0
-2026-12,Bas - Monistrol,Aurec,56,0.0,0.0
-2026-12,Bas - Monistrol,Pont de Lignon,38,0.0,0.0
-2026-12,Bas - Monistrol,Retournac,24,0.0,0.0
-2026-12,Beynost,Montluel,98,0.0,0.0
-2026-12,Beynost,Saint-Maurice-de-Beynost,90,0.0,0.0
-2026-12,Chamalières-sur-Loire,Retournac,33,0.15,0.0303
-2026-12,Chamalières-sur-Loire,Vorey,34,0.0,0.0
-2026-12,Crépieux la Pape,Lyon Part Dieu,90,0.11,0.0222
-2026-12,Crépieux la Pape,Miribel,98,0.0,0.0
-2026-12,Firminy,Aurec,58,0.0,0.0
-2026-12,Firminy,Le Chambon-Feugerolles,110,0.0,0.0
-2026-12,Firminy,Saint-Étienne Bellevue,52,0.0,0.0
-2026-12,Fraisses - Unieux,Firminy,5,0.0,0.0
-2026-12,Givors Ville,Lyon Part Dieu,169,0.41,0.0296
-2026-12,Givors Ville,Oullins,114,0.0,0.0
-2026-12,Givors Ville,Rive-de-Gier,277,-0.07,0.0
-2026-12,La Ricamarie,Le Chambon-Feugerolles,125,0.0,0.0
-2026-12,La Ricamarie,Saint-Étienne Bellevue,110,0.0,0.0
-2026-12,La Valbonne,Meximieux - Pérouges,98,0.0,0.0
-2026-12,La Valbonne,Montluel,90,0.11,0.0222
-2026-12,Lavoûte-sur-Loire,Le Puy-en-Velay,34,0.0,0.0
-2026-12,Lavoûte-sur-Loire,Saint-Vincent le Château,33,0.0,0.0
-2026-12,Le Chambon-Feugerolles,Firminy,125,0.0,0.0
-2026-12,Le Chambon-Feugerolles,La Ricamarie,110,0.0,0.0
-2026-12,Le Puy-en-Velay,Lavoûte-sur-Loire,33,0.0,0.0
-2026-12,Le Puy-en-Velay,Vorey,23,0.0,0.0
-2026-12,Lyon Part Dieu,Crépieux la Pape,98,0.1,0.0408
-2026-12,Lyon Part Dieu,Givors Ville,160,0.03,0.0375
-2026-12,Lyon Perrache,Oullins,116,0.0,0.0
-2026-12,Meximieux - Pérouges,Ambérieu-en-Bugey,98,-0.05,0.0
-2026-12,Meximieux - Pérouges,La Valbonne,90,0.11,0.0222
-2026-12,Miribel,Crépieux la Pape,90,0.0,0.0
-2026-12,Miribel,Saint-Maurice-de-Beynost,98,0.15,0.0102
-2026-12,Montluel,Beynost,90,0.06,0.0111
-2026-12,Montluel,La Valbonne,98,0.0,0.0
-2026-12,Oullins,Givors Ville,116,0.04,0.0086
-2026-12,Oullins,Lyon Perrache,114,0.0,0.0
-2026-12,Pont de Lignon,Bas - Monistrol,33,0.0,0.0
-2026-12,Pont de Lignon,Retournac,38,0.0,0.0
-2026-12,Retournac,Bas - Monistrol,23,0.0,0.0
-2026-12,Retournac,Chamalières-sur-Loire,34,0.0,0.0
-2026-12,Retournac,Pont de Lignon,33,0.0,0.0
-2026-12,Retournac,Vorey,28,0.0,0.0
-2026-12,Rive-de-Gier,Givors Ville,283,0.04,0.0071
-2026-12,Rive-de-Gier,Saint-Chamond,277,0.02,0.0036
-2026-12,Saint-Chamond,Rive-de-Gier,283,0.0,0.0
-2026-12,Saint-Chamond,Saint-Étienne Châteaucreux,277,0.02,0.0108
-2026-12,Saint-Maurice-de-Beynost,Beynost,98,0.0,0.0
-2026-12,Saint-Maurice-de-Beynost,Miribel,90,0.0,0.0
-2026-12,Saint-Vincent le Château,Lavoûte-sur-Loire,34,0.0,0.0
-2026-12,Saint-Vincent le Château,Vorey,33,0.0,0.0
-2026-12,Saint-Étienne Bellevue,Firminy,45,0.11,0.0222
-2026-12,Saint-Étienne Bellevue,La Ricamarie,125,0.0,0.0
-2026-12,Saint-Étienne Bellevue,Saint-Étienne Carnot,52,0.0,0.0
-2026-12,Saint-Étienne Bellevue,Saint-Étienne Le Clapier,110,0.0,0.0
-2026-12,Saint-Étienne Carnot,Saint-Étienne Bellevue,45,0.0,0.0
-2026-12,Saint-Étienne Carnot,Saint-Étienne Châteaucreux,162,0.0,0.0
-2026-12,Saint-Étienne Carnot,Saint-Étienne Le Clapier,125,0.0,0.0
-2026-12,Saint-Étienne Châteaucreux,Saint-Chamond,283,-0.04,0.0
-2026-12,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,170,0.03,0.0059
-2026-12,Saint-Étienne Le Clapier,Saint-Étienne Bellevue,125,0.0,0.0
-2026-12,Saint-Étienne Le Clapier,Saint-Étienne Carnot,110,0.0,0.0
-2026-12,Vorey,Chamalières-sur-Loire,33,0.0,0.0
-2026-12,Vorey,Le Puy-en-Velay,28,0.0,0.0
-2026-12,Vorey,Retournac,23,0.0,0.0
-2026-12,Vorey,Saint-Vincent le Château,34,0.0,0.0
+2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,107,0.14,0.028
+2026-12,Aurec,Bas - Monistrol,73,0.0,0.0
+2026-12,Aurec,Firminy,60,0.0,0.0
+2026-12,Aurec,Fraisses - Unieux,6,0.0,0.0
+2026-12,Bas - Monistrol,Aurec,66,0.0,0.0
+2026-12,Bas - Monistrol,Pont de Lignon,45,0.0,0.0
+2026-12,Bas - Monistrol,Retournac,28,0.0,0.0
+2026-12,Beynost,Montluel,115,0.04,0.0087
+2026-12,Beynost,Saint-Maurice-de-Beynost,107,0.0,0.0
+2026-12,Chamalières-sur-Loire,Retournac,38,0.13,0.0263
+2026-12,Chamalières-sur-Loire,Vorey,40,0.0,0.0
+2026-12,Crépieux la Pape,Lyon Part Dieu,107,0.09,0.0187
+2026-12,Crépieux la Pape,Miribel,115,0.0,0.0
+2026-12,Firminy,Aurec,68,0.0,0.0
+2026-12,Firminy,Fraisses - Unieux,5,0.0,0.0
+2026-12,Firminy,Le Chambon-Feugerolles,131,0.0,0.0
+2026-12,Firminy,Saint-Étienne Bellevue,61,0.41,0.0328
+2026-12,Fraisses - Unieux,Aurec,5,0.0,0.0
+2026-12,Fraisses - Unieux,Firminy,6,0.0,0.0
+2026-12,Givors Ville,Lyon Part Dieu,201,0.35,0.0249
+2026-12,Givors Ville,Oullins,136,0.0,0.0
+2026-12,Givors Ville,Rive-de-Gier,330,-0.06,0.0
+2026-12,La Ricamarie,Le Chambon-Feugerolles,148,0.0,0.0
+2026-12,La Ricamarie,Saint-Étienne Bellevue,131,0.0,0.0
+2026-12,La Valbonne,Meximieux - Pérouges,115,0.0,0.0
+2026-12,La Valbonne,Montluel,107,0.09,0.0187
+2026-12,Lavoûte-sur-Loire,Le Puy-en-Velay,40,0.0,0.0
+2026-12,Lavoûte-sur-Loire,Saint-Vincent le Château,38,0.0,0.0
+2026-12,Le Chambon-Feugerolles,Firminy,148,0.0,0.0
+2026-12,Le Chambon-Feugerolles,La Ricamarie,131,0.0,0.0
+2026-12,Le Puy-en-Velay,Lavoûte-sur-Loire,38,0.0,0.0
+2026-12,Le Puy-en-Velay,Vorey,28,0.0,0.0
+2026-12,Lyon Part Dieu,Crépieux la Pape,115,0.22,0.0522
+2026-12,Lyon Part Dieu,Givors Ville,191,0.1,0.0419
+2026-12,Lyon Perrache,Oullins,138,0.0,0.0
+2026-12,Meximieux - Pérouges,Ambérieu-en-Bugey,115,-0.04,0.0
+2026-12,Meximieux - Pérouges,La Valbonne,107,0.09,0.0187
+2026-12,Miribel,Crépieux la Pape,107,0.0,0.0
+2026-12,Miribel,Saint-Maurice-de-Beynost,115,0.13,0.0087
+2026-12,Montluel,Beynost,107,0.05,0.0093
+2026-12,Montluel,La Valbonne,115,0.0,0.0
+2026-12,Oullins,Givors Ville,138,0.04,0.0072
+2026-12,Oullins,Lyon Perrache,136,0.0,0.0
+2026-12,Pont de Lignon,Bas - Monistrol,38,0.0,0.0
+2026-12,Pont de Lignon,Retournac,45,0.0,0.0
+2026-12,Retournac,Bas - Monistrol,28,0.0,0.0
+2026-12,Retournac,Chamalières-sur-Loire,40,0.0,0.0
+2026-12,Retournac,Pont de Lignon,38,0.0,0.0
+2026-12,Retournac,Vorey,33,0.0,0.0
+2026-12,Rive-de-Gier,Givors Ville,337,0.03,0.0059
+2026-12,Rive-de-Gier,Saint-Chamond,330,0.02,0.003
+2026-12,Saint-Chamond,Rive-de-Gier,337,0.0,0.0
+2026-12,Saint-Chamond,Saint-Étienne Châteaucreux,330,0.02,0.0091
+2026-12,Saint-Maurice-de-Beynost,Beynost,115,0.0,0.0
+2026-12,Saint-Maurice-de-Beynost,Miribel,107,0.0,0.0
+2026-12,Saint-Vincent le Château,Lavoûte-sur-Loire,40,0.0,0.0
+2026-12,Saint-Vincent le Château,Vorey,38,0.0,0.0
+2026-12,Saint-Étienne Bellevue,Firminy,53,0.09,0.0189
+2026-12,Saint-Étienne Bellevue,La Ricamarie,148,0.0,0.0
+2026-12,Saint-Étienne Bellevue,Saint-Étienne Carnot,61,0.0,0.0
+2026-12,Saint-Étienne Bellevue,Saint-Étienne Le Clapier,131,0.0,0.0
+2026-12,Saint-Étienne Carnot,Saint-Étienne Bellevue,53,0.0,0.0
+2026-12,Saint-Étienne Carnot,Saint-Étienne Châteaucreux,192,0.0,0.0
+2026-12,Saint-Étienne Carnot,Saint-Étienne Le Clapier,148,0.0,0.0
+2026-12,Saint-Étienne Châteaucreux,Saint-Chamond,337,-0.03,0.0
+2026-12,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,201,0.05,0.01
+2026-12,Saint-Étienne Le Clapier,Saint-Étienne Bellevue,148,0.0,0.0
+2026-12,Saint-Étienne Le Clapier,Saint-Étienne Carnot,131,0.0,0.0
+2026-12,Vorey,Chamalières-sur-Loire,38,0.0,0.0
+2026-12,Vorey,Le Puy-en-Velay,33,0.0,0.0
+2026-12,Vorey,Retournac,28,0.0,0.0
+2026-12,Vorey,Saint-Vincent le Château,40,0.0,0.0
