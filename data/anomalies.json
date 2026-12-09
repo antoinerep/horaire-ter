@@ -76,5 +76,11 @@
   "kind": "anomalie",
   "short": "⚠ motif non communiqué",
   "long": "Journée anormale détectée automatiquement : 5 trains supprimés et 22 en retard ≥ 5 min sur 129 (21 % perturbés, habituel ≈ 9 %). Motif non communiqué pour la plupart des trains ; motif le plus cité : « Saturation des voies en gare - 886710  : Votre train ne circulera pas le 8 décembre. » (1 train). Lignes touchées : C18 (17), P28 (8), C18+P28 (2)."
+ },
+ {
+  "date": "2026-12-09",
+  "kind": "anomalie",
+  "short": "⚠ motif non communiqué",
+  "long": "Journée anormale détectée automatiquement : 6 trains supprimés et 28 en retard ≥ 5 min sur 128 (27 % perturbés, habituel ≈ 9 %). Motif non communiqué pour la plupart des trains ; motif le plus cité : « Un train immobilisé sur la ligne nécessite de modifier l'itinéraire habituel de votre train. » (1 train). Lignes touchées : C18 (23), C18+P28 (8), P28 (3)."
  }
 ]
