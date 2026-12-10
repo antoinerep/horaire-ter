@@ -81,6 +81,6 @@
   "date": "2026-12-09",
   "kind": "anomalie",
   "short": "⚠ motif non communiqué",
-  "long": "Journée anormale détectée automatiquement : 6 trains supprimés et 28 en retard ≥ 5 min sur 128 (27 % perturbés, habituel ≈ 9 %). Motif non communiqué pour la plupart des trains ; motif le plus cité : « Un train immobilisé sur la ligne nécessite de modifier l'itinéraire habituel de votre train. » (1 train). Lignes touchées : C18 (23), C18+P28 (8), P28 (3)."
+  "long": "Journée anormale détectée automatiquement : 6 trains supprimés et 33 en retard ≥ 5 min sur 128 (30 % perturbés, habituel ≈ 9 %). Motif non communiqué pour la plupart des trains ; motif le plus cité : « Un train immobilisé sur la ligne nécessite de modifier l'itinéraire habituel de votre train. » (1 train). Lignes touchées : C18 (26), C18+P28 (8), P28 (5)."
  }
 ]
