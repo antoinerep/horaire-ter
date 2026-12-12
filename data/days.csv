@@ -165,4 +165,5 @@ date,day_type,runs,trains,trains_realtime,cancelled,expected_trains,complete,con
 2026-12-08,semaine,13,129,124,5,127,1,191,3,40,0,12,0,⚠ motif non communiqué
 2026-12-09,semaine,13,128,124,6,127,1,185,12,37,1,13,6,⚠ motif non communiqué
 2026-12-10,semaine,13,127,127,0,128,1,198,4,40,0,7,2,
-2026-12-11,semaine,11,127,126,2,128,1,195,4,39,0,6,4,
+2026-12-11,semaine,12,127,126,2,128,1,195,4,39,0,6,4,
+2026-12-12,weekend,2,78,0,0,66,0,109,1,23,0,0,0,
