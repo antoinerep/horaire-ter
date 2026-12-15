@@ -1,6 +1,6 @@
 # Bilan 2026 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2026-12-14 21:15 UTC. Période couverte : 2026-06-25 → 2026-12-14 (164 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2026-12-15 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-14 (164 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
@@ -77,16 +77,16 @@ _Retard moyen gagné entre deux gares consécutives (retard à l'arrivée − re
 
 | Tronçon | Passages | Retard gagné moyen | Part ≥ +5 min |
 |---|---|---|---|
-| Lyon Part Dieu → Givors Ville | 4165 | +0.32 min | 5.2 % |
+| Lyon Part Dieu → Givors Ville | 4194 | +0.32 min | 5.2 % |
 | Miribel → Lyon Part Dieu | 379 | +0.24 min | 0.5 % |
-| Meximieux - Pérouges → La Valbonne | 2314 | +0.20 min | 0.9 % |
-| Ambérieu-en-Bugey → Meximieux - Pérouges | 2315 | +0.19 min | 3.4 % |
-| Givors Ville → Lyon Part Dieu | 4312 | +0.15 min | 1.3 % |
-| Lyon Part Dieu → Crépieux la Pape | 2127 | +0.10 min | 1.7 % |
-| Saint-Étienne Bellevue → Saint-Étienne Carnot | 1392 | +0.08 min | 0.1 % |
-| Aurec → Firminy | 1368 | +0.07 min | 0.2 % |
-| Saint-Étienne Châteaucreux → Saint-Chamond | 7305 | +0.07 min | 1.0 % |
-| Montluel → Beynost | 2315 | +0.06 min | 0.7 % |
+| Meximieux - Pérouges → La Valbonne | 2330 | +0.20 min | 0.9 % |
+| Ambérieu-en-Bugey → Meximieux - Pérouges | 2331 | +0.19 min | 3.3 % |
+| Givors Ville → Lyon Part Dieu | 4342 | +0.14 min | 1.3 % |
+| Lyon Part Dieu → Crépieux la Pape | 2145 | +0.10 min | 1.7 % |
+| Saint-Étienne Bellevue → Saint-Étienne Carnot | 1401 | +0.08 min | 0.1 % |
+| Aurec → Firminy | 1377 | +0.07 min | 0.2 % |
+| Saint-Étienne Châteaucreux → Saint-Chamond | 7357 | +0.07 min | 1.0 % |
+| Montluel → Beynost | 2331 | +0.06 min | 0.7 % |
 
 ## Météo et régularité
 
@@ -94,10 +94,9 @@ _Météo journalière à Saint-Étienne (Open-Meteo). Un jour est classé dans l
 
 | Météo du jour | Jours | Régularité | Supprimés |
 |---|---|---|---|
-| temps ordinaire | 121 | 90.6 % | 2.1 % |
+| temps ordinaire | 122 | 90.7 % | 2.1 % |
 | forte chaleur (≥ 32 °C) | 32 | 89.8 % | 1.9 % |
 | forte pluie (≥ 10 mm) | 10 | 89.4 % | 7.6 % |
-| inconnue | 1 | 100.0 % | 0.0 % |
 
 ## Motifs des perturbations
 
