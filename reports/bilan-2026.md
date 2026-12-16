@@ -1,11 +1,11 @@
 # Bilan 2026 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2026-12-15 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-14 (164 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2026-12-16 00:33 UTC. Période couverte : 2026-06-25 → 2026-12-15 (165 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
-- **Trains suivis** : 17793 — régularité **90.4 %**, retards ≥ 15 min 2.0 %, supprimés 2.4 %
-- **Minutes perdues cumulées** : 46797 min (≈ 780 h)
+- **Trains suivis** : 17917 — régularité **90.4 %**, retards ≥ 15 min 2.0 %, supprimés 2.4 %
+- **Minutes perdues cumulées** : 46947 min (≈ 782 h)
 
 ## Mois par mois
 
@@ -17,18 +17,18 @@ _Généré le 2026-12-15 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-1
 | [septembre 2026](2026-09.md) | 29 | 3172 | 90.3 % | 90.6 % | 1.8 % | 2.9 % | 9761 | 1.7 % |
 | [octobre 2026](2026-10.md) | 30 | 3099 | 89.8 % | 89.1 % | 2.5 % | 2.1 % | 7342 | 2.9 % |
 | [novembre 2026](2026-11.md) | 23 | 2499 | 91.5 % | 87.4 % | 2.4 % | 5.8 % | 11956 | 2.3 % |
-| [décembre 2026](2026-12.md) | 14 | 1583 | 90.7 % | — | 2.0 % | 1.1 % | 2447 | 1.9 % |
+| [décembre 2026](2026-12.md) | 15 | 1707 | 90.6 % | — | 2.0 % | 1.1 % | 2597 | 1.9 % |
 
 ## Par ligne et par sens
 
 | Ligne | Sens | Trains | Régularité | ≥ 15 min | Supprimés | P90 |
 |---|---|---|---|---|---|---|
-| C18 | Lyon → St-Étienne | 4455 | 83.3 % | 2.7 % | 3.0 % | 5 min |
-| C18 | St-Étienne → Lyon | 4580 | 88.9 % | 2.2 % | 2.9 % | 5 min |
-| C18+P28 | Lyon → St-Étienne | 2824 | 95.6 % | 1.5 % | 1.9 % | à l'heure |
-| C18+P28 | St-Étienne → Lyon | 2776 | 98.1 % | 0.9 % | 2.8 % | à l'heure |
-| P28 | Le Puy → St-Étienne | 1528 | 93.6 % | 1.9 % | 1.0 % | à l'heure |
-| P28 | St-Étienne → Le Puy | 1630 | 89.4 % | 2.5 % | 0.9 % | 5 min |
+| C18 | Lyon → St-Étienne | 4486 | 83.3 % | 2.7 % | 3.0 % | 5 min |
+| C18 | St-Étienne → Lyon | 4612 | 88.9 % | 2.2 % | 2.8 % | 5 min |
+| C18+P28 | Lyon → St-Étienne | 2844 | 95.5 % | 1.5 % | 1.9 % | à l'heure |
+| C18+P28 | St-Étienne → Lyon | 2796 | 98.0 % | 0.9 % | 2.8 % | à l'heure |
+| P28 | Le Puy → St-Étienne | 1538 | 93.6 % | 1.8 % | 1.0 % | à l'heure |
+| P28 | St-Étienne → Le Puy | 1641 | 89.5 % | 2.5 % | 0.9 % | 5 min |
 
 ## Quand les retards se produisent
 
@@ -36,18 +36,18 @@ _Généré le 2026-12-15 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-1
 
 | Tranche | Trains | Régularité | Supprimés |
 |---|---|---|---|
-| avant 7 h | 2233 | 91.8 % | 2.9 % |
-| 7-9 h (pointe) | 2634 | 89.8 % | 3.7 % |
-| 9-16 h | 6649 | 89.1 % | 1.9 % |
-| 16-19 h (pointe) | 4015 | 92.8 % | 2.7 % |
-| après 19 h | 2262 | 89.7 % | 1.4 % |
+| avant 7 h | 2251 | 91.7 % | 2.8 % |
+| 7-9 h (pointe) | 2652 | 89.8 % | 3.7 % |
+| 9-16 h | 6693 | 89.2 % | 1.9 % |
+| 16-19 h (pointe) | 4044 | 92.8 % | 2.7 % |
+| après 19 h | 2277 | 89.6 % | 1.4 % |
 
 ### Par jour de la semaine
 
 | Jour | Trains | Régularité | Supprimés |
 |---|---|---|---|
 | lundi | 3062 | 92.4 % | 1.1 % |
-| mardi | 2707 | 89.7 % | 3.3 % |
+| mardi | 2831 | 89.8 % | 3.1 % |
 | mercredi | 2794 | 89.2 % | 3.4 % |
 | jeudi | 2987 | 89.3 % | 3.8 % |
 | vendredi | 2984 | 89.2 % | 2.6 % |
@@ -60,16 +60,16 @@ _Trains ayant circulé au moins 15 fois sur la période, classés par part de ci
 
 | Train | Départ / sens | Circulations | Perturbés | ≥ 15 min | Supprimés | Retard médian quand en retard | Motif le plus fréquent |
 |---|---|---|---|---|---|---|---|
-| 886760 | 11:07 Lyon → St-Étienne | 105 | 42 % | 2 % | 4 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886730 | 15:24 Lyon → St-Étienne | 115 | 35 % | 3 % | 5 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886809 | 07:20 St-Étienne → Lyon | 165 | 30 % | 3 % | 5 | 5 min | Réutilisation d'un train |
-| 886708 | 07:37 Lyon → St-Étienne | 115 | 30 % | 2 % | 16 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886720 | 12:24 Lyon → St-Étienne | 115 | 30 % | 4 % | 3 | 5 min | Incident lors de la préparation du train |
-| 886714 | 09:07 Lyon → St-Étienne | 166 | 30 % | 4 % | 3 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886760 | 11:07 Lyon → St-Étienne | 106 | 42 % | 2 % | 4 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886730 | 15:24 Lyon → St-Étienne | 116 | 34 % | 3 % | 5 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886809 | 07:20 St-Étienne → Lyon | 166 | 30 % | 2 % | 5 | 5 min | Réutilisation d'un train |
+| 886714 | 09:07 Lyon → St-Étienne | 167 | 29 % | 4 % | 3 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886708 | 07:37 Lyon → St-Étienne | 116 | 29 % | 2 % | 16 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886720 | 12:24 Lyon → St-Étienne | 116 | 29 % | 4 % | 3 | 5 min | Incident lors de la préparation du train |
 | 886760 | 11:54 Lyon → St-Étienne | 49 | 29 % | 10 % | 0 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886746 | 19:07 Lyon → St-Étienne | 142 | 27 % | 4 % | 9 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886736 | 17:24 Lyon → St-Étienne | 115 | 27 % | 4 % | 2 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886732 | 16:24 Lyon → St-Étienne | 115 | 26 % | 2 % | 4 | 5 min | Incident lors de la préparation du train |
+| 886746 | 19:07 Lyon → St-Étienne | 143 | 27 % | 4 % | 9 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886736 | 17:24 Lyon → St-Étienne | 116 | 27 % | 4 % | 2 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886732 | 16:24 Lyon → St-Étienne | 116 | 26 % | 2 % | 4 | 5 min | Incident lors de la préparation du train |
 
 ## Où le retard se forme
 
@@ -77,16 +77,16 @@ _Retard moyen gagné entre deux gares consécutives (retard à l'arrivée − re
 
 | Tronçon | Passages | Retard gagné moyen | Part ≥ +5 min |
 |---|---|---|---|
-| Lyon Part Dieu → Givors Ville | 4194 | +0.32 min | 5.2 % |
+| Lyon Part Dieu → Givors Ville | 4221 | +0.32 min | 5.1 % |
 | Miribel → Lyon Part Dieu | 379 | +0.24 min | 0.5 % |
-| Meximieux - Pérouges → La Valbonne | 2330 | +0.20 min | 0.9 % |
-| Ambérieu-en-Bugey → Meximieux - Pérouges | 2331 | +0.19 min | 3.3 % |
-| Givors Ville → Lyon Part Dieu | 4342 | +0.14 min | 1.3 % |
-| Lyon Part Dieu → Crépieux la Pape | 2145 | +0.10 min | 1.7 % |
-| Saint-Étienne Bellevue → Saint-Étienne Carnot | 1401 | +0.08 min | 0.1 % |
-| Aurec → Firminy | 1377 | +0.07 min | 0.2 % |
-| Saint-Étienne Châteaucreux → Saint-Chamond | 7357 | +0.07 min | 1.0 % |
-| Montluel → Beynost | 2331 | +0.06 min | 0.7 % |
+| Meximieux - Pérouges → La Valbonne | 2345 | +0.20 min | 0.9 % |
+| Ambérieu-en-Bugey → Meximieux - Pérouges | 2346 | +0.19 min | 3.3 % |
+| Givors Ville → Lyon Part Dieu | 4370 | +0.15 min | 1.3 % |
+| Lyon Part Dieu → Crépieux la Pape | 2162 | +0.10 min | 1.8 % |
+| Saint-Étienne Bellevue → Saint-Étienne Carnot | 1410 | +0.08 min | 0.1 % |
+| Aurec → Firminy | 1386 | +0.07 min | 0.2 % |
+| Saint-Étienne Châteaucreux → Saint-Chamond | 7407 | +0.06 min | 1.0 % |
+| Montluel → Beynost | 2346 | +0.06 min | 0.7 % |
 
 ## Météo et régularité
 
@@ -94,7 +94,7 @@ _Météo journalière à Saint-Étienne (Open-Meteo). Un jour est classé dans l
 
 | Météo du jour | Jours | Régularité | Supprimés |
 |---|---|---|---|
-| temps ordinaire | 122 | 90.7 % | 2.1 % |
+| temps ordinaire | 123 | 90.7 % | 2.1 % |
 | forte chaleur (≥ 32 °C) | 32 | 89.8 % | 1.9 % |
 | forte pluie (≥ 10 mm) | 10 | 89.4 % | 7.6 % |
 
