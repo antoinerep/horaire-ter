@@ -1,6 +1,6 @@
 # Bilan 2026 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2026-12-16 00:33 UTC. Période couverte : 2026-06-25 → 2026-12-15 (165 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2026-12-16 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-15 (165 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
@@ -77,15 +77,15 @@ _Retard moyen gagné entre deux gares consécutives (retard à l'arrivée − re
 
 | Tronçon | Passages | Retard gagné moyen | Part ≥ +5 min |
 |---|---|---|---|
-| Lyon Part Dieu → Givors Ville | 4221 | +0.32 min | 5.1 % |
+| Lyon Part Dieu → Givors Ville | 4222 | +0.32 min | 5.1 % |
 | Miribel → Lyon Part Dieu | 379 | +0.24 min | 0.5 % |
 | Meximieux - Pérouges → La Valbonne | 2345 | +0.20 min | 0.9 % |
 | Ambérieu-en-Bugey → Meximieux - Pérouges | 2346 | +0.19 min | 3.3 % |
-| Givors Ville → Lyon Part Dieu | 4370 | +0.15 min | 1.3 % |
+| Givors Ville → Lyon Part Dieu | 4372 | +0.15 min | 1.3 % |
 | Lyon Part Dieu → Crépieux la Pape | 2162 | +0.10 min | 1.8 % |
 | Saint-Étienne Bellevue → Saint-Étienne Carnot | 1410 | +0.08 min | 0.1 % |
 | Aurec → Firminy | 1386 | +0.07 min | 0.2 % |
-| Saint-Étienne Châteaucreux → Saint-Chamond | 7407 | +0.06 min | 1.0 % |
+| Saint-Étienne Châteaucreux → Saint-Chamond | 7409 | +0.06 min | 1.0 % |
 | Montluel → Beynost | 2346 | +0.06 min | 0.7 % |
 
 ## Météo et régularité
