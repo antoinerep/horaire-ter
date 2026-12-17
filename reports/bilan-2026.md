@@ -1,11 +1,11 @@
 # Bilan 2026 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2026-12-16 15:29 UTC. Période couverte : 2026-06-25 → 2026-12-16 (166 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2026-12-17 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-16 (166 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
 - **Trains suivis** : 18041 — régularité **90.4 %**, retards ≥ 15 min 2.0 %, supprimés 2.4 %
-- **Minutes perdues cumulées** : 47391 min (≈ 790 h)
+- **Minutes perdues cumulées** : 47451 min (≈ 791 h)
 
 ## Mois par mois
 
@@ -17,16 +17,16 @@ _Généré le 2026-12-16 15:29 UTC. Période couverte : 2026-06-25 → 2026-12-1
 | [septembre 2026](2026-09.md) | 29 | 3172 | 90.3 % | 90.6 % | 1.8 % | 2.9 % | 9761 | 1.7 % |
 | [octobre 2026](2026-10.md) | 30 | 3099 | 89.8 % | 89.1 % | 2.5 % | 2.1 % | 7342 | 2.9 % |
 | [novembre 2026](2026-11.md) | 23 | 2499 | 91.5 % | 87.4 % | 2.4 % | 5.8 % | 11956 | 2.3 % |
-| [décembre 2026](2026-12.md) | 16 | 1831 | 90.6 % | — | 2.1 % | 1.3 % | 3041 | 2.1 % |
+| [décembre 2026](2026-12.md) | 16 | 1831 | 90.2 % | — | 2.1 % | 1.3 % | 3101 | 2.2 % |
 
 ## Par ligne et par sens
 
 | Ligne | Sens | Trains | Régularité | ≥ 15 min | Supprimés | P90 |
 |---|---|---|---|---|---|---|
-| C18 | Lyon → St-Étienne | 4517 | 83.3 % | 2.7 % | 3.0 % | 5 min |
+| C18 | Lyon → St-Étienne | 4517 | 83.3 % | 2.8 % | 3.0 % | 5 min |
 | C18 | St-Étienne → Lyon | 4644 | 88.9 % | 2.2 % | 2.8 % | 5 min |
 | C18+P28 | Lyon → St-Étienne | 2864 | 95.5 % | 1.5 % | 2.0 % | à l'heure |
-| C18+P28 | St-Étienne → Lyon | 2816 | 97.9 % | 0.9 % | 2.8 % | à l'heure |
+| C18+P28 | St-Étienne → Lyon | 2816 | 97.8 % | 0.9 % | 2.8 % | à l'heure |
 | P28 | Le Puy → St-Étienne | 1548 | 93.6 % | 1.9 % | 1.1 % | à l'heure |
 | P28 | St-Étienne → Le Puy | 1652 | 89.5 % | 2.5 % | 0.9 % | 5 min |
 
@@ -39,7 +39,7 @@ _Généré le 2026-12-16 15:29 UTC. Période couverte : 2026-06-25 → 2026-12-1
 | avant 7 h | 2269 | 91.5 % | 2.9 % |
 | 7-9 h (pointe) | 2670 | 89.7 % | 3.8 % |
 | 9-16 h | 6737 | 89.2 % | 1.9 % |
-| 16-19 h (pointe) | 4073 | 92.8 % | 2.7 % |
+| 16-19 h (pointe) | 4073 | 92.7 % | 2.7 % |
 | après 19 h | 2292 | 89.7 % | 1.4 % |
 
 ### Par jour de la semaine
@@ -48,7 +48,7 @@ _Généré le 2026-12-16 15:29 UTC. Période couverte : 2026-06-25 → 2026-12-1
 |---|---|---|---|
 | lundi | 3062 | 92.4 % | 1.1 % |
 | mardi | 2831 | 89.8 % | 3.1 % |
-| mercredi | 2918 | 89.3 % | 3.4 % |
+| mercredi | 2918 | 89.0 % | 3.4 % |
 | jeudi | 2987 | 89.3 % | 3.8 % |
 | vendredi | 2984 | 89.2 % | 2.6 % |
 | samedi | 1794 | 93.6 % | 0.6 % |
@@ -77,16 +77,16 @@ _Retard moyen gagné entre deux gares consécutives (retard à l'arrivée − re
 
 | Tronçon | Passages | Retard gagné moyen | Part ≥ +5 min |
 |---|---|---|---|
-| Lyon Part Dieu → Givors Ville | 4222 | +0.33 min | 5.2 % |
+| Lyon Part Dieu → Givors Ville | 4251 | +0.32 min | 5.2 % |
 | Miribel → Lyon Part Dieu | 379 | +0.24 min | 0.5 % |
-| Meximieux - Pérouges → La Valbonne | 2345 | +0.20 min | 0.9 % |
-| Ambérieu-en-Bugey → Meximieux - Pérouges | 2346 | +0.19 min | 3.3 % |
-| Givors Ville → Lyon Part Dieu | 4371 | +0.15 min | 1.3 % |
-| Lyon Part Dieu → Crépieux la Pape | 2160 | +0.11 min | 1.8 % |
-| Saint-Étienne Bellevue → Saint-Étienne Carnot | 1409 | +0.08 min | 0.1 % |
-| Aurec → Firminy | 1385 | +0.07 min | 0.2 % |
-| Saint-Étienne Châteaucreux → Saint-Chamond | 7407 | +0.06 min | 1.0 % |
-| Montluel → Beynost | 2346 | +0.06 min | 0.7 % |
+| Meximieux - Pérouges → La Valbonne | 2361 | +0.21 min | 1.0 % |
+| Ambérieu-en-Bugey → Meximieux - Pérouges | 2362 | +0.18 min | 3.3 % |
+| Givors Ville → Lyon Part Dieu | 4401 | +0.15 min | 1.3 % |
+| Lyon Part Dieu → Crépieux la Pape | 2178 | +0.11 min | 1.8 % |
+| Saint-Étienne Bellevue → Saint-Étienne Carnot | 1418 | +0.08 min | 0.1 % |
+| Aurec → Firminy | 1394 | +0.07 min | 0.2 % |
+| Saint-Étienne Châteaucreux → Saint-Chamond | 7459 | +0.06 min | 1.0 % |
+| Montluel → Beynost | 2362 | +0.06 min | 0.7 % |
 
 ## Météo et régularité
 
@@ -94,10 +94,9 @@ _Météo journalière à Saint-Étienne (Open-Meteo). Un jour est classé dans l
 
 | Météo du jour | Jours | Régularité | Supprimés |
 |---|---|---|---|
-| temps ordinaire | 123 | 90.7 % | 2.1 % |
+| temps ordinaire | 124 | 90.6 % | 2.1 % |
 | forte chaleur (≥ 32 °C) | 32 | 89.8 % | 1.9 % |
 | forte pluie (≥ 10 mm) | 10 | 89.4 % | 7.6 % |
-| inconnue | 1 | 90.7 % | 4.0 % |
 
 ## Motifs des perturbations
 
