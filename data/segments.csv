@@ -441,18 +441,18 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-11,Vorey,Le Puy-en-Velay,110,0.0,0.0
 2026-11,Vorey,Retournac,91,0.0,0.0
 2026-11,Vorey,Saint-Vincent le Château,134,-0.04,0.0
-2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,251,0.0,0.0239
+2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,251,0.02,0.0279
 2026-12,Aurec,Bas - Monistrol,176,0.06,0.0114
 2026-12,Aurec,Firminy,144,0.03,0.0069
 2026-12,Aurec,Fraisses - Unieux,15,0.33,0.0667
 2026-12,Bas - Monistrol,Aurec,159,0.0,0.0
-2026-12,Bas - Monistrol,Pont de Lignon,110,0.05,0.0091
+2026-12,Bas - Monistrol,Pont de Lignon,110,0.09,0.0182
 2026-12,Bas - Monistrol,Retournac,66,0.0,0.0
 2026-12,Beynost,Montluel,273,0.04,0.0073
 2026-12,Beynost,Saint-Maurice-de-Beynost,251,0.0,0.0
 2026-12,Chamalières-sur-Loire,Retournac,88,0.06,0.0114
 2026-12,Chamalières-sur-Loire,Vorey,97,0.1,0.0103
-2026-12,Crépieux la Pape,Lyon Part Dieu,251,0.1,0.0199
+2026-12,Crépieux la Pape,Lyon Part Dieu,251,0.08,0.0199
 2026-12,Crépieux la Pape,Miribel,273,0.02,0.0037
 2026-12,Firminy,Aurec,163,0.03,0.0061
 2026-12,Firminy,Fraisses - Unieux,13,0.0,0.0
@@ -460,7 +460,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Firminy,Saint-Étienne Bellevue,146,0.34,0.0411
 2026-12,Fraisses - Unieux,Aurec,13,0.0,0.0
 2026-12,Fraisses - Unieux,Firminy,15,0.0,0.0
-2026-12,Givors Ville,Lyon Part Dieu,474,0.34,0.0401
+2026-12,Givors Ville,Lyon Part Dieu,474,0.35,0.0422
 2026-12,Givors Ville,Oullins,330,0.2,0.0182
 2026-12,Givors Ville,Rive-de-Gier,790,-0.03,0.0051
 2026-12,La Ricamarie,Le Chambon-Feugerolles,358,0.06,0.0056
@@ -486,14 +486,14 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Oullins,Lyon Perrache,330,0.03,0.0061
 2026-12,Pont de Lignon,Bas - Monistrol,88,0.0,0.0
 2026-12,Pont de Lignon,Retournac,110,0.09,0.0091
-2026-12,Retournac,Bas - Monistrol,71,0.0,0.0
+2026-12,Retournac,Bas - Monistrol,71,-0.07,0.0
 2026-12,Retournac,Chamalières-sur-Loire,97,0.21,0.0103
 2026-12,Retournac,Pont de Lignon,88,0.17,0.0227
 2026-12,Retournac,Vorey,79,0.0,0.0
 2026-12,Rive-de-Gier,Givors Ville,805,0.07,0.0087
 2026-12,Rive-de-Gier,Saint-Chamond,789,0.01,0.0025
 2026-12,Saint-Chamond,Rive-de-Gier,805,0.06,0.0099
-2026-12,Saint-Chamond,Saint-Étienne Châteaucreux,790,0.08,0.0114
+2026-12,Saint-Chamond,Saint-Étienne Châteaucreux,790,0.09,0.0139
 2026-12,Saint-Maurice-de-Beynost,Beynost,273,0.0,0.0
 2026-12,Saint-Maurice-de-Beynost,Miribel,251,0.0,0.0
 2026-12,Saint-Vincent le Château,Lavoûte-sur-Loire,97,0.0,0.0
@@ -505,8 +505,8 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Saint-Étienne Carnot,Saint-Étienne Bellevue,127,0.0,0.0
 2026-12,Saint-Étienne Carnot,Saint-Étienne Châteaucreux,464,0.05,0.0065
 2026-12,Saint-Étienne Carnot,Saint-Étienne Le Clapier,358,0.0,0.0
-2026-12,Saint-Étienne Châteaucreux,Saint-Chamond,805,-0.06,0.0062
-2026-12,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,485,0.03,0.0062
+2026-12,Saint-Étienne Châteaucreux,Saint-Chamond,805,-0.07,0.0062
+2026-12,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,485,0.05,0.0082
 2026-12,Saint-Étienne Le Clapier,Saint-Étienne Bellevue,358,0.01,0.0028
 2026-12,Saint-Étienne Le Clapier,Saint-Étienne Carnot,318,0.09,0.0031
 2026-12,Vorey,Chamalières-sur-Loire,88,0.06,0.0114
