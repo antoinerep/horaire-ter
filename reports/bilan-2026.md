@@ -1,6 +1,6 @@
 # Bilan 2026 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2026-12-19 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-18 (168 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2026-12-19 10:11 UTC. Période couverte : 2026-06-25 → 2026-12-18 (168 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
