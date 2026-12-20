@@ -460,7 +460,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Firminy,Saint-Étienne Bellevue,169,0.3,0.0355
 2026-12,Fraisses - Unieux,Aurec,14,0.0,0.0
 2026-12,Fraisses - Unieux,Firminy,17,0.0,0.0
-2026-12,Givors Ville,Lyon Part Dieu,534,0.31,0.0375
+2026-12,Givors Ville,Lyon Part Dieu,534,0.32,0.0393
 2026-12,Givors Ville,Oullins,374,0.17,0.016
 2026-12,Givors Ville,Rive-de-Gier,897,-0.01,0.0056
 2026-12,La Ricamarie,Le Chambon-Feugerolles,409,0.05,0.0049
@@ -473,7 +473,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Le Chambon-Feugerolles,La Ricamarie,360,0.11,0.0111
 2026-12,Le Puy-en-Velay,Lavoûte-sur-Loire,105,-0.05,0.0
 2026-12,Le Puy-en-Velay,Vorey,78,0.0,0.0
-2026-12,Lyon Part Dieu,Crépieux la Pape,309,0.5,0.0906
+2026-12,Lyon Part Dieu,Crépieux la Pape,309,0.53,0.0939
 2026-12,Lyon Part Dieu,Givors Ville,515,0.25,0.0563
 2026-12,Lyon Perrache,Oullins,380,0.0,0.0
 2026-12,Meximieux - Pérouges,Ambérieu-en-Bugey,309,-0.02,0.0
