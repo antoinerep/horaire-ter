@@ -441,7 +441,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-11,Vorey,Le Puy-en-Velay,110,0.0,0.0
 2026-11,Vorey,Retournac,91,0.0,0.0
 2026-11,Vorey,Saint-Vincent le Château,134,-0.04,0.0
-2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,300,0.02,0.0267
+2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,300,0.03,0.03
 2026-12,Aurec,Bas - Monistrol,214,0.05,0.0093
 2026-12,Aurec,Firminy,175,0.06,0.0114
 2026-12,Aurec,Fraisses - Unieux,18,0.28,0.0556
@@ -460,7 +460,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Firminy,Saint-Étienne Bellevue,178,0.28,0.0337
 2026-12,Fraisses - Unieux,Aurec,15,0.0,0.0
 2026-12,Fraisses - Unieux,Firminy,18,0.0,0.0
-2026-12,Givors Ville,Lyon Part Dieu,564,0.3,0.0372
+2026-12,Givors Ville,Lyon Part Dieu,564,0.31,0.039
 2026-12,Givors Ville,Oullins,396,0.16,0.0152
 2026-12,Givors Ville,Rive-de-Gier,948,-0.01,0.0053
 2026-12,La Ricamarie,Le Chambon-Feugerolles,432,0.05,0.0046
@@ -473,7 +473,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Le Chambon-Feugerolles,La Ricamarie,381,0.1,0.0105
 2026-12,Le Puy-en-Velay,Lavoûte-sur-Loire,110,0.05,0.0091
 2026-12,Le Puy-en-Velay,Vorey,83,0.0,0.0
-2026-12,Lyon Part Dieu,Crépieux la Pape,327,0.52,0.0917
+2026-12,Lyon Part Dieu,Crépieux la Pape,327,0.5,0.0917
 2026-12,Lyon Part Dieu,Givors Ville,544,0.24,0.0533
 2026-12,Lyon Perrache,Oullins,402,0.0,0.0
 2026-12,Meximieux - Pérouges,Ambérieu-en-Bugey,327,-0.02,0.0
@@ -491,9 +491,9 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Retournac,Pont de Lignon,110,0.14,0.0182
 2026-12,Retournac,Vorey,95,0.0,0.0
 2026-12,Rive-de-Gier,Givors Ville,961,0.06,0.0073
-2026-12,Rive-de-Gier,Saint-Chamond,947,0.04,0.0032
+2026-12,Rive-de-Gier,Saint-Chamond,947,0.05,0.0042
 2026-12,Saint-Chamond,Rive-de-Gier,961,0.05,0.0094
-2026-12,Saint-Chamond,Saint-Étienne Châteaucreux,949,0.13,0.0158
+2026-12,Saint-Chamond,Saint-Étienne Châteaucreux,949,0.12,0.0158
 2026-12,Saint-Maurice-de-Beynost,Beynost,327,0.0,0.0
 2026-12,Saint-Maurice-de-Beynost,Miribel,300,0.0,0.0
 2026-12,Saint-Vincent le Château,Lavoûte-sur-Loire,119,0.04,0.0084
