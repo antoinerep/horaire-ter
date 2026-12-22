@@ -1,6 +1,6 @@
 # Bilan 2026 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2026-12-22 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-21 (171 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2026-12-22 11:50 UTC. Période couverte : 2026-06-25 → 2026-12-21 (171 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
@@ -79,9 +79,9 @@ _Retard moyen gagné entre deux gares consécutives (retard à l'arrivée − re
 |---|---|---|---|
 | Lyon Part Dieu → Givors Ville | 4372 | +0.32 min | 5.1 % |
 | Miribel → Lyon Part Dieu | 379 | +0.24 min | 0.5 % |
-| Meximieux - Pérouges → La Valbonne | 2426 | +0.21 min | 0.9 % |
-| Ambérieu-en-Bugey → Meximieux - Pérouges | 2427 | +0.18 min | 3.3 % |
-| Givors Ville → Lyon Part Dieu | 4521 | +0.15 min | 1.3 % |
+| Meximieux - Pérouges → La Valbonne | 2426 | +0.20 min | 0.9 % |
+| Ambérieu-en-Bugey → Meximieux - Pérouges | 2427 | +0.19 min | 3.4 % |
+| Givors Ville → Lyon Part Dieu | 4521 | +0.15 min | 1.4 % |
 | Lyon Part Dieu → Crépieux la Pape | 2250 | +0.13 min | 2.3 % |
 | Saint-Étienne Bellevue → Saint-Étienne Carnot | 1459 | +0.08 min | 0.1 % |
 | Vorey → Le Puy-en-Velay | 774 | +0.08 min | 0.1 % |
