@@ -1,11 +1,11 @@
 # Bilan 2026 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2026-12-23 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-22 (172 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2026-12-23 11:40 UTC. Période couverte : 2026-06-25 → 2026-12-23 (173 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
-- **Trains suivis** : 18680 — régularité **90.3 %**, retards ≥ 15 min 2.0 %, supprimés 2.3 %
-- **Minutes perdues cumulées** : 48346 min (≈ 806 h)
+- **Trains suivis** : 18805 — régularité **90.4 %**, retards ≥ 15 min 2.0 %, supprimés 2.3 %
+- **Minutes perdues cumulées** : 48361 min (≈ 806 h)
 
 ## Mois par mois
 
@@ -17,18 +17,18 @@ _Généré le 2026-12-23 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-2
 | [septembre 2026](2026-09.md) | 29 | 3172 | 90.3 % | 90.6 % | 1.8 % | 2.9 % | 9761 | 1.7 % |
 | [octobre 2026](2026-10.md) | 30 | 3099 | 89.8 % | 89.1 % | 2.5 % | 2.1 % | 7342 | 2.9 % |
 | [novembre 2026](2026-11.md) | 23 | 2499 | 91.5 % | 87.4 % | 2.4 % | 5.8 % | 11956 | 2.3 % |
-| [décembre 2026](2026-12.md) | 22 | 2470 | 89.7 % | — | 2.2 % | 1.1 % | 3996 | 2.3 % |
+| [décembre 2026](2026-12.md) | 23 | 2595 | 90.1 % | — | 2.1 % | 1.0 % | 4011 | 2.2 % |
 
 ## Par ligne et par sens
 
 | Ligne | Sens | Trains | Régularité | ≥ 15 min | Supprimés | P90 |
 |---|---|---|---|---|---|---|
-| C18 | Lyon → St-Étienne | 4676 | 83.4 % | 2.8 % | 2.9 % | 5 min |
-| C18 | St-Étienne → Lyon | 4806 | 88.6 % | 2.2 % | 2.8 % | 5 min |
-| C18+P28 | Lyon → St-Étienne | 2967 | 95.5 % | 1.5 % | 1.9 % | à l'heure |
-| C18+P28 | St-Étienne → Lyon | 2917 | 97.7 % | 0.9 % | 2.7 % | à l'heure |
-| P28 | Le Puy → St-Étienne | 1602 | 93.4 % | 1.9 % | 1.1 % | à l'heure |
-| P28 | St-Étienne → Le Puy | 1712 | 89.3 % | 2.6 % | 0.9 % | 5 min |
+| C18 | Lyon → St-Étienne | 4708 | 83.5 % | 2.8 % | 2.9 % | 5 min |
+| C18 | St-Étienne → Lyon | 4838 | 88.7 % | 2.2 % | 2.8 % | 5 min |
+| C18+P28 | Lyon → St-Étienne | 2987 | 95.5 % | 1.5 % | 1.9 % | à l'heure |
+| C18+P28 | St-Étienne → Lyon | 2937 | 97.8 % | 0.9 % | 2.7 % | à l'heure |
+| P28 | Le Puy → St-Étienne | 1612 | 93.4 % | 1.9 % | 1.1 % | à l'heure |
+| P28 | St-Étienne → Le Puy | 1723 | 89.3 % | 2.6 % | 0.9 % | 5 min |
 
 ## Quand les retards se produisent
 
@@ -36,11 +36,11 @@ _Généré le 2026-12-23 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-2
 
 | Tranche | Trains | Régularité | Supprimés |
 |---|---|---|---|
-| avant 7 h | 2349 | 91.3 % | 2.8 % |
-| 7-9 h (pointe) | 2760 | 89.7 % | 3.7 % |
-| 9-16 h | 6976 | 89.2 % | 1.9 % |
-| 16-19 h (pointe) | 4216 | 92.4 % | 2.6 % |
-| après 19 h | 2379 | 89.6 % | 1.3 % |
+| avant 7 h | 2367 | 91.3 % | 2.8 % |
+| 7-9 h (pointe) | 2778 | 89.8 % | 3.6 % |
+| 9-16 h | 7020 | 89.3 % | 1.9 % |
+| 16-19 h (pointe) | 4245 | 92.4 % | 2.6 % |
+| après 19 h | 2395 | 89.7 % | 1.3 % |
 
 ### Par jour de la semaine
 
@@ -48,7 +48,7 @@ _Généré le 2026-12-23 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-2
 |---|---|---|---|
 | lundi | 3187 | 92.4 % | 1.0 % |
 | mardi | 2956 | 89.7 % | 3.0 % |
-| mercredi | 2918 | 89.0 % | 3.4 % |
+| mercredi | 3043 | 89.4 % | 3.3 % |
 | jeudi | 3111 | 89.1 % | 3.7 % |
 | vendredi | 3108 | 89.0 % | 2.5 % |
 | samedi | 1873 | 93.4 % | 0.6 % |
@@ -60,16 +60,16 @@ _Trains ayant circulé au moins 15 fois sur la période, classés par part de ci
 
 | Train | Départ / sens | Circulations | Perturbés | ≥ 15 min | Supprimés | Retard médian quand en retard | Motif le plus fréquent |
 |---|---|---|---|---|---|---|---|
-| 886760 | 11:07 Lyon → St-Étienne | 111 | 41 % | 2 % | 4 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886730 | 15:24 Lyon → St-Étienne | 121 | 35 % | 3 % | 5 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886708 | 07:37 Lyon → St-Étienne | 121 | 29 % | 2 % | 16 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886720 | 12:24 Lyon → St-Étienne | 121 | 29 % | 3 % | 3 | 5 min | Incident lors de la préparation du train |
-| 886809 | 07:20 St-Étienne → Lyon | 173 | 29 % | 2 % | 5 | 5 min | Réutilisation d'un train |
-| 886714 | 09:07 Lyon → St-Étienne | 174 | 28 % | 4 % | 3 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886760 | 11:07 Lyon → St-Étienne | 112 | 41 % | 2 % | 4 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886730 | 15:24 Lyon → St-Étienne | 122 | 34 % | 3 % | 5 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886809 | 07:20 St-Étienne → Lyon | 174 | 29 % | 2 % | 5 | 5 min | Réutilisation d'un train |
+| 886708 | 07:37 Lyon → St-Étienne | 122 | 29 % | 2 % | 16 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886720 | 12:24 Lyon → St-Étienne | 122 | 29 % | 3 % | 3 | 5 min | Incident lors de la préparation du train |
+| 886714 | 09:07 Lyon → St-Étienne | 175 | 28 % | 4 % | 3 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
 | 886760 | 11:54 Lyon → St-Étienne | 51 | 27 % | 10 % | 0 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886746 | 19:07 Lyon → St-Étienne | 149 | 27 % | 4 % | 9 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886736 | 17:24 Lyon → St-Étienne | 121 | 26 % | 4 % | 2 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886706 | 07:07 Lyon → St-Étienne | 174 | 25 % | 3 % | 4 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886746 | 19:07 Lyon → St-Étienne | 150 | 27 % | 4 % | 9 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886736 | 17:24 Lyon → St-Étienne | 122 | 25 % | 4 % | 2 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886706 | 07:07 Lyon → St-Étienne | 175 | 25 % | 3 % | 4 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
 
 ## Où le retard se forme
 
@@ -98,6 +98,7 @@ _Météo journalière à Saint-Étienne (Open-Meteo). Un jour est classé dans l
 | forte chaleur (≥ 32 °C) | 32 | 89.8 % | 1.9 % |
 | forte pluie (≥ 10 mm) | 12 | 89.3 % | 6.5 % |
 | vent fort (≥ 70 km/h) | 1 | 84.3 % | 2.4 % |
+| inconnue | 1 | 98.4 % | 0.0 % |
 
 ## Motifs des perturbations
 
