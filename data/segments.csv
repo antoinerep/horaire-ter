@@ -441,7 +441,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-11,Vorey,Le Puy-en-Velay,110,0.0,0.0
 2026-11,Vorey,Retournac,91,0.0,0.0
 2026-11,Vorey,Saint-Vincent le Château,134,-0.04,0.0
-2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,348,0.04,0.0316
+2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,348,0.07,0.0345
 2026-12,Aurec,Bas - Monistrol,247,0.04,0.0081
 2026-12,Aurec,Firminy,202,0.1,0.0149
 2026-12,Aurec,Fraisses - Unieux,21,0.24,0.0476
@@ -506,7 +506,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Saint-Étienne Carnot,Saint-Étienne Châteaucreux,649,0.05,0.0062
 2026-12,Saint-Étienne Carnot,Saint-Étienne Le Clapier,501,0.0,0.0
 2026-12,Saint-Étienne Châteaucreux,Saint-Chamond,1117,-0.09,0.0054
-2026-12,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,679,0.04,0.0074
+2026-12,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,679,0.05,0.0088
 2026-12,Saint-Étienne Le Clapier,Saint-Étienne Bellevue,501,0.01,0.002
 2026-12,Saint-Étienne Le Clapier,Saint-Étienne Carnot,444,0.07,0.0023
 2026-12,Vorey,Chamalières-sur-Loire,125,0.08,0.016
