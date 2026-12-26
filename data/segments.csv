@@ -441,7 +441,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-11,Vorey,Le Puy-en-Velay,110,0.0,0.0
 2026-11,Vorey,Retournac,91,0.0,0.0
 2026-11,Vorey,Saint-Vincent le Château,134,-0.04,0.0
-2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,365,0.05,0.0356
+2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,365,0.07,0.0384
 2026-12,Aurec,Bas - Monistrol,263,0.04,0.0076
 2026-12,Aurec,Firminy,216,0.09,0.0139
 2026-12,Aurec,Fraisses - Unieux,22,0.23,0.0455
@@ -466,7 +466,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,La Ricamarie,Le Chambon-Feugerolles,528,0.04,0.0038
 2026-12,La Ricamarie,Saint-Étienne Bellevue,463,0.03,0.0065
 2026-12,La Valbonne,Meximieux - Pérouges,400,0.0,0.0025
-2026-12,La Valbonne,Montluel,365,0.08,0.0164
+2026-12,La Valbonne,Montluel,365,0.1,0.0192
 2026-12,Lavoûte-sur-Loire,Le Puy-en-Velay,147,-0.03,0.0136
 2026-12,Lavoûte-sur-Loire,Saint-Vincent le Château,137,0.0,0.0
 2026-12,Le Chambon-Feugerolles,Firminy,528,0.01,0.0019
@@ -474,7 +474,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Le Puy-en-Velay,Lavoûte-sur-Loire,137,0.0,0.0073
 2026-12,Le Puy-en-Velay,Vorey,101,0.0,0.0
 2026-12,Lyon Part Dieu,Crépieux la Pape,400,0.51,0.0975
-2026-12,Lyon Part Dieu,Givors Ville,665,0.27,0.0541
+2026-12,Lyon Part Dieu,Givors Ville,665,0.26,0.0541
 2026-12,Lyon Perrache,Oullins,490,0.0,0.0
 2026-12,Meximieux - Pérouges,Ambérieu-en-Bugey,400,-0.05,0.0
 2026-12,Meximieux - Pérouges,La Valbonne,365,0.11,0.0164
