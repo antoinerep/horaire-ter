@@ -441,7 +441,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-11,Vorey,Le Puy-en-Velay,110,0.0,0.0
 2026-11,Vorey,Retournac,91,0.0,0.0
 2026-11,Vorey,Saint-Vincent le Château,134,-0.04,0.0
-2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,388,0.05,0.0361
+2026-12,Ambérieu-en-Bugey,Meximieux - Pérouges,388,0.04,0.0361
 2026-12,Aurec,Bas - Monistrol,281,0.04,0.0071
 2026-12,Aurec,Firminy,233,0.09,0.0129
 2026-12,Aurec,Fraisses - Unieux,23,0.22,0.0435
@@ -474,7 +474,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Le Puy-en-Velay,Lavoûte-sur-Loire,149,0.0,0.0067
 2026-12,Le Puy-en-Velay,Vorey,107,0.0,0.0
 2026-12,Lyon Part Dieu,Crépieux la Pape,425,0.49,0.0941
-2026-12,Lyon Part Dieu,Givors Ville,711,0.27,0.0534
+2026-12,Lyon Part Dieu,Givors Ville,711,0.28,0.0563
 2026-12,Lyon Perrache,Oullins,519,0.0,0.0
 2026-12,Meximieux - Pérouges,Ambérieu-en-Bugey,425,-0.06,0.0
 2026-12,Meximieux - Pérouges,La Valbonne,388,0.1,0.0155
@@ -493,7 +493,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Rive-de-Gier,Givors Ville,1243,0.04,0.0056
 2026-12,Rive-de-Gier,Saint-Chamond,1230,0.04,0.0041
 2026-12,Saint-Chamond,Rive-de-Gier,1243,0.03,0.008
-2026-12,Saint-Chamond,Saint-Étienne Châteaucreux,1233,0.1,0.0138
+2026-12,Saint-Chamond,Saint-Étienne Châteaucreux,1233,0.1,0.0146
 2026-12,Saint-Maurice-de-Beynost,Beynost,425,0.0,0.0
 2026-12,Saint-Maurice-de-Beynost,Miribel,388,0.0,0.0
 2026-12,Saint-Vincent le Château,Lavoûte-sur-Loire,157,0.03,0.0064
@@ -505,7 +505,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Saint-Étienne Carnot,Saint-Étienne Bellevue,202,0.0,0.0
 2026-12,Saint-Étienne Carnot,Saint-Étienne Châteaucreux,728,0.04,0.0055
 2026-12,Saint-Étienne Carnot,Saint-Étienne Le Clapier,560,0.0,0.0
-2026-12,Saint-Étienne Châteaucreux,Saint-Chamond,1243,-0.08,0.0056
+2026-12,Saint-Étienne Châteaucreux,Saint-Chamond,1243,-0.09,0.0056
 2026-12,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,762,0.05,0.0079
 2026-12,Saint-Étienne Le Clapier,Saint-Étienne Bellevue,560,0.01,0.0018
 2026-12,Saint-Étienne Le Clapier,Saint-Étienne Carnot,491,0.06,0.002
