@@ -453,14 +453,14 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Chamalières-sur-Loire,Retournac,159,0.13,0.0189
 2026-12,Chamalières-sur-Loire,Vorey,169,0.09,0.0118
 2026-12,Crépieux la Pape,Lyon Part Dieu,420,0.07,0.0167
-2026-12,Crépieux la Pape,Miribel,461,0.03,0.0065
+2026-12,Crépieux la Pape,Miribel,461,0.04,0.0087
 2026-12,Firminy,Aurec,282,0.04,0.0071
 2026-12,Firminy,Fraisses - Unieux,21,0.0,0.0
 2026-12,Firminy,Le Chambon-Feugerolles,532,0.04,0.0019
 2026-12,Firminy,Saint-Étienne Bellevue,255,0.2,0.0235
 2026-12,Fraisses - Unieux,Aurec,21,0.0,0.0
 2026-12,Fraisses - Unieux,Firminy,25,0.0,0.0
-2026-12,Givors Ville,Lyon Part Dieu,791,0.42,0.0468
+2026-12,Givors Ville,Lyon Part Dieu,791,0.43,0.048
 2026-12,Givors Ville,Oullins,554,0.13,0.0126
 2026-12,Givors Ville,Rive-de-Gier,1336,-0.01,0.0052
 2026-12,La Ricamarie,Le Chambon-Feugerolles,604,0.03,0.0033
@@ -474,7 +474,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Le Puy-en-Velay,Lavoûte-sur-Loire,159,0.0,0.0063
 2026-12,Le Puy-en-Velay,Vorey,117,0.0,0.0
 2026-12,Lyon Part Dieu,Crépieux la Pape,461,0.47,0.0911
-2026-12,Lyon Part Dieu,Givors Ville,771,0.29,0.0584
+2026-12,Lyon Part Dieu,Givors Ville,771,0.3,0.0597
 2026-12,Lyon Perrache,Oullins,563,0.0,0.0
 2026-12,Meximieux - Pérouges,Ambérieu-en-Bugey,461,-0.05,0.0
 2026-12,Meximieux - Pérouges,La Valbonne,420,0.1,0.0143
@@ -493,7 +493,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Rive-de-Gier,Givors Ville,1346,0.04,0.0052
 2026-12,Rive-de-Gier,Saint-Chamond,1334,0.04,0.0045
 2026-12,Saint-Chamond,Rive-de-Gier,1346,0.03,0.0074
-2026-12,Saint-Chamond,Saint-Étienne Châteaucreux,1337,0.09,0.015
+2026-12,Saint-Chamond,Saint-Étienne Châteaucreux,1337,0.09,0.0157
 2026-12,Saint-Maurice-de-Beynost,Beynost,461,0.0,0.0
 2026-12,Saint-Maurice-de-Beynost,Miribel,420,0.0,0.0
 2026-12,Saint-Vincent le Château,Lavoûte-sur-Loire,169,0.03,0.0059
@@ -505,7 +505,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Saint-Étienne Carnot,Saint-Étienne Bellevue,218,0.0,0.0
 2026-12,Saint-Étienne Carnot,Saint-Étienne Châteaucreux,787,0.04,0.0051
 2026-12,Saint-Étienne Carnot,Saint-Étienne Le Clapier,604,0.0,0.0
-2026-12,Saint-Étienne Châteaucreux,Saint-Chamond,1346,-0.09,0.0052
+2026-12,Saint-Étienne Châteaucreux,Saint-Chamond,1346,-0.07,0.0082
 2026-12,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,822,0.04,0.0073
 2026-12,Saint-Étienne Le Clapier,Saint-Étienne Bellevue,604,0.01,0.0017
 2026-12,Saint-Étienne Le Clapier,Saint-Étienne Carnot,532,0.06,0.0019
