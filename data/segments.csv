@@ -523,48 +523,46 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2027-01,Crépieux la Pape,Lyon Part Dieu,7,0.0,0.0
 2027-01,Crépieux la Pape,Miribel,9,0.0,0.0
 2027-01,Firminy,Aurec,7,0.0,0.0
-2027-01,Firminy,Le Chambon-Feugerolles,7,0.0,0.0
+2027-01,Firminy,Le Chambon-Feugerolles,6,0.0,0.0
 2027-01,Firminy,Saint-Étienne Bellevue,8,0.0,0.0
 2027-01,Givors Ville,Lyon Part Dieu,16,0.0,0.0
-2027-01,Givors Ville,Oullins,7,0.0,0.0
-2027-01,Givors Ville,Rive-de-Gier,22,0.0,0.0
-2027-01,La Ricamarie,Le Chambon-Feugerolles,8,0.0,0.0
-2027-01,La Ricamarie,Saint-Étienne Bellevue,7,0.0,0.0
+2027-01,Givors Ville,Oullins,6,0.0,0.0
+2027-01,Givors Ville,Rive-de-Gier,21,0.0,0.0
+2027-01,La Ricamarie,Le Chambon-Feugerolles,7,0.0,0.0
+2027-01,La Ricamarie,Saint-Étienne Bellevue,6,0.0,0.0
 2027-01,La Valbonne,Meximieux - Pérouges,9,0.0,0.0
 2027-01,La Valbonne,Montluel,7,0.0,0.0
 2027-01,Lavoûte-sur-Loire,Saint-Vincent le Château,7,0.0,0.0
-2027-01,Le Chambon-Feugerolles,Firminy,8,0.0,0.0
-2027-01,Le Chambon-Feugerolles,La Ricamarie,7,0.0,0.0
+2027-01,Le Chambon-Feugerolles,Firminy,7,0.0,0.0
+2027-01,Le Chambon-Feugerolles,La Ricamarie,6,0.0,0.0
 2027-01,Le Puy-en-Velay,Lavoûte-sur-Loire,7,0.0,0.0
 2027-01,Lyon Part Dieu,Crépieux la Pape,9,0.0,0.0
 2027-01,Lyon Part Dieu,Givors Ville,16,0.0,0.0
-2027-01,Lyon Perrache,Oullins,5,0.0,0.0
 2027-01,Meximieux - Pérouges,Ambérieu-en-Bugey,9,0.0,0.0
 2027-01,Meximieux - Pérouges,La Valbonne,7,0.0,0.0
 2027-01,Miribel,Crépieux la Pape,7,0.0,0.0
 2027-01,Miribel,Saint-Maurice-de-Beynost,9,0.0,0.0
 2027-01,Montluel,Beynost,7,0.0,0.0
 2027-01,Montluel,La Valbonne,9,0.0,0.0
-2027-01,Oullins,Givors Ville,5,0.0,0.0
-2027-01,Oullins,Lyon Perrache,7,0.0,0.0
+2027-01,Oullins,Lyon Perrache,6,0.0,0.0
 2027-01,Pont de Lignon,Bas - Monistrol,7,0.0,0.0
 2027-01,Retournac,Pont de Lignon,7,0.0,0.0
-2027-01,Rive-de-Gier,Givors Ville,23,0.0,0.0
-2027-01,Rive-de-Gier,Saint-Chamond,22,0.0,0.0
-2027-01,Saint-Chamond,Rive-de-Gier,23,0.0,0.0
-2027-01,Saint-Chamond,Saint-Étienne Châteaucreux,22,0.0,0.0
+2027-01,Rive-de-Gier,Givors Ville,22,0.0,0.0
+2027-01,Rive-de-Gier,Saint-Chamond,21,0.0,0.0
+2027-01,Saint-Chamond,Rive-de-Gier,22,0.0,0.0
+2027-01,Saint-Chamond,Saint-Étienne Châteaucreux,21,0.0,0.0
 2027-01,Saint-Maurice-de-Beynost,Beynost,9,0.0,0.0
 2027-01,Saint-Maurice-de-Beynost,Miribel,7,0.0,0.0
 2027-01,Saint-Vincent le Château,Vorey,7,0.0,0.0
 2027-01,Saint-Étienne Bellevue,Firminy,5,0.0,0.0
-2027-01,Saint-Étienne Bellevue,La Ricamarie,8,0.0,0.0
+2027-01,Saint-Étienne Bellevue,La Ricamarie,7,0.0,0.0
 2027-01,Saint-Étienne Bellevue,Saint-Étienne Carnot,8,0.0,0.0
-2027-01,Saint-Étienne Bellevue,Saint-Étienne Le Clapier,7,0.0,0.0
+2027-01,Saint-Étienne Bellevue,Saint-Étienne Le Clapier,6,0.0,0.0
 2027-01,Saint-Étienne Carnot,Saint-Étienne Bellevue,5,0.0,0.0
-2027-01,Saint-Étienne Carnot,Saint-Étienne Châteaucreux,15,0.0,0.0
-2027-01,Saint-Étienne Carnot,Saint-Étienne Le Clapier,8,0.0,0.0
-2027-01,Saint-Étienne Châteaucreux,Saint-Chamond,23,0.0,0.0
-2027-01,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,13,0.0,0.0
-2027-01,Saint-Étienne Le Clapier,Saint-Étienne Bellevue,8,0.0,0.0
-2027-01,Saint-Étienne Le Clapier,Saint-Étienne Carnot,7,0.0,0.0
+2027-01,Saint-Étienne Carnot,Saint-Étienne Châteaucreux,14,0.0,0.0
+2027-01,Saint-Étienne Carnot,Saint-Étienne Le Clapier,7,0.0,0.0
+2027-01,Saint-Étienne Châteaucreux,Saint-Chamond,22,0.0,0.0
+2027-01,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,12,0.0,0.0
+2027-01,Saint-Étienne Le Clapier,Saint-Étienne Bellevue,7,0.0,0.0
+2027-01,Saint-Étienne Le Clapier,Saint-Étienne Carnot,6,0.0,0.0
 2027-01,Vorey,Chamalières-sur-Loire,7,0.0,0.0

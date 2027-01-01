@@ -1,6 +1,6 @@
 # Bilan 2027 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2027-01-01 03:14 UTC. Période couverte : — → — (0 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2027-01-01 12:58 UTC. Période couverte : — → — (0 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
