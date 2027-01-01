@@ -1,11 +1,11 @@
 # Bilan 2026 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2026-12-31 12:31 UTC. Période couverte : 2026-06-25 → 2026-12-30 (180 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2027-01-01 03:14 UTC. Période couverte : 2026-06-25 → 2026-12-31 (181 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
-- **Trains suivis** : 19507 — régularité **90.3 %**, retards ≥ 15 min 2.0 %, supprimés 2.3 %
-- **Minutes perdues cumulées** : 49701 min (≈ 828 h)
+- **Trains suivis** : 19632 — régularité **90.3 %**, retards ≥ 15 min 2.0 %, supprimés 2.3 %
+- **Minutes perdues cumulées** : 50099 min (≈ 835 h)
 
 ## Mois par mois
 
@@ -17,18 +17,18 @@ _Généré le 2026-12-31 12:31 UTC. Période couverte : 2026-06-25 → 2026-12-3
 | [septembre 2026](2026-09.md) | 29 | 3172 | 90.3 % | 90.6 % | 1.8 % | 2.9 % | 9761 | 1.7 % |
 | [octobre 2026](2026-10.md) | 30 | 3099 | 89.8 % | 89.1 % | 2.5 % | 2.1 % | 7342 | 2.9 % |
 | [novembre 2026](2026-11.md) | 23 | 2499 | 91.5 % | 87.4 % | 2.4 % | 5.8 % | 11956 | 2.3 % |
-| [décembre 2026](2026-12.md) | 30 | 3297 | 89.9 % | — | 2.0 % | 1.0 % | 5351 | 2.1 % |
+| [décembre 2026](2026-12.md) | 31 | 3422 | 89.9 % | — | 2.0 % | 1.1 % | 5749 | 2.2 % |
 
 ## Par ligne et par sens
 
 | Ligne | Sens | Trains | Régularité | ≥ 15 min | Supprimés | P90 |
 |---|---|---|---|---|---|---|
-| C18 | Lyon → St-Étienne | 4884 | 83.6 % | 2.7 % | 2.8 % | 5 min |
-| C18 | St-Étienne → Lyon | 5016 | 88.6 % | 2.2 % | 2.7 % | 5 min |
-| C18+P28 | Lyon → St-Étienne | 3097 | 95.5 % | 1.5 % | 1.8 % | à l'heure |
-| C18+P28 | St-Étienne → Lyon | 3045 | 97.7 % | 0.9 % | 2.7 % | à l'heure |
-| P28 | Le Puy → St-Étienne | 1675 | 93.4 % | 1.8 % | 1.0 % | à l'heure |
-| P28 | St-Étienne → Le Puy | 1790 | 89.1 % | 2.6 % | 0.8 % | 5 min |
+| C18 | Lyon → St-Étienne | 4916 | 83.6 % | 2.7 % | 2.8 % | 5 min |
+| C18 | St-Étienne → Lyon | 5048 | 88.6 % | 2.2 % | 2.7 % | 5 min |
+| C18+P28 | Lyon → St-Étienne | 3117 | 95.5 % | 1.5 % | 1.8 % | à l'heure |
+| C18+P28 | St-Étienne → Lyon | 3065 | 97.7 % | 0.9 % | 2.8 % | à l'heure |
+| P28 | Le Puy → St-Étienne | 1685 | 93.3 % | 1.8 % | 1.0 % | à l'heure |
+| P28 | St-Étienne → Le Puy | 1801 | 89.1 % | 2.7 % | 0.8 % | 5 min |
 
 ## Quand les retards se produisent
 
@@ -36,11 +36,11 @@ _Généré le 2026-12-31 12:31 UTC. Période couverte : 2026-06-25 → 2026-12-3
 
 | Tranche | Trains | Régularité | Supprimés |
 |---|---|---|---|
-| avant 7 h | 2448 | 91.0 % | 2.7 % |
-| 7-9 h (pointe) | 2876 | 89.8 % | 3.5 % |
-| 9-16 h | 7287 | 89.4 % | 1.9 % |
-| 16-19 h (pointe) | 4400 | 92.4 % | 2.5 % |
-| après 19 h | 2496 | 89.5 % | 1.4 % |
+| avant 7 h | 2466 | 91.1 % | 2.7 % |
+| 7-9 h (pointe) | 2894 | 89.8 % | 3.5 % |
+| 9-16 h | 7331 | 89.3 % | 1.9 % |
+| 16-19 h (pointe) | 4429 | 92.4 % | 2.5 % |
+| après 19 h | 2512 | 89.6 % | 1.4 % |
 
 ### Par jour de la semaine
 
@@ -49,7 +49,7 @@ _Généré le 2026-12-31 12:31 UTC. Période couverte : 2026-06-25 → 2026-12-3
 | lundi | 3312 | 92.3 % | 1.0 % |
 | mardi | 3081 | 89.3 % | 2.9 % |
 | mercredi | 3168 | 89.3 % | 3.1 % |
-| jeudi | 3236 | 89.2 % | 3.6 % |
+| jeudi | 3361 | 89.2 % | 3.6 % |
 | vendredi | 3169 | 89.0 % | 2.6 % |
 | samedi | 1952 | 93.6 % | 0.6 % |
 | dimanche | 1589 | 90.9 % | 0.8 % |
@@ -60,16 +60,16 @@ _Trains ayant circulé au moins 15 fois sur la période, classés par part de ci
 
 | Train | Départ / sens | Circulations | Perturbés | ≥ 15 min | Supprimés | Retard médian quand en retard | Motif le plus fréquent |
 |---|---|---|---|---|---|---|---|
-| 886760 | 11:07 Lyon → St-Étienne | 116 | 42 % | 2 % | 4 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886730 | 15:24 Lyon → St-Étienne | 126 | 33 % | 3 % | 5 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886720 | 12:24 Lyon → St-Étienne | 126 | 29 % | 4 % | 3 | 5 min | Incident lors de la préparation du train |
-| 886708 | 07:37 Lyon → St-Étienne | 126 | 29 % | 2 % | 16 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886809 | 07:20 St-Étienne → Lyon | 181 | 28 % | 2 % | 5 | 5 min | Réutilisation d'un train |
-| 886714 | 09:07 Lyon → St-Étienne | 182 | 27 % | 4 % | 3 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886746 | 19:07 Lyon → St-Étienne | 156 | 26 % | 3 % | 9 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886736 | 17:24 Lyon → St-Étienne | 126 | 26 % | 4 % | 2 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886760 | 11:07 Lyon → St-Étienne | 117 | 43 % | 3 % | 4 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886730 | 15:24 Lyon → St-Étienne | 127 | 33 % | 3 % | 5 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886708 | 07:37 Lyon → St-Étienne | 127 | 29 % | 2 % | 16 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886720 | 12:24 Lyon → St-Étienne | 127 | 29 % | 4 % | 3 | 5 min | Incident lors de la préparation du train |
+| 886809 | 07:20 St-Étienne → Lyon | 182 | 28 % | 2 % | 5 | 5 min | Réutilisation d'un train |
+| 886714 | 09:07 Lyon → St-Étienne | 183 | 28 % | 4 % | 3 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886736 | 17:24 Lyon → St-Étienne | 127 | 27 % | 4 % | 2 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
+| 886746 | 19:07 Lyon → St-Étienne | 157 | 26 % | 3 % | 9 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
 | 886760 | 11:54 Lyon → St-Étienne | 54 | 26 % | 9 % | 0 | 5 min | Difficulté de gestion du trafic sur le réseau ferré |
-| 886732 | 16:24 Lyon → St-Étienne | 126 | 25 % | 2 % | 4 | 5 min | Incident lors de la préparation du train |
+| 886732 | 16:24 Lyon → St-Étienne | 127 | 25 % | 2 % | 4 | 5 min | Incident lors de la préparation du train |
 
 ## Où le retard se forme
 
@@ -94,7 +94,7 @@ _Météo journalière à Saint-Étienne (Open-Meteo). Un jour est classé dans l
 
 | Météo du jour | Jours | Régularité | Supprimés |
 |---|---|---|---|
-| temps ordinaire | 135 | 90.6 % | 2.0 % |
+| temps ordinaire | 136 | 90.6 % | 2.0 % |
 | forte chaleur (≥ 32 °C) | 32 | 89.8 % | 1.9 % |
 | forte pluie (≥ 10 mm) | 12 | 89.3 % | 6.5 % |
 | vent fort (≥ 70 km/h) | 1 | 84.3 % | 2.4 % |
