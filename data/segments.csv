@@ -513,7 +513,7 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2026-12,Vorey,Le Puy-en-Velay,139,0.43,0.0072
 2026-12,Vorey,Retournac,122,0.29,0.041
 2026-12,Vorey,Saint-Vincent le Château,175,0.06,0.0057
-2027-01,Ambérieu-en-Bugey,Meximieux - Pérouges,16,0.31,0.0625
+2027-01,Ambérieu-en-Bugey,Meximieux - Pérouges,16,0.0,0.0625
 2027-01,Aurec,Bas - Monistrol,16,1.25,0.0625
 2027-01,Aurec,Firminy,14,0.71,0.0714
 2027-01,Bas - Monistrol,Aurec,15,1.67,0.1333
@@ -529,51 +529,51 @@ month,from_stop,to_stop,n,mean_gain_min,share_gain5
 2027-01,Firminy,Le Chambon-Feugerolles,18,0.0,0.0
 2027-01,Firminy,Saint-Étienne Bellevue,15,-0.33,0.0
 2027-01,Givors Ville,Lyon Part Dieu,32,0.16,0.0312
-2027-01,Givors Ville,Oullins,19,0.0,0.0
-2027-01,Givors Ville,Rive-de-Gier,53,-0.09,0.0
-2027-01,La Ricamarie,Le Chambon-Feugerolles,27,0.0,0.0
+2027-01,Givors Ville,Oullins,18,0.0,0.0
+2027-01,Givors Ville,Rive-de-Gier,52,-0.1,0.0
+2027-01,La Ricamarie,Le Chambon-Feugerolles,26,0.0,0.0
 2027-01,La Ricamarie,Saint-Étienne Bellevue,18,0.0,0.0
 2027-01,La Valbonne,Meximieux - Pérouges,19,0.0,0.0
 2027-01,La Valbonne,Montluel,16,0.31,0.0625
 2027-01,Lavoûte-sur-Loire,Le Puy-en-Velay,10,0.0,0.0
 2027-01,Lavoûte-sur-Loire,Saint-Vincent le Château,12,0.0,0.0
-2027-01,Le Chambon-Feugerolles,Firminy,27,0.0,0.0
+2027-01,Le Chambon-Feugerolles,Firminy,26,0.0,0.0
 2027-01,Le Chambon-Feugerolles,La Ricamarie,18,0.0,0.0
 2027-01,Le Puy-en-Velay,Lavoûte-sur-Loire,12,0.42,0.0833
 2027-01,Lyon Part Dieu,Crépieux la Pape,19,0.26,0.1053
 2027-01,Lyon Part Dieu,Givors Ville,31,0.32,0.0645
-2027-01,Lyon Perrache,Oullins,21,0.0,0.0
+2027-01,Lyon Perrache,Oullins,20,0.0,0.0
 2027-01,Meximieux - Pérouges,Ambérieu-en-Bugey,19,0.26,0.0526
 2027-01,Meximieux - Pérouges,La Valbonne,16,0.0,0.0
 2027-01,Miribel,Crépieux la Pape,16,0.0,0.0
 2027-01,Miribel,Saint-Maurice-de-Beynost,19,0.0,0.0
 2027-01,Montluel,Beynost,16,0.0,0.0
 2027-01,Montluel,La Valbonne,19,0.26,0.0526
-2027-01,Oullins,Givors Ville,21,0.0,0.0
-2027-01,Oullins,Lyon Perrache,19,0.0,0.0
+2027-01,Oullins,Givors Ville,20,0.0,0.0
+2027-01,Oullins,Lyon Perrache,18,0.0,0.0
 2027-01,Pont de Lignon,Bas - Monistrol,12,0.0,0.0
 2027-01,Pont de Lignon,Retournac,10,0.0,0.0
 2027-01,Retournac,Chamalières-sur-Loire,10,1.0,0.1
 2027-01,Retournac,Pont de Lignon,12,1.67,0.0833
 2027-01,Retournac,Vorey,6,0.0,0.0
-2027-01,Rive-de-Gier,Givors Ville,51,0.1,0.0196
-2027-01,Rive-de-Gier,Saint-Chamond,53,0.0,0.0
-2027-01,Saint-Chamond,Rive-de-Gier,51,0.29,0.0588
-2027-01,Saint-Chamond,Saint-Étienne Châteaucreux,53,0.47,0.0189
+2027-01,Rive-de-Gier,Givors Ville,50,0.1,0.02
+2027-01,Rive-de-Gier,Saint-Chamond,52,0.0,0.0
+2027-01,Saint-Chamond,Rive-de-Gier,50,0.3,0.06
+2027-01,Saint-Chamond,Saint-Étienne Châteaucreux,52,0.48,0.0192
 2027-01,Saint-Maurice-de-Beynost,Beynost,19,0.0,0.0
 2027-01,Saint-Maurice-de-Beynost,Miribel,16,0.31,0.0625
 2027-01,Saint-Vincent le Château,Lavoûte-sur-Loire,10,0.0,0.0
 2027-01,Saint-Vincent le Château,Vorey,12,0.0,0.0
 2027-01,Saint-Étienne Bellevue,Firminy,11,0.0,0.0
-2027-01,Saint-Étienne Bellevue,La Ricamarie,27,0.0,0.0
+2027-01,Saint-Étienne Bellevue,La Ricamarie,26,0.0,0.0
 2027-01,Saint-Étienne Bellevue,Saint-Étienne Carnot,15,0.0,0.0
 2027-01,Saint-Étienne Bellevue,Saint-Étienne Le Clapier,18,0.0,0.0
 2027-01,Saint-Étienne Carnot,Saint-Étienne Bellevue,11,0.0,0.0
 2027-01,Saint-Étienne Carnot,Saint-Étienne Châteaucreux,33,0.0,0.0
-2027-01,Saint-Étienne Carnot,Saint-Étienne Le Clapier,27,0.0,0.0
-2027-01,Saint-Étienne Châteaucreux,Saint-Chamond,51,-0.29,0.0
-2027-01,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,38,0.0,0.0
-2027-01,Saint-Étienne Le Clapier,Saint-Étienne Bellevue,27,0.0,0.0
+2027-01,Saint-Étienne Carnot,Saint-Étienne Le Clapier,26,0.0,0.0
+2027-01,Saint-Étienne Châteaucreux,Saint-Chamond,50,-0.4,0.0
+2027-01,Saint-Étienne Châteaucreux,Saint-Étienne Carnot,37,0.0,0.0
+2027-01,Saint-Étienne Le Clapier,Saint-Étienne Bellevue,26,0.0,0.0
 2027-01,Saint-Étienne Le Clapier,Saint-Étienne Carnot,18,0.0,0.0
 2027-01,Vorey,Chamalières-sur-Loire,12,1.25,0.0833
 2027-01,Vorey,Le Puy-en-Velay,6,0.0,0.0

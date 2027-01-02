@@ -1,6 +1,6 @@
 # Bilan 2027 — TER Lyon ↔ Saint-Étienne ↔ Le Puy
 
-_Généré le 2027-01-02 03:14 UTC. Période couverte : 2027-01-01 → 2027-01-01 (1 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
+_Généré le 2027-01-02 11:38 UTC. Période couverte : 2027-01-01 → 2027-01-01 (1 jours exploitables). [Tableau de bord](https://antoinerep.github.io/horaire-ter/)_
 
 ## Synthèse
 
@@ -47,12 +47,12 @@ _Retard moyen gagné entre deux gares consécutives (retard à l'arrivée − re
 
 | Tronçon | Passages | Retard gagné moyen | Part ≥ +5 min |
 |---|---|---|---|
-| Saint-Chamond → Saint-Étienne Châteaucreux | 53 | +0.47 min | 1.9 % |
-| Saint-Chamond → Rive-de-Gier | 51 | +0.29 min | 5.9 % |
-| Rive-de-Gier → Givors Ville | 51 | +0.10 min | 2.0 % |
-| Rive-de-Gier → Saint-Chamond | 53 | +0.00 min | 0.0 % |
-| Givors Ville → Rive-de-Gier | 53 | -0.09 min | 0.0 % |
-| Saint-Étienne Châteaucreux → Saint-Chamond | 51 | -0.29 min | 0.0 % |
+| Saint-Chamond → Saint-Étienne Châteaucreux | 52 | +0.48 min | 1.9 % |
+| Saint-Chamond → Rive-de-Gier | 50 | +0.30 min | 6.0 % |
+| Rive-de-Gier → Givors Ville | 50 | +0.10 min | 2.0 % |
+| Rive-de-Gier → Saint-Chamond | 52 | +0.00 min | 0.0 % |
+| Givors Ville → Rive-de-Gier | 52 | -0.10 min | 0.0 % |
+| Saint-Étienne Châteaucreux → Saint-Chamond | 50 | -0.40 min | 0.0 % |
 
 ## Motifs
 

@@ -1,50 +1,50 @@
 # Statistiques TER Lyon ↔ Le Puy
 
-_Mis à jour le 2027-01-02 03:14 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement._
+_Mis à jour le 2027-01-02 11:38 UTC — fenêtre des dernières 24 heures. TER Auvergne-Rhône-Alpes uniquement._
 
 ## Vue d'ensemble
 
-- **Trains observés** : 141
-- **Trains annulés** : 6
-- **Trains en retard ≥ 5 min ou annulés** : 22 (15.6 %)
+- **Trains observés** : 119
+- **Trains annulés** : 7
+- **Trains en retard ≥ 5 min ou annulés** : 23 (19.3 %)
 
-- **Correspondances à St-Étienne Châteaucreux** : 164 analysées, **8 loupées** (4.9 %). Médiane retard ressenti à St-Étienne : 0.0 min.
+- **Correspondances à St-Étienne Châteaucreux** : 136 analysées, **7 loupées** (5.1 %). Médiane retard ressenti à St-Étienne : 0.0 min.
 
 ## Distribution des retards à l'arrivée
 
 **Périmètre :** TER Auvergne-Rhône-Alpes sur l'axe Lyon ↔ Saint-Étienne ↔ Le Puy-en-Velay — trains qui passent par au moins 2 des 3 hubs (Lyon Part-Dieu/Perrache, Saint-Étienne Châteaucreux, Le Puy-en-Velay). Lignes C18 et P28 essentiellement. TGV, Intercités et trains hors-axe exclus. Annulations comptées au retard du prochain train de même direction. Hors correspondance (voir la section dédiée plus bas).
 
-**15.6 % des trains arrivent avec au moins 5 min de retard** (fenêtre 24 h glissante).
+**19.3 % des trains arrivent avec au moins 5 min de retard** (fenêtre 24 h glissante).
 
 | Percentile | Retard |
 |---|---|
 | 50 % | à l'heure |
 | 80 % | à l'heure |
-| 90 % | ≤ 15 min |
-| 95 % | ≤ 60 min |
+| 90 % | ≤ 16 min |
+| 95 % | ≤ 72 min |
 | 99 % | ≤ 240 min |
 
 ### Par ligne (fenêtre 24 h)
 
 | Ligne | Trains | Annulés | % ≥ 5 min | P90 | P99 |
 |---|---|---|---|---|---|
-| C18 — Lyon ↔ St-Étienne | 65 | 1 | 15.4 % | 10 min | 44 min |
-| P28 — St-Étienne ↔ Le Puy | 31 | 0 | 22.6 % | 25 min | 84 min |
-| C18+P28 (through-service) | 45 | 5 | 11.1 % | 72 min | 307 min |
+| C18 — Lyon ↔ St-Étienne | 54 | 1 | 20.4 % | 10 min | 47 min |
+| P28 — St-Étienne ↔ Le Puy | 26 | 0 | 23.1 % | 25 min | 85 min |
+| C18+P28 (through-service) | 39 | 6 | 15.4 % | 120 min | 314 min |
 
 ## Focus Lyon ↔ Le Puy (correspondance Saint-Étienne incluse)
 
-37 trajets analysés (les deux sens fusionnés), dont 1 avec correspondance loupée. Le retard est mesuré à la gare d'arrivée finale, en prenant le train de substitution si la correspondance à Saint-Étienne a été ratée.
+28 trajets analysés (les deux sens fusionnés), dont 0 avec correspondance loupée. Le retard est mesuré à la gare d'arrivée finale, en prenant le train de substitution si la correspondance à Saint-Étienne a été ratée.
 
-**13.5 %** des trajets avec au moins 5 min de retard à l'arrivée.
+**3.6 %** des trajets avec au moins 5 min de retard à l'arrivée.
 
 | Percentile | Retard arrivée |
 |---|---|
 | 50 % | à l'heure |
 | 80 % | à l'heure |
-| 90 % | ≤ 39 min |
-| 95 % | ≤ 90 min |
-| 99 % | ≤ 116 min |
+| 90 % | à l'heure |
+| 95 % | à l'heure |
+| 99 % | ≤ 4 min |
 
 ## 7 derniers jours et mois en cours
 
